@@ -12,6 +12,8 @@ in the top-level [README](../README.md) (which is aimed at users/installers) and
   what it stores, and any migration/retention behavior around it.
 - **[TESTING.md](TESTING.md)** — what's tested, how to run tests, and how to add more.
 - **[CONTRIBUTING.md](CONTRIBUTING.md)** — setup, conventions, and the checklist for a PR.
+- **[ROADMAP.md](ROADMAP.md)** — planned security fixes, notification options and alarm-style
+  reminders, with the decisions still open.
 
 If you're new here, read ARCHITECTURE.md first, then FEATURES.md for whichever feature you're
 about to touch.
