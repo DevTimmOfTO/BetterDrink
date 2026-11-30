@@ -1,0 +1,80 @@
+# Roadmap: security fixes and notification work
+
+Status: **planned, not started** (written 2026-11-30, against 1.3.5). Each section below is meant
+to become its own branch and PR. Open decisions are listed at the end; the defaults noted there
+apply unless they get changed.
+
+## 1. Security fixes
+
+Findings from a review of the manifest, services and dependencies on master at 1.3.5. An OSV
+check of all 106 resolved Pub packages found no known vulnerabilities.
+
+| # | Severity | Finding | Fix |
+|---|---|---|---|
+| 1 | Medium | Health Connect permissions don't match the code. `READ_HYDRATION` is declared but never used. The profile import reads weight, height, gender and birth date, but no `READ_WEIGHT`/`READ_HEIGHT` is declared, and gender and birth date aren't available on Android at all. This is the cause of issue #14. | Declare `READ_WEIGHT` and `READ_HEIGHT`, drop `READ_HYDRATION`, and stop requesting `GENDER`/`BIRTH_DATE` on Android. |
+| 2 | Medium | `android:allowBackup` isn't set, so it defaults to `true`: drink history, weight and BAC-related data end up in Google cloud backups and can be copied with `adb backup`. | Add `dataExtractionRules` (Android 12+) and `fullBackupContent` (older) rules, depending on the backup decision below. |
+| 3 | Low | Streak codes from friends aren't validated: names have no length or character limit and values aren't range-checked. | Validate on import (name length, allowed characters, sane streak and day values) and show an error for bad codes. |
+| 4 | Low | A single corrupt JSON entry in storage makes the whole list fail to load (friends, drink logs). | Parse entry by entry, skip and drop bad entries instead of throwing. |
+| 5 | Low | The reminder shows the custom message and the "Drank it" action on the lock screen. | Set notification visibility to private with a neutral public version; make the lock-screen action optional. |
+| 6 | Low | `notificationBackgroundHandler` doesn't await its work, so the isolate can be killed before the drink is saved. | Await `handleNotificationResponse` in the background handler. |
+| 7 | Info | Several packages are behind on major versions; CI has no vulnerability check; the Codeberg release token has access to all repos and doesn't expire. | Upgrade in a separate PR with tests; add an OSV scan to CI; replace the token with one scoped to this repo, with an expiry date. |
+| 8 | Info | No privacy-policy screen for the Health Connect permission rationale intent, which Health Connect expects. | Add a short in-app privacy page and point the rationale intent at it. |
+
+Order: 1 (also closes #14) → 2 → 3 → 4 → 5 → 6 → 8 → 7.
+
+## 2. Notification options
+
+What exists today: a reminder interval in minutes, an active-hours window, a custom message, a
+"Drank it" action that logs a fixed 250 ml, and a batch of 24 scheduled reminders. Sound,
+vibration and importance can only be changed in Android's channel settings.
+
+Planned additions:
+
+- **On/off switch** for reminders, without having to revoke the notification permission.
+- **Snooze** action on the notification (also needed by the alarm mode below).
+- **Stop for the day once the daily goal is reached.**
+- **Configurable "Drank it" amount** instead of the fixed 250 ml.
+- **Don't ask for permissions on every launch**; ask once and offer a button in Settings.
+
+## 3. Alarm-style reminders
+
+An opt-in mode that behaves like an alarm in the stock Clock app.
+
+| Clock app alarm | BetterDrink alarm reminder |
+|---|---|
+| Wakes the screen and shows a full-screen page over the lock screen | A black full-screen page with the time, "Time to drink", and **Drank it** / **Snooze** / **Dismiss** |
+| Rings until you react; the sound loops | Insistent notification (`FLAG_INSISTENT`), so the sound repeats |
+| Plays at alarm volume, even on silent | Sound played on the alarm audio stream (`AudioAttributesUsage.alarm`) |
+| Rings through Do Not Disturb | Notification category `alarm`, which DND allows by default |
+| Vibrates continuously | Repeating vibration pattern |
+| Phone in use: a heads-up banner instead of the full page | Same; Android 10+ doesn't allow a full-screen takeover while the phone is in use |
+| Stops by itself after a while | Times out after a configurable ring duration and counts as missed |
+
+Implementation steps:
+
+1. **Settings section "Alarm reminders"**, off by default:
+   - mode: every reminder, or only after a normal reminder was ignored for X minutes;
+   - ring duration;
+   - snooze length;
+   - sound (system default alarm, or a choice of system alarm sounds).
+2. **Separate notification channel** for alarms (alarm audio, looping sound, vibration,
+   full-screen intent). Normal reminders keep their current channel.
+3. **Full-screen alarm page**, reached from a cold start via `getNotificationAppLaunchDetails`
+   and from the running app via the notification response callback.
+4. **Manifest changes**: `USE_FULL_SCREEN_INTENT`, and `showWhenLocked` / `turnScreenOn` on
+   `MainActivity`. On Android 14+ the full-screen permission must be granted by the user, so the
+   app checks it and links to the right settings page.
+5. **Scheduling logic** (snooze, timeout, "only if ignored") as pure functions in
+   `reminder_scheduler.dart`, with unit tests.
+6. **Testing** on the emulator (Android 10) and on a real Android 14+ phone, including Do Not
+   Disturb and the lock screen.
+
+Only reminders inside the active-hours window can become alarms.
+
+## Open decisions
+
+| Decision | Options | Default if not changed |
+|---|---|---|
+| Backup policy (security #2) | (a) keep Google cloud backup but block `adb backup`, (b) exclude all app data from backups, (c) leave as is | (a) |
+| Alarm mode | every reminder as an alarm, or only after an ignored reminder | user picks in Settings; default "only after ignored" |
+| Notification options | the five listed in section 2 | all five |
