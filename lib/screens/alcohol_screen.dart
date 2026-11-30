@@ -115,7 +115,7 @@ class _AlcoholWarningBanner extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: colorScheme.errorContainer,
-        borderRadius: BorderRadius.circular(appCornerRadius),
+        borderRadius: BorderRadius.circular(AppStyleTokens.of(context).cornerRadius),
       ),
       child: Row(
         children: [

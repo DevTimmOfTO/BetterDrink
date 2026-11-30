@@ -18,7 +18,8 @@ void main() async {
   runApp(const ProviderScope(child: BetterDrinkApp()));
 }
 
-/// Root widget: wires up the Material 3 theme and the tabbed [RootShell].
+/// Root widget: wires up the user's chosen app style and the tabbed
+/// [RootShell].
 class BetterDrinkApp extends ConsumerStatefulWidget {
   const BetterDrinkApp({super.key});
 
@@ -59,10 +60,12 @@ class _BetterDrinkAppState extends ConsumerState<BetterDrinkApp>
           title: 'BetterDrink',
           debugShowCheckedModeBanner: false,
           theme: AppTheme.light(
+            style: themePrefs.style,
             dynamicScheme: useDynamic ? lightDynamic : null,
             fontFamily: themePrefs.fontFamily,
           ),
           darkTheme: AppTheme.dark(
+            style: themePrefs.style,
             dynamicScheme: useDynamic ? darkDynamic : null,
             fontFamily: themePrefs.fontFamily,
           ),

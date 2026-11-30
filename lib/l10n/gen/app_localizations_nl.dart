@@ -524,6 +524,34 @@ class AppLocalizationsNl extends AppLocalizations {
       'Geef de app de accentkleur van je achtergrond (Android 12+) in plaats van het ingebouwde blauwgroen.';
 
   @override
+  String get appStyleTitle => 'App-stijl';
+
+  @override
+  String get appStyleMaterial => 'Material';
+
+  @override
+  String get appStyleCupertino => 'Cupertino';
+
+  @override
+  String get appStyleGlassDeck => 'Glass Deck';
+
+  @override
+  String get appStyleMaterialDescription =>
+      'De oorspronkelijke look: grote afgeronde kaarten die de accentkleur van je apparaat kunnen volgen.';
+
+  @override
+  String get appStyleCupertinoDescription =>
+      'Strak en plat, geïnspireerd op iOS: grijze achtergrond, witte kaarten en blauwe accenten.';
+
+  @override
+  String get appStyleGlassDeckDescription =>
+      'Warme hardware-look: crèmekleurige achtergrond, getinte kaarten met zachte schaduwen, tastbare knoppen en een kleurstreep.';
+
+  @override
+  String get useDynamicColorUnavailable =>
+      'Alleen beschikbaar met de Material-stijl. De andere stijlen hebben hun eigen vaste kleuren.';
+
+  @override
   String get fontFamilyTitle => 'Lettertype';
 
   @override

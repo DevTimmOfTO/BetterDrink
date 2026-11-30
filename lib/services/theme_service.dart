@@ -9,10 +9,12 @@ class ThemeService {
 
   static const _keyUseDynamicColor = 'theme_use_dynamic_color';
   static const _keyFontFamily = 'theme_font_family';
+  static const _keyStyle = 'theme_style';
 
   Future<ThemePreferences> load() async {
     final prefs = await SharedPreferences.getInstance();
     return ThemePreferences(
+      style: AppStyle.fromName(prefs.getString(_keyStyle)),
       useDynamicColor: prefs.getBool(_keyUseDynamicColor) ??
           ThemePreferences.defaults.useDynamicColor,
       fontFamily: prefs.getString(_keyFontFamily),
@@ -21,6 +23,7 @@ class ThemeService {
 
   Future<void> save(ThemePreferences preferences) async {
     final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_keyStyle, preferences.style.name);
     await prefs.setBool(_keyUseDynamicColor, preferences.useDynamicColor);
     final fontFamily = preferences.fontFamily;
     if (fontFamily == null) {

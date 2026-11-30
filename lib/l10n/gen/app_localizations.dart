@@ -1004,6 +1004,54 @@ abstract class AppLocalizations {
   /// **'Theme the app from your wallpaper\'s accent color (Android 12+) instead of the built-in teal.'**
   String get useDynamicColorDescription;
 
+  /// No description provided for @appStyleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App style'**
+  String get appStyleTitle;
+
+  /// No description provided for @appStyleMaterial.
+  ///
+  /// In en, this message translates to:
+  /// **'Material'**
+  String get appStyleMaterial;
+
+  /// No description provided for @appStyleCupertino.
+  ///
+  /// In en, this message translates to:
+  /// **'Cupertino'**
+  String get appStyleCupertino;
+
+  /// No description provided for @appStyleGlassDeck.
+  ///
+  /// In en, this message translates to:
+  /// **'Glass Deck'**
+  String get appStyleGlassDeck;
+
+  /// No description provided for @appStyleMaterialDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The original look: large rounded cards that can follow your device\'s accent color.'**
+  String get appStyleMaterialDescription;
+
+  /// No description provided for @appStyleCupertinoDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean and flat, inspired by iOS: grey grouped background, white cards and blue accents.'**
+  String get appStyleCupertinoDescription;
+
+  /// No description provided for @appStyleGlassDeckDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm hardware look: cream deck, tinted cards with soft shadows, tactile buttons and a color stripe.'**
+  String get appStyleGlassDeckDescription;
+
+  /// No description provided for @useDynamicColorUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Only available with the Material style. The other styles use their own fixed colors.'**
+  String get useDynamicColorUnavailable;
+
   /// No description provided for @fontFamilyTitle.
   ///
   /// In en, this message translates to:

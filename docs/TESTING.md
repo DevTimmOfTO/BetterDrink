@@ -18,6 +18,7 @@ flutter test test/alcohol_calculator_test.dart      # one file
 | `history_aggregator_test.dart` | Day-bucketing and gap-filling for trend charts (`lib/services/history_aggregator.dart`) |
 | `date_key_test.dart` | `YYYY-MM-DD` key formatting (`lib/services/date_key.dart`) |
 | `streak_code_test.dart` | Streak-share code encode/decode round-trip (`lib/services/streak_code.dart`) |
+| `app_theme_test.dart` | App style parsing and per-style theme building (`lib/theme/app_theme.dart`) |
 | `leaderboard_service_test.dart` | Streak advance/reset/gap logic |
 | `widget_test.dart` | Smoke test that the app boots and renders |
 
