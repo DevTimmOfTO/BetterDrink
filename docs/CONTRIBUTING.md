@@ -46,6 +46,15 @@ version is out in the wild. Keep at least one backup of the keystore file somewh
 the machine it's used on (encrypted, e.g. `gpg --symmetric`), and never commit it or
 `key.properties` to git.
 
+### Building a release
+
+1. Bump `version:` in `pubspec.yaml` — the name part (`1.3.5`) and always the build number
+   (`+10`), since Android refuses to install an update whose build number isn't higher.
+2. Run `scripts/build_release.sh`. It builds the signed release APK and copies it to
+   `build/release/BetterDrink-<version>.apk`.
+3. Tag the release commit `v<version>` and publish the release on Codeberg (primary) and
+   GitHub as `BetterDrink-<version>`, with `BetterDrink-<version>.apk` attached.
+
 ## Before opening a PR
 
 ```bash
