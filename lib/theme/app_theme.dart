@@ -233,6 +233,22 @@ class AppTheme {
         elevation: 0,
         scrolledUnderElevation: 0,
       ),
+      // Selected segment in the accent blue rather than Material's default
+      // secondaryContainer (systemGreen tint), which reads as "success".
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          backgroundColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.selected)
+                ? colorScheme.primaryContainer
+                : null,
+          ),
+          foregroundColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.selected)
+                ? colorScheme.primary
+                : colorScheme.onSurface,
+          ),
+        ),
+      ),
       dividerTheme: DividerThemeData(
         color: colorScheme.outline,
         thickness: 0.5,
