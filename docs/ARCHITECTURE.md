@@ -124,9 +124,23 @@ there must not break logging a drink in the app itself.
 navigator — across five tabs (Home/hydration, Sugar, Alcohol, Leaderboard, Settings), so each tab
 keeps its state (countdown timers, scroll position) when switching away and back.
 
-Theming (`lib/theme/app_theme.dart`, driven by `themeProvider`) supports Material You dynamic
-color (derived from the device wallpaper on Android 12+, via the `dynamic_color` package) and an
-optional system font family override, both persisted via `ThemeService` and toggled from Settings.
+Theming (`lib/theme/app_theme.dart`, driven by `themeProvider`) offers three app styles
+(`AppStyle` in `lib/models/theme_preferences.dart`), each a full `ThemeData` for light and dark:
+
+- **Material**: the original Material 3 look with large rounded corners. The only style that
+  honors Material You dynamic color (derived from the device wallpaper on Android 12+, via the
+  `dynamic_color` package).
+- **Cupertino**: flat, iOS-inspired: iOS system colors, small corners, no ripples, and
+  `platform: TargetPlatform.iOS` so page transitions, scroll physics and `.adaptive` widgets
+  (e.g. `SwitchListTile.adaptive`) follow iOS conventions.
+- **Glass Deck**: the warm "boutique hardware" look from the timmofto.dev design system: cream
+  deck palette, bordered cards with soft shadows, raised buttons that sink on press, a
+  four-color accent stripe above the nav bar, and Sora headlines (bundled in `assets/fonts/`).
+
+Values widgets need beyond `ThemeData` (corner radius, accent stripe, nav-bar hairline) live in
+the `AppStyleTokens` theme extension; read them with `AppStyleTokens.of(context)` instead of
+hardcoding radii. Style, dynamic color and an optional system font family override are all
+persisted via `ThemeService` and changed from Settings.
 
 ## Localization
 

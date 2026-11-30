@@ -521,6 +521,34 @@ class AppLocalizationsEn extends AppLocalizations {
       'Theme the app from your wallpaper\'s accent color (Android 12+) instead of the built-in teal.';
 
   @override
+  String get appStyleTitle => 'App style';
+
+  @override
+  String get appStyleMaterial => 'Material';
+
+  @override
+  String get appStyleCupertino => 'Cupertino';
+
+  @override
+  String get appStyleGlassDeck => 'Glass Deck';
+
+  @override
+  String get appStyleMaterialDescription =>
+      'The original look: large rounded cards that can follow your device\'s accent color.';
+
+  @override
+  String get appStyleCupertinoDescription =>
+      'Clean and flat, inspired by iOS: grey grouped background, white cards and blue accents.';
+
+  @override
+  String get appStyleGlassDeckDescription =>
+      'Warm hardware look: cream deck, tinted cards with soft shadows, tactile buttons and a color stripe.';
+
+  @override
+  String get useDynamicColorUnavailable =>
+      'Only available with the Material style. The other styles use their own fixed colors.';
+
+  @override
   String get fontFamilyTitle => 'Font';
 
   @override

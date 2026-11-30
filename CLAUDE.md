@@ -33,7 +33,7 @@ add any replacement trailer or session link.
 
 Tests live in `test/`, one file per pure-logic module (`alcohol_calculator_test.dart`, `sugar_calculator_test.dart`,
 `reminder_scheduler_test.dart`, `achievement_rules_test.dart`, `history_aggregator_test.dart`, `date_key_test.dart`,
-`streak_code_test.dart`) plus `leaderboard_service_test.dart` and the one widget-level test, `widget_test.dart`.
+`streak_code_test.dart`, `app_theme_test.dart`) plus `leaderboard_service_test.dart` and the one widget-level test, `widget_test.dart`.
 See [docs/TESTING.md](docs/TESTING.md) for what's covered and how to add more.
 
 ## Architecture

@@ -111,7 +111,7 @@ class _SugarLimitBanner extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: colorScheme.secondaryContainer,
-        borderRadius: BorderRadius.circular(appCornerRadius),
+        borderRadius: BorderRadius.circular(AppStyleTokens.of(context).cornerRadius),
       ),
       child: Row(
         children: [

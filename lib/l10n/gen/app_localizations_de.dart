@@ -524,6 +524,34 @@ class AppLocalizationsDe extends AppLocalizations {
       'Färbt die App in der Akzentfarbe deines Hintergrundbilds ein (Android 12+), anstelle des eingebauten Türkis.';
 
   @override
+  String get appStyleTitle => 'App-Stil';
+
+  @override
+  String get appStyleMaterial => 'Material';
+
+  @override
+  String get appStyleCupertino => 'Cupertino';
+
+  @override
+  String get appStyleGlassDeck => 'Glass Deck';
+
+  @override
+  String get appStyleMaterialDescription =>
+      'Der ursprüngliche Look: große abgerundete Karten, die sich der Akzentfarbe deines Geräts anpassen können.';
+
+  @override
+  String get appStyleCupertinoDescription =>
+      'Schlicht und flach, inspiriert von iOS: grauer Hintergrund, weiße Karten und blaue Akzente.';
+
+  @override
+  String get appStyleGlassDeckDescription =>
+      'Warmer Hardware-Look: cremefarbener Hintergrund, getönte Karten mit weichen Schatten, haptische Knöpfe und ein Farbstreifen.';
+
+  @override
+  String get useDynamicColorUnavailable =>
+      'Nur mit dem Material-Stil verfügbar. Die anderen Stile haben eigene, feste Farben.';
+
+  @override
   String get fontFamilyTitle => 'Schriftart';
 
   @override

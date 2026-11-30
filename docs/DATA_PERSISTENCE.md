@@ -78,6 +78,7 @@ existing ones.
 
 | Key | Type | Holds |
 |---|---|---|
+| `theme_style` | `String` | App style: `material`, `cupertino` or `glassDeck`; absent/unknown means `material` |
 | `theme_use_dynamic_color` | `bool` | Whether to use Material You dynamic color |
 | `theme_font_family` | `String?` | Android system font family override; absent means Roboto |
 

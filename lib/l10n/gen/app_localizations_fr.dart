@@ -528,6 +528,34 @@ class AppLocalizationsFr extends AppLocalizations {
       'Colore l\'application avec la couleur d\'accent de votre fond d\'écran (Android 12+) au lieu du turquoise intégré.';
 
   @override
+  String get appStyleTitle => 'Style de l\'application';
+
+  @override
+  String get appStyleMaterial => 'Material';
+
+  @override
+  String get appStyleCupertino => 'Cupertino';
+
+  @override
+  String get appStyleGlassDeck => 'Glass Deck';
+
+  @override
+  String get appStyleMaterialDescription =>
+      'Le style d\'origine : de grandes cartes arrondies qui peuvent suivre la couleur d\'accent de votre appareil.';
+
+  @override
+  String get appStyleCupertinoDescription =>
+      'Épuré et plat, inspiré d\'iOS : fond gris, cartes blanches et touches de bleu.';
+
+  @override
+  String get appStyleGlassDeckDescription =>
+      'Style matériel chaleureux : fond crème, cartes teintées aux ombres douces, boutons en relief et bande de couleur.';
+
+  @override
+  String get useDynamicColorUnavailable =>
+      'Disponible uniquement avec le style Material. Les autres styles ont leurs propres couleurs fixes.';
+
+  @override
   String get fontFamilyTitle => 'Police';
 
   @override

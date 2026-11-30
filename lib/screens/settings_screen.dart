@@ -552,9 +552,9 @@ class _TimeField extends StatelessWidget {
   }
 }
 
-/// Appearance options (device accent color, font). Applies immediately on
-/// change rather than being gated behind the Save button, matching how a
-/// live theme preview is normally expected to behave.
+/// Appearance options (app style, device accent color, font). Applies
+/// immediately on change rather than being gated behind the Save button,
+/// matching how a live theme preview is normally expected to behave.
 class _AppearanceSectionBody extends ConsumerWidget {
   const _AppearanceSectionBody();
 
@@ -562,21 +562,62 @@ class _AppearanceSectionBody extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final loc = AppLocalizations.of(context)!;
     final theme = ref.watch(themeProvider);
+    final notifier = ref.read(themeProvider.notifier);
+    final dynamicColorAvailable = theme.style == AppStyle.material;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SwitchListTile(
+        Text(loc.appStyleTitle, style: Theme.of(context).textTheme.labelLarge),
+        const SizedBox(height: 8),
+        SizedBox(
+          width: double.infinity,
+          child: SegmentedButton<AppStyle>(
+            showSelectedIcon: false,
+            segments: [
+              ButtonSegment(
+                value: AppStyle.material,
+                label: Text(loc.appStyleMaterial),
+              ),
+              ButtonSegment(
+                value: AppStyle.cupertino,
+                label: Text(loc.appStyleCupertino),
+              ),
+              ButtonSegment(
+                value: AppStyle.glassDeck,
+                label: Text(loc.appStyleGlassDeck),
+              ),
+            ],
+            selected: {theme.style},
+            onSelectionChanged: (selection) =>
+                notifier.update(theme.copyWith(style: selection.single)),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          switch (theme.style) {
+            AppStyle.material => loc.appStyleMaterialDescription,
+            AppStyle.cupertino => loc.appStyleCupertinoDescription,
+            AppStyle.glassDeck => loc.appStyleGlassDeckDescription,
+          },
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
+        ),
+        const SizedBox(height: 8),
+        SwitchListTile.adaptive(
           contentPadding: EdgeInsets.zero,
           title: Text(loc.useDynamicColorTitle),
-          subtitle: Text(loc.useDynamicColorDescription),
-          value: theme.useDynamicColor,
-          onChanged: (value) => ref.read(themeProvider.notifier).update(
-                ThemePreferences(
-                  useDynamicColor: value,
-                  fontFamily: theme.fontFamily,
-                ),
-              ),
+          subtitle: Text(
+            dynamicColorAvailable
+                ? loc.useDynamicColorDescription
+                : loc.useDynamicColorUnavailable,
+          ),
+          value: dynamicColorAvailable && theme.useDynamicColor,
+          onChanged: dynamicColorAvailable
+              ? (value) =>
+                    notifier.update(theme.copyWith(useDynamicColor: value))
+              : null,
         ),
         const SizedBox(height: 12),
         DropdownButtonFormField<String?>(
@@ -594,12 +635,8 @@ class _AppearanceSectionBody extends ConsumerWidget {
               child: Text(loc.fontFamilyMonospace),
             ),
           ],
-          onChanged: (value) => ref.read(themeProvider.notifier).update(
-                ThemePreferences(
-                  useDynamicColor: theme.useDynamicColor,
-                  fontFamily: value,
-                ),
-              ),
+          onChanged: (value) =>
+              notifier.update(theme.copyWith(fontFamily: () => value)),
         ),
       ],
     );
@@ -626,7 +663,7 @@ class _HealthConnectSectionBody extends ConsumerWidget {
           style: Theme.of(context).textTheme.bodySmall,
         ),
         const SizedBox(height: 8),
-        SwitchListTile(
+        SwitchListTile.adaptive(
           contentPadding: EdgeInsets.zero,
           title: Text(loc.healthConnectSyncTitle),
           value: enabled,
