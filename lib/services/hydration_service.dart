@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:betterdrink/services/date_key.dart';
 import 'package:betterdrink/services/health_connect_service.dart';
+import 'package:betterdrink/services/json_list.dart';
 import 'package:betterdrink/services/leaderboard_service.dart';
 import 'package:betterdrink/services/settings_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -93,9 +94,7 @@ class HydrationService {
   Future<List<WaterEntry>> _readEntries(SharedPreferences prefs) async {
     final raw = prefs.getStringList(_keyEntries);
     if (raw == null) return _migrateLegacyData(prefs);
-    return raw
-        .map((e) => WaterEntry.fromJson(jsonDecode(e) as Map<String, dynamic>))
-        .toList();
+    return decodeJsonList(raw, WaterEntry.fromJson);
   }
 
   /// One-time migration from the pre-#1 storage format (a single
@@ -107,17 +106,23 @@ class HydrationService {
     final entries = <WaterEntry>[];
     final historyRaw = prefs.getString(_keyLegacyHistory);
     if (historyRaw != null) {
-      final history = jsonDecode(historyRaw) as Map<String, dynamic>;
-      history.forEach((day, ml) {
-        final volume = (ml as num).toInt();
-        if (volume > 0) {
-          entries.add(WaterEntry(
-            id: 'migrated_$day',
-            volumeMl: volume,
-            timestamp: _middayOf(day),
-          ));
-        }
-      });
+      try {
+        final history = jsonDecode(historyRaw) as Map<String, dynamic>;
+        history.forEach((day, ml) {
+          final volume = (ml as num).toInt();
+          if (volume > 0) {
+            entries.add(WaterEntry(
+              id: 'migrated_$day',
+              volumeMl: volume,
+              timestamp: _middayOf(day),
+            ));
+          }
+        });
+      } catch (_) {
+        // Corrupt legacy history: keep whatever days were read before the
+        // bad one. Throwing here would fail every load, since the legacy
+        // keys are only cleared once the migration completes.
+      }
     }
     final legacyTodayMl = prefs.getInt(_keyLegacyTodayMl) ?? 0;
     if (legacyTodayMl > 0) {

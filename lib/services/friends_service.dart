@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/friend_snapshot.dart';
+import 'json_list.dart';
 
 /// Persists imported friend streak snapshots. Purely local — snapshots
 /// only enter via a user manually pasting a code shared through some
@@ -29,9 +30,7 @@ class FriendsService {
   Future<List<FriendSnapshot>> loadFriends() async {
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getStringList(_keyFriends) ?? const [];
-    return raw
-        .map((e) => FriendSnapshot.fromJson(jsonDecode(e) as Map<String, dynamic>))
-        .toList();
+    return decodeJsonList(raw, FriendSnapshot.fromJson);
   }
 
   Future<void> saveFriends(List<FriendSnapshot> friends) async {

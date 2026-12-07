@@ -8,7 +8,10 @@ its shape changed.
 
 Entry lists are stored as `List<String>` where each string is one JSON-encoded model
 (`jsonEncode(entry.toJson())`); this keeps each entry decodable independently, at the cost of
-re-encoding the whole list on every write.
+re-encoding the whole list on every write. Lists are read through `decodeJsonList`
+(`lib/services/json_list.dart`), which skips an entry that doesn't decode instead of failing the
+whole list; the skipped entry is dropped on the list's next save. If a model's `fromJson` changes
+shape, keep it able to read the old shape, or old entries will be silently dropped.
 
 ## `HydrationService` — `lib/services/hydration_service.dart`
 

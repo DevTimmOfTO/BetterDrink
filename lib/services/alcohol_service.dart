@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/drink_entry.dart';
 import '../models/user_profile.dart';
+import 'json_list.dart';
 
 /// Persists logged drinks and the user's BAC-calculation profile.
 class AlcoholService {
@@ -25,8 +26,7 @@ class AlcoholService {
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getStringList(_keyDrinks) ?? const [];
     final cutoff = DateTime.now().subtract(_historyRetention);
-    final drinks = raw
-        .map((e) => DrinkEntry.fromJson(jsonDecode(e) as Map<String, dynamic>))
+    final drinks = decodeJsonList(raw, DrinkEntry.fromJson)
         .where((d) => d.timestamp.isAfter(cutoff))
         .toList()
       ..sort((a, b) => b.timestamp.compareTo(a.timestamp));
