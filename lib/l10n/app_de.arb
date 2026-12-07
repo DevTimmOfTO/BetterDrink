@@ -195,11 +195,10 @@
   },
   "errorAgeWeight": "Gib ein gültiges Alter und Gewicht ein",
   "importFromHealthConnect": "Aus Health Connect importieren",
-  "importFromHealthConnectDescription": "Lade dein Alter, Geschlecht und Gewicht aus Google Health Connect, um deine Alkoholberechnung zu personalisieren.",
+  "importFromHealthConnectDescription": "Lade dein Gewicht aus Google Health Connect, um deine Alkoholberechnung zu personalisieren.",
   "healthConnectProfileImportSuccess": "Profil aus Health Connect importiert",
   "healthConnectProfileImportFailed": "Fehler beim Importieren des Profils aus Health Connect",
   "healthConnectProfileNoData": "Keine Profildaten in Health Connect verfügbar",
-  "healthConnectImportDialogTitle": "Wähle aus, was importiert werden soll",
   "import": "Importieren",
 
   "notificationTitle": "Bleib hydriert 💧",

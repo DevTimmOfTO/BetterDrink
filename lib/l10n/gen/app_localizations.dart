@@ -1151,7 +1151,7 @@ abstract class AppLocalizations {
   /// No description provided for @importFromHealthConnectDescription.
   ///
   /// In en, this message translates to:
-  /// **'Load your age, sex, and weight from Google Health Connect to personalize your BAC estimate.'**
+  /// **'Load your weight from Google Health Connect to personalize your BAC estimate.'**
   String get importFromHealthConnectDescription;
 
   /// No description provided for @healthConnectProfileImportSuccess.
@@ -1171,12 +1171,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No profile data available in Health Connect'**
   String get healthConnectProfileNoData;
-
-  /// No description provided for @healthConnectImportDialogTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose what to import'**
-  String get healthConnectImportDialogTitle;
 
   /// No description provided for @import.
   ///

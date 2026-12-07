@@ -89,7 +89,8 @@ once today's logged drinks alone cross it — not medical advice, just a nudge. 
 - **Reminders**: interval, active-hours window, custom message, daily goal — `ReminderSettings`
   model, `SettingsService` persistence, consumed by `NotificationService` (see ARCHITECTURE.md).
 - **Alcohol profile**: sex/age/weight, used only to personalize the BAC estimate — `UserProfile`
-  model via `AlcoholService`.
+  model via `AlcoholService`. "Import from Health Connect" fills in the weight only
+  (`HealthConnectService.requestProfileReadPermissions` + `readWeightKg`), after a confirm dialog.
 - **Appearance**: app style picker (Material, Cupertino, Glass Deck), Material You dynamic color
   toggle (Material style only) and an optional system font family override —
   `ThemePreferences` model, `ThemeService` persistence, read by `BetterDrinkApp` in `lib/main.dart`.

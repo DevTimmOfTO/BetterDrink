@@ -604,7 +604,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get importFromHealthConnectDescription =>
-      'Load your age, sex, and weight from Google Health Connect to personalize your BAC estimate.';
+      'Load your weight from Google Health Connect to personalize your BAC estimate.';
 
   @override
   String get healthConnectProfileImportSuccess =>
@@ -617,9 +617,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get healthConnectProfileNoData =>
       'No profile data available in Health Connect';
-
-  @override
-  String get healthConnectImportDialogTitle => 'Choose what to import';
 
   @override
   String get import => 'Import';

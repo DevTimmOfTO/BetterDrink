@@ -195,11 +195,10 @@
   },
   "errorAgeWeight": "Voer een geldige leeftijd en een geldig gewicht in",
   "importFromHealthConnect": "Importeren uit Health Connect",
-  "importFromHealthConnectDescription": "Laad je leeftijd, geslacht en gewicht uit Google Health Connect om de schatting van je bloedalcoholgehalte te personaliseren.",
+  "importFromHealthConnectDescription": "Laad je gewicht uit Google Health Connect om de schatting van je bloedalcoholgehalte te personaliseren.",
   "healthConnectProfileImportSuccess": "Profiel geïmporteerd uit Health Connect",
   "healthConnectProfileImportFailed": "Profiel importeren uit Health Connect is mislukt",
   "healthConnectProfileNoData": "Geen profielgegevens beschikbaar in Health Connect",
-  "healthConnectImportDialogTitle": "Kies wat je wilt importeren",
   "import": "Importeren",
 
   "notificationTitle": "Blijf gehydrateerd 💧",

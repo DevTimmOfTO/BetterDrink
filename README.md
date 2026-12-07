@@ -22,7 +22,7 @@ consumption.
 - Today's credited intake is shown on the Home tab.
 - A **Trends** chart shows your daily intake (ml) over the last 14 days.
 - Optionally mirror logged water entries to **Google Health Connect** as Hydration records
-  (Settings) — a one-way, best-effort sync; nothing is ever read back from Health Connect.
+  (Settings) — a one-way, best-effort sync; hydration is never read back from Health Connect.
 
 ### Sugar tracking
 - One-tap logging for typical sugary drinks (soda, juice, energy drinks, ...) with realistic
@@ -62,7 +62,7 @@ consumption.
 - Custom notification message.
 - Daily hydration goal (ml), used to track goal-hit achievements.
 - Alcohol profile (sex, age, weight) used only to personalize the BAC estimate — it never leaves
-  the device.
+  the device. Weight can be imported from Google Health Connect.
 - Appearance: three app styles (Material, iOS-inspired Cupertino, warm Glass Deck), Material You
   dynamic color (Android 12+) and an optional system font family.
 - Google Health Connect sync toggle for hydration entries.

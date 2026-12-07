@@ -609,7 +609,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get importFromHealthConnectDescription =>
-      'Lade dein Alter, Geschlecht und Gewicht aus Google Health Connect, um deine Alkoholberechnung zu personalisieren.';
+      'Lade dein Gewicht aus Google Health Connect, um deine Alkoholberechnung zu personalisieren.';
 
   @override
   String get healthConnectProfileImportSuccess =>
@@ -622,10 +622,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get healthConnectProfileNoData =>
       'Keine Profildaten in Health Connect verfügbar';
-
-  @override
-  String get healthConnectImportDialogTitle =>
-      'Wähle aus, was importiert werden soll';
 
   @override
   String get import => 'Importieren';

@@ -1,8 +1,8 @@
 # Roadmap: security fixes and notification work
 
-Status: **planned, not started** (written 2026-11-30, against 1.3.5). Each section below is meant
-to become its own branch and PR. Open decisions are listed at the end; the defaults noted there
-apply unless they get changed.
+Status: **in progress**. Security #1 is done; everything else is planned (written 2026-11-30,
+against 1.3.5). Each section below is meant to become its own branch and PR. Open decisions are
+listed at the end; the defaults noted there apply unless they get changed.
 
 ## 1. Security fixes
 
@@ -21,6 +21,12 @@ check of all 106 resolved Pub packages found no known vulnerabilities.
 | 8 | Info | No privacy-policy screen for the Health Connect permission rationale intent, which Health Connect expects. | Add a short in-app privacy page and point the rationale intent at it. |
 
 Order: 1 (also closes #14) → 2 → 3 → 4 → 5 → 6 → 8 → 7.
+
+**#1 done.** The import also never reached Android's permission dialog: the code passed four
+types but one permission to the `health` plugin, which throws on the mismatch, and the error was
+swallowed. The fix differs from the table in one point: `READ_HEIGHT` wasn't added, because
+height isn't used anywhere (the BAC estimate only needs sex, age and weight). The import now asks
+for `READ_WEIGHT` only and fills in the weight. Age and sex are always entered by hand.
 
 ## 2. Notification options
 

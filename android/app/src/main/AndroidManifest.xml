@@ -3,8 +3,12 @@
     <uses-permission android:name="android.permission.VIBRATE"/>
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
-    <uses-permission android:name="android.permission.health.READ_HYDRATION"/>
+    <!-- Health Connect: hydration sync only writes; the alcohol-profile
+         import only reads weight. Keep this list in sync with the types
+         HealthConnectService requests, or Health Connect denies the request
+         without showing a dialog. -->
     <uses-permission android:name="android.permission.health.WRITE_HYDRATION"/>
+    <uses-permission android:name="android.permission.health.READ_WEIGHT"/>
 
     <application
         android:label="BetterDrink"

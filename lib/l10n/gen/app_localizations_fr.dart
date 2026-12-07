@@ -612,7 +612,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get importFromHealthConnectDescription =>
-      'Chargez votre âge, votre sexe et votre poids depuis Google Health Connect pour personnaliser votre estimation d\'alcoolémie.';
+      'Chargez votre poids depuis Google Health Connect pour personnaliser votre estimation d\'alcoolémie.';
 
   @override
   String get healthConnectProfileImportSuccess =>
@@ -625,9 +625,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get healthConnectProfileNoData =>
       'Aucune donnée de profil disponible dans Health Connect';
-
-  @override
-  String get healthConnectImportDialogTitle => 'Choisissez quoi importer';
 
   @override
   String get import => 'Importer';

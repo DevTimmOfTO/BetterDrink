@@ -195,11 +195,10 @@
   },
   "errorAgeWeight": "Entrez un âge et un poids valides",
   "importFromHealthConnect": "Importer depuis Health Connect",
-  "importFromHealthConnectDescription": "Chargez votre âge, votre sexe et votre poids depuis Google Health Connect pour personnaliser votre estimation d'alcoolémie.",
+  "importFromHealthConnectDescription": "Chargez votre poids depuis Google Health Connect pour personnaliser votre estimation d'alcoolémie.",
   "healthConnectProfileImportSuccess": "Profil importé depuis Health Connect",
   "healthConnectProfileImportFailed": "Échec de l'importation du profil depuis Health Connect",
   "healthConnectProfileNoData": "Aucune donnée de profil disponible dans Health Connect",
-  "healthConnectImportDialogTitle": "Choisissez quoi importer",
   "import": "Importer",
 
   "notificationTitle": "Restez hydraté·e 💧",

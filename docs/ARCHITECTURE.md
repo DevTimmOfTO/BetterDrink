@@ -118,6 +118,13 @@ opt-in is persisted; turning it off just persists `false` without calling the pl
 restart — far more than switching off this one feature). `syncWaterEntry` never throws; a failure
 there must not break logging a drink in the app itself.
 
+The same service also reads the latest **weight** for the alcohol profile ("Import from Health
+Connect" in Settings). Weight is the only profile field Health Connect has: it has no sex or
+birth-date record (those are HealthKit-only), so age and sex are always entered by hand. Health
+Connect only grants permissions that are declared in `AndroidManifest.xml`, so the manifest's
+`health.*` permissions (`WRITE_HYDRATION`, `READ_WEIGHT`) must match the types the service requests.
+An undeclared type is denied without a dialog.
+
 ## Navigation and theming
 
 `RootShell` (`lib/navigation/root_shell.dart`) uses an `IndexedStack` — not a route-based

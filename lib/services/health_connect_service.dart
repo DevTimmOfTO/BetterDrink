@@ -1,7 +1,6 @@
 import 'package:health/health.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../models/user_profile.dart';
 import '../models/water_entry.dart';
 
 /// Outcome of [HealthConnectService.setEnabled], used by the settings UI to
@@ -9,6 +8,15 @@ import '../models/water_entry.dart';
 enum HealthConnectSyncResult {
   enabled,
   disabled,
+  needsHealthConnectInstall,
+  permissionDenied,
+}
+
+/// Outcome of [HealthConnectService.requestProfileReadPermissions], so the
+/// settings UI can tell "Health Connect is missing" and "permission denied"
+/// apart from "no data".
+enum HealthConnectReadAccess {
+  granted,
   needsHealthConnectInstall,
   permissionDenied,
 }
@@ -24,12 +32,12 @@ class HealthConnectService {
 
   static const _keyEnabled = 'health_connect_sync_enabled';
   static const _waterTypes = [HealthDataType.WATER];
-  static const _profileTypes = [
-    HealthDataType.WEIGHT,
-    HealthDataType.HEIGHT,
-    HealthDataType.GENDER,
-    HealthDataType.BIRTH_DATE,
-  ];
+
+  /// Weight is the only alcohol-profile field Health Connect can supply:
+  /// it has no sex or birth-date record (those exist only in Apple
+  /// HealthKit), and height isn't part of the BAC estimate. Every type here
+  /// needs a matching READ_* permission in AndroidManifest.xml.
+  static const _profileTypes = [HealthDataType.WEIGHT];
 
   final Health _health = Health();
   bool _configured = false;
@@ -50,23 +58,27 @@ class HealthConnectService {
     await prefs.setBool(_keyEnabled, value);
   }
 
-  /// Request READ permissions for profile data (weight, height, gender, birth date)
-  /// from Health Connect. Returns true if permissions were granted.
-  Future<bool> requestProfileReadPermissions() async {
+  /// Checks Health Connect is available (prompting a Play Store
+  /// install/update if not) and requests READ access for the profile types.
+  Future<HealthConnectReadAccess> requestProfileReadPermissions() async {
     await _ensureConfigured();
     try {
       final status = await _health.getHealthConnectSdkStatus();
       if (status != HealthConnectSdkStatus.sdkAvailable) {
         await _health.installHealthConnect();
-        return false;
+        return HealthConnectReadAccess.needsHealthConnectInstall;
       }
+      // The plugin needs exactly one permission per type and throws
+      // otherwise, so build the list from _profileTypes.
       final granted = await _health.requestAuthorization(
         _profileTypes,
-        permissions: const [HealthDataAccess.READ],
+        permissions: List.filled(_profileTypes.length, HealthDataAccess.READ),
       );
-      return granted;
+      return granted
+          ? HealthConnectReadAccess.granted
+          : HealthConnectReadAccess.permissionDenied;
     } catch (_) {
-      return false;
+      return HealthConnectReadAccess.permissionDenied;
     }
   }
 
@@ -97,114 +109,6 @@ class HealthConnectService {
     } catch (_) {
       return null;
     }
-  }
-
-  /// Reads the latest height from Health Connect in meters.
-  /// Returns null if not available or on error.
-  Future<double?> readHeightM() async {
-    await _ensureConfigured();
-    try {
-      final now = DateTime.now();
-      final oneYearAgo = now.subtract(const Duration(days: 365));
-      final data = await _health.getHealthDataFromTypes(
-        types: [HealthDataType.HEIGHT],
-        startTime: oneYearAgo,
-        endTime: now,
-        preferredUnits: {HealthDataType.HEIGHT: HealthDataUnit.METER},
-      );
-      if (data.isEmpty) return null;
-      
-      // Get the most recent data point
-      data.sort((a, b) => b.dateFrom.compareTo(a.dateFrom));
-      final latest = data.first;
-      
-      // The value should be a NumericHealthValue
-      if (latest.value is NumericHealthValue) {
-        return (latest.value as NumericHealthValue).numericValue.toDouble();
-      }
-      return null;
-    } catch (_) {
-      return null;
-    }
-  }
-
-  /// Reads gender from Health Connect.
-  /// Returns null if not available or on error.
-  Future<Sex?> readGender() async {
-    await _ensureConfigured();
-    try {
-      final now = DateTime.now();
-      final oneYearAgo = now.subtract(const Duration(days: 365));
-      final data = await _health.getHealthDataFromTypes(
-        types: [HealthDataType.GENDER],
-        startTime: oneYearAgo,
-        endTime: now,
-      );
-      if (data.isEmpty) return null;
-      
-      final latest = data.first;
-      // Gender is typically returned as a numeric value (0, 1, 2, etc.)
-      // We need to map it to our Sex enum
-      // Based on Android Health Connect: FEMALE = 1, MALE = 2, OTHER = 0 or 3
-      if (latest.value is NumericHealthValue) {
-        final genderValue = (latest.value as NumericHealthValue).numericValue;
-        // Map Health Connect gender values to our Sex enum
-        // Health Connect uses: UNKNOWN = 0, FEMALE = 1, MALE = 2, OTHER = 3
-        if (genderValue == 1) return Sex.female;
-        if (genderValue == 2) return Sex.male;
-        if (genderValue == 3) return Sex.other;
-        // 0 or any other value -> use other as default
-        return Sex.other;
-      }
-      return null;
-    } catch (_) {
-      return null;
-    }
-  }
-
-  /// Reads birth date from Health Connect.
-  /// Returns null if not available or on error.
-  Future<DateTime?> readBirthDate() async {
-    await _ensureConfigured();
-    try {
-      final now = DateTime.now();
-      final oneYearAgo = now.subtract(const Duration(days: 365));
-      final data = await _health.getHealthDataFromTypes(
-        types: [HealthDataType.BIRTH_DATE],
-        startTime: oneYearAgo,
-        endTime: now,
-      );
-      if (data.isEmpty) return null;
-      
-      final latest = data.first;
-      // Birth date might be returned as a DateTime in the value
-      // or we can use the dateFrom field
-      if (latest.value is NumericHealthValue) {
-        // The numeric value might be a timestamp in milliseconds
-        final timestamp = (latest.value as NumericHealthValue).numericValue;
-        return DateTime.fromMillisecondsSinceEpoch(timestamp.toInt());
-      }
-      // Try using dateFrom as fallback
-      return latest.dateFrom;
-    } catch (_) {
-      return null;
-    }
-  }
-
-  /// Reads age from Health Connect based on birth date.
-  /// Returns null if birth date not available or on error.
-  Future<int?> readAge() async {
-    final birthDate = await readBirthDate();
-    if (birthDate == null) return null;
-    
-    final now = DateTime.now();
-    int age = now.year - birthDate.year;
-    // Adjust if birthday hasn't occurred yet this year
-    if (now.month < birthDate.month || 
-        (now.month == birthDate.month && now.day < birthDate.day)) {
-      age--;
-    }
-    return age > 0 ? age : null;
   }
 
   /// Turning sync on checks Health Connect availability (prompting a Play
