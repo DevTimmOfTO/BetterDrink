@@ -7,6 +7,7 @@ class ReminderSettings {
     required this.activeEndMinutes,
     this.message,
     required this.dailyGoalMl,
+    this.showOnLockScreen = true,
   });
 
   static const ReminderSettings defaults = ReminderSettings(
@@ -41,12 +42,18 @@ class ReminderSettings {
   /// achievements.
   final int dailyGoalMl;
 
+  /// Whether reminders appear on a secure lock screen. When false, the
+  /// reminder (message and "Drank it" action) only shows once the phone is
+  /// unlocked -- see `NotificationService`.
+  final bool showOnLockScreen;
+
   ReminderSettings copyWith({
     int? intervalMinutes,
     int? activeStartMinutes,
     int? activeEndMinutes,
     String? message,
     int? dailyGoalMl,
+    bool? showOnLockScreen,
   }) {
     return ReminderSettings(
       intervalMinutes: intervalMinutes ?? this.intervalMinutes,
@@ -54,6 +61,7 @@ class ReminderSettings {
       activeEndMinutes: activeEndMinutes ?? this.activeEndMinutes,
       message: message ?? this.message,
       dailyGoalMl: dailyGoalMl ?? this.dailyGoalMl,
+      showOnLockScreen: showOnLockScreen ?? this.showOnLockScreen,
     );
   }
 }

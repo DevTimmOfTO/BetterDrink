@@ -483,6 +483,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get notificationMessageTitle => 'Benachrichtigungstext';
 
   @override
+  String get showOnLockScreenTitle => 'Auf dem Sperrbildschirm anzeigen';
+
+  @override
+  String get showOnLockScreenDescription =>
+      'Wenn aus, erscheinen Erinnerungen und ihre Schaltfläche „Getrunken“ erst, wenn das Gerät entsperrt ist.';
+
+  @override
   String get alcoholProfileTitle => 'Alkoholprofil';
 
   @override
@@ -515,6 +522,18 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get appearanceTitle => 'Darstellung';
+
+  @override
+  String get themeModeTitle => 'Design';
+
+  @override
+  String get themeModeSystem => 'System';
+
+  @override
+  String get themeModeLight => 'Hell';
+
+  @override
+  String get themeModeDark => 'Dunkel';
 
   @override
   String get useDynamicColorTitle => 'Geräte-Akzentfarbe verwenden';
@@ -609,7 +628,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get importFromHealthConnectDescription =>
-      'Lade dein Alter, Geschlecht und Gewicht aus Google Health Connect, um deine Alkoholberechnung zu personalisieren.';
+      'Lade dein Gewicht aus Google Health Connect, um deine Alkoholberechnung zu personalisieren.';
 
   @override
   String get healthConnectProfileImportSuccess =>
@@ -622,10 +641,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get healthConnectProfileNoData =>
       'Keine Profildaten in Health Connect verfügbar';
-
-  @override
-  String get healthConnectImportDialogTitle =>
-      'Wähle aus, was importiert werden soll';
 
   @override
   String get import => 'Importieren';

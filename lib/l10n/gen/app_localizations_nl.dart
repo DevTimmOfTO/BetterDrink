@@ -483,6 +483,13 @@ class AppLocalizationsNl extends AppLocalizations {
   String get notificationMessageTitle => 'Meldingstekst';
 
   @override
+  String get showOnLockScreenTitle => 'Tonen op vergrendelscherm';
+
+  @override
+  String get showOnLockScreenDescription =>
+      'Als dit uit staat, verschijnen herinneringen en hun knop \'Gedronken\' pas als het apparaat ontgrendeld is.';
+
+  @override
   String get alcoholProfileTitle => 'Alcoholprofiel';
 
   @override
@@ -515,6 +522,18 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get appearanceTitle => 'Weergave';
+
+  @override
+  String get themeModeTitle => 'Thema';
+
+  @override
+  String get themeModeSystem => 'Systeem';
+
+  @override
+  String get themeModeLight => 'Licht';
+
+  @override
+  String get themeModeDark => 'Donker';
 
   @override
   String get useDynamicColorTitle => 'Accentkleur van apparaat gebruiken';
@@ -610,7 +629,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get importFromHealthConnectDescription =>
-      'Laad je leeftijd, geslacht en gewicht uit Google Health Connect om de schatting van je bloedalcoholgehalte te personaliseren.';
+      'Laad je gewicht uit Google Health Connect om de schatting van je bloedalcoholgehalte te personaliseren.';
 
   @override
   String get healthConnectProfileImportSuccess =>
@@ -623,9 +642,6 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get healthConnectProfileNoData =>
       'Geen profielgegevens beschikbaar in Health Connect';
-
-  @override
-  String get healthConnectImportDialogTitle => 'Kies wat je wilt importeren';
 
   @override
   String get import => 'Importeren';

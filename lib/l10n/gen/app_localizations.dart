@@ -926,6 +926,18 @@ abstract class AppLocalizations {
   /// **'Notification message'**
   String get notificationMessageTitle;
 
+  /// No description provided for @showOnLockScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show on lock screen'**
+  String get showOnLockScreenTitle;
+
+  /// No description provided for @showOnLockScreenDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'When off, reminders and their \"Drank it\" button only appear once the phone is unlocked.'**
+  String get showOnLockScreenDescription;
+
   /// No description provided for @alcoholProfileTitle.
   ///
   /// In en, this message translates to:
@@ -991,6 +1003,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Appearance'**
   String get appearanceTitle;
+
+  /// No description provided for @themeModeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get themeModeTitle;
+
+  /// No description provided for @themeModeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get themeModeSystem;
+
+  /// No description provided for @themeModeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeModeLight;
+
+  /// No description provided for @themeModeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeModeDark;
 
   /// No description provided for @useDynamicColorTitle.
   ///
@@ -1151,7 +1187,7 @@ abstract class AppLocalizations {
   /// No description provided for @importFromHealthConnectDescription.
   ///
   /// In en, this message translates to:
-  /// **'Load your age, sex, and weight from Google Health Connect to personalize your BAC estimate.'**
+  /// **'Load your weight from Google Health Connect to personalize your BAC estimate.'**
   String get importFromHealthConnectDescription;
 
   /// No description provided for @healthConnectProfileImportSuccess.
@@ -1171,12 +1207,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No profile data available in Health Connect'**
   String get healthConnectProfileNoData;
-
-  /// No description provided for @healthConnectImportDialogTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose what to import'**
-  String get healthConnectImportDialogTitle;
 
   /// No description provided for @import.
   ///

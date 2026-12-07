@@ -486,6 +486,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get notificationMessageTitle => 'Message de notification';
 
   @override
+  String get showOnLockScreenTitle => 'Afficher sur l\'écran de verrouillage';
+
+  @override
+  String get showOnLockScreenDescription =>
+      'Si désactivé, les rappels et leur bouton « J\'ai bu » n\'apparaissent qu\'une fois l\'appareil déverrouillé.';
+
+  @override
   String get alcoholProfileTitle => 'Profil alcool';
 
   @override
@@ -518,6 +525,18 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get appearanceTitle => 'Apparence';
+
+  @override
+  String get themeModeTitle => 'Thème';
+
+  @override
+  String get themeModeSystem => 'Système';
+
+  @override
+  String get themeModeLight => 'Clair';
+
+  @override
+  String get themeModeDark => 'Sombre';
 
   @override
   String get useDynamicColorTitle =>
@@ -612,7 +631,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get importFromHealthConnectDescription =>
-      'Chargez votre âge, votre sexe et votre poids depuis Google Health Connect pour personnaliser votre estimation d\'alcoolémie.';
+      'Chargez votre poids depuis Google Health Connect pour personnaliser votre estimation d\'alcoolémie.';
 
   @override
   String get healthConnectProfileImportSuccess =>
@@ -625,9 +644,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get healthConnectProfileNoData =>
       'Aucune donnée de profil disponible dans Health Connect';
-
-  @override
-  String get healthConnectImportDialogTitle => 'Choisissez quoi importer';
 
   @override
   String get import => 'Importer';

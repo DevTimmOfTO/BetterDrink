@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/sugar_entry.dart';
+import 'json_list.dart';
 
 /// Persists logged sugary drinks, using the same 30-day retention policy
 /// as [AlcoholService].
@@ -22,8 +23,7 @@ class SugarService {
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getStringList(_keyDrinks) ?? const [];
     final cutoff = DateTime.now().subtract(_historyRetention);
-    final drinks = raw
-        .map((e) => SugarEntry.fromJson(jsonDecode(e) as Map<String, dynamic>))
+    final drinks = decodeJsonList(raw, SugarEntry.fromJson)
         .where((d) => d.timestamp.isAfter(cutoff))
         .toList()
       ..sort((a, b) => b.timestamp.compareTo(a.timestamp));

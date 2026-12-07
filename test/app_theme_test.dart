@@ -17,6 +17,20 @@ void main() {
     });
   });
 
+  group('ThemePreferences.themeModeFromName', () {
+    test('parses every persisted theme mode name', () {
+      for (final mode in ThemeMode.values) {
+        expect(ThemePreferences.themeModeFromName(mode.name), mode);
+      }
+    });
+
+    test('falls back to system for missing or unknown values', () {
+      expect(ThemePreferences.themeModeFromName(null), ThemeMode.system);
+      expect(ThemePreferences.themeModeFromName('dim'), ThemeMode.system);
+      expect(ThemePreferences.defaults.themeMode, ThemeMode.system);
+    });
+  });
+
   group('AppTheme.build', () {
     test('builds every style in both brightnesses with style tokens', () {
       for (final style in AppStyle.values) {

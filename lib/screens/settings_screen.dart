@@ -9,7 +9,6 @@ import '../providers/health_connect_provider.dart';
 import '../providers/profile_provider.dart';
 import '../providers/settings_provider.dart';
 import '../providers/theme_provider.dart';
-import '../services/alcohol_service.dart';
 import '../services/health_connect_service.dart';
 
 /// Settings tab: hydration reminder configuration (interval, active hours,
@@ -30,6 +29,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   late final TextEditingController _weightController;
   late int _activeStartMinutes;
   late int _activeEndMinutes;
+  late bool _showOnLockScreen;
   late Sex _sex;
   bool _settingsInitialized = false;
   bool _profileInitialized = false;
@@ -45,6 +45,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     _weightController = TextEditingController();
     _activeStartMinutes = ReminderSettings.defaults.activeStartMinutes;
     _activeEndMinutes = ReminderSettings.defaults.activeEndMinutes;
+    _showOnLockScreen = ReminderSettings.defaults.showOnLockScreen;
     _sex = UserProfile.defaults.sex;
   }
 
@@ -87,6 +88,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     _dailyGoalController.text = settings.dailyGoalMl.toString();
     _activeStartMinutes = settings.activeStartMinutes;
     _activeEndMinutes = settings.activeEndMinutes;
+    _showOnLockScreen = settings.showOnLockScreen;
   }
 
   void _syncFromProfile(UserProfile profile) {
@@ -151,6 +153,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             activeEndMinutes: _activeEndMinutes,
             message: message.isEmpty ? null : message,
             dailyGoalMl: dailyGoalMl,
+            showOnLockScreen: _showOnLockScreen,
           ),
         );
     await ref.read(profileProvider.notifier).update(
@@ -163,112 +166,72 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     }
   }
 
-  String _sexLabel(AppLocalizations loc, Sex sex) => switch (sex) {
-        Sex.male => loc.maleLabel,
-        Sex.female => loc.femaleLabel,
-        Sex.other => loc.otherLabel,
-      };
-
-  /// Shows a checkbox picker for whichever fields Health Connect actually
-  /// has data for, pre-checked. Returns the fields the user confirmed
-  /// importing, or null if they cancelled.
-  Future<HealthConnectProfileFields?> _showImportSelectionDialog(
-    AppLocalizations loc,
-    HealthConnectProfileFields available,
-  ) {
-    bool importSex = available.sex != null;
-    bool importAge = available.age != null;
-    bool importWeight = available.weightKg != null;
-
-    return showDialog<HealthConnectProfileFields>(
+  /// Shows the latest weight Health Connect has on record and asks before
+  /// putting it into the profile. Returns true if the user confirmed.
+  Future<bool> _confirmWeightImport(AppLocalizations loc, double weightKg) async {
+    final confirmed = await showDialog<bool>(
       context: context,
-      builder: (dialogContext) => StatefulBuilder(
-        builder: (context, setDialogState) {
-          final anySelected = importSex || importAge || importWeight;
-          return AlertDialog(
-            title: Text(loc.healthConnectImportDialogTitle),
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (available.sex != null)
-                  CheckboxListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(loc.sexLabel),
-                    subtitle: Text(_sexLabel(loc, available.sex!)),
-                    value: importSex,
-                    onChanged: (value) =>
-                        setDialogState(() => importSex = value ?? false),
-                  ),
-                if (available.age != null)
-                  CheckboxListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(loc.ageLabel),
-                    subtitle: Text('${available.age} ${loc.yearsUnit}'),
-                    value: importAge,
-                    onChanged: (value) =>
-                        setDialogState(() => importAge = value ?? false),
-                  ),
-                if (available.weightKg != null)
-                  CheckboxListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(loc.weightLabel),
-                    subtitle: Text(
-                      '${available.weightKg!.toStringAsFixed(0)} ${loc.kgUnit}',
-                    ),
-                    value: importWeight,
-                    onChanged: (value) =>
-                        setDialogState(() => importWeight = value ?? false),
-                  ),
-              ],
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(dialogContext).pop(),
-                child: Text(loc.cancel),
-              ),
-              FilledButton(
-                onPressed: anySelected
-                    ? () => Navigator.of(dialogContext).pop(
-                          HealthConnectProfileFields(
-                            sex: importSex ? available.sex : null,
-                            age: importAge ? available.age : null,
-                            weightKg: importWeight ? available.weightKg : null,
-                          ),
-                        )
-                    : null,
-                child: Text(loc.import),
-              ),
-            ],
-          );
-        },
+      builder: (dialogContext) => AlertDialog(
+        title: Text(loc.importFromHealthConnect),
+        content: ListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(loc.weightLabel),
+          subtitle: Text('${weightKg.toStringAsFixed(0)} ${loc.kgUnit}'),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(loc.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(loc.import),
+          ),
+        ],
       ),
     );
+    return confirmed ?? false;
   }
 
+  /// Weight is the only profile field Health Connect has on Android (see
+  /// [HealthConnectService]); sex and age stay whatever is in the form.
   Future<void> _importFromHealthConnect(AppLocalizations loc) async {
     setState(() => _isImportingFromHealthConnect = true);
 
+    void showMessage(String message) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(message)),
+      );
+    }
+
     try {
-      final available =
-          await AlcoholService.instance.requestProfileFieldsFromHealthConnect();
-
+      final healthConnect = HealthConnectService.instance;
+      final access = await healthConnect.requestProfileReadPermissions();
       if (!mounted) return;
+      switch (access) {
+        case HealthConnectReadAccess.needsHealthConnectInstall:
+          showMessage(loc.healthConnectNeedsInstallMessage);
+          return;
+        case HealthConnectReadAccess.permissionDenied:
+          showMessage(loc.healthConnectPermissionDeniedMessage);
+          return;
+        case HealthConnectReadAccess.granted:
+          break;
+      }
 
-      if (available == null) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(loc.healthConnectProfileNoData)),
-        );
+      final weightKg = await healthConnect.readWeightKg();
+      if (!mounted) return;
+      if (weightKg == null) {
+        showMessage(loc.healthConnectProfileNoData);
         return;
       }
 
-      final selected = await _showImportSelectionDialog(loc, available);
-      if (selected == null || !mounted) return;
+      if (!await _confirmWeightImport(loc, weightKg) || !mounted) return;
 
       final updated = UserProfile(
-        sex: selected.sex ?? _sex,
-        age: selected.age ?? (int.tryParse(_ageController.text) ?? UserProfile.defaults.age),
-        weightKg: selected.weightKg ??
-            (double.tryParse(_weightController.text) ?? UserProfile.defaults.weightKg),
+        sex: _sex,
+        age: int.tryParse(_ageController.text) ?? UserProfile.defaults.age,
+        weightKg: weightKg,
       );
       _syncFromProfile(updated);
       _profileInitialized = true;
@@ -276,15 +239,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       await ref.read(profileProvider.notifier).update(updated);
 
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(loc.healthConnectProfileImportSuccess)),
-      );
+      showMessage(loc.healthConnectProfileImportSuccess);
     } catch (_) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(loc.healthConnectProfileImportFailed)),
-        );
-      }
+      if (mounted) showMessage(loc.healthConnectProfileImportFailed);
     } finally {
       if (mounted) {
         setState(() => _isImportingFromHealthConnect = false);
@@ -403,6 +360,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   decoration: InputDecoration(
                     hintText: loc.notificationDefaultMessage,
                   ),
+                ),
+                const SizedBox(height: 12),
+                SwitchListTile.adaptive(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(loc.showOnLockScreenTitle),
+                  subtitle: Text(loc.showOnLockScreenDescription),
+                  value: _showOnLockScreen,
+                  onChanged: (value) => setState(() => _showOnLockScreen = value),
                 ),
               ],
             ),
@@ -568,6 +533,35 @@ class _AppearanceSectionBody extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        Text(loc.themeModeTitle, style: Theme.of(context).textTheme.labelLarge),
+        const SizedBox(height: 8),
+        SizedBox(
+          width: double.infinity,
+          child: SegmentedButton<ThemeMode>(
+            showSelectedIcon: false,
+            segments: [
+              ButtonSegment(
+                value: ThemeMode.system,
+                icon: const Icon(Icons.brightness_auto_rounded),
+                label: Text(loc.themeModeSystem),
+              ),
+              ButtonSegment(
+                value: ThemeMode.light,
+                icon: const Icon(Icons.light_mode_rounded),
+                label: Text(loc.themeModeLight),
+              ),
+              ButtonSegment(
+                value: ThemeMode.dark,
+                icon: const Icon(Icons.dark_mode_rounded),
+                label: Text(loc.themeModeDark),
+              ),
+            ],
+            selected: {theme.themeMode},
+            onSelectionChanged: (selection) =>
+                notifier.update(theme.copyWith(themeMode: selection.single)),
+          ),
+        ),
+        const SizedBox(height: 20),
         Text(loc.appStyleTitle, style: Theme.of(context).textTheme.labelLarge),
         const SizedBox(height: 8),
         SizedBox(

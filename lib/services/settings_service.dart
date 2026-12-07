@@ -12,6 +12,7 @@ class SettingsService {
   static const _keyActiveEnd = 'settings_active_end_minutes';
   static const _keyMessage = 'settings_message';
   static const _keyDailyGoalMl = 'settings_daily_goal_ml';
+  static const _keyShowOnLockScreen = 'settings_show_on_lock_screen';
 
   Future<ReminderSettings> load() async {
     final prefs = await SharedPreferences.getInstance();
@@ -25,6 +26,8 @@ class SettingsService {
       message: prefs.getString(_keyMessage),
       dailyGoalMl: prefs.getInt(_keyDailyGoalMl) ??
           ReminderSettings.defaults.dailyGoalMl,
+      showOnLockScreen: prefs.getBool(_keyShowOnLockScreen) ??
+          ReminderSettings.defaults.showOnLockScreen,
     );
   }
 
@@ -40,5 +43,6 @@ class SettingsService {
       await prefs.setString(_keyMessage, message);
     }
     await prefs.setInt(_keyDailyGoalMl, settings.dailyGoalMl);
+    await prefs.setBool(_keyShowOnLockScreen, settings.showOnLockScreen);
   }
 }

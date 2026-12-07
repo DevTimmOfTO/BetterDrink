@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart' show ThemeMode;
+
 /// The overall look of the app, independent of light/dark mode.
 enum AppStyle {
   /// Material 3 with large rounded corners: the app's original look. The only
@@ -26,6 +28,7 @@ class ThemePreferences {
     required this.style,
     required this.useDynamicColor,
     required this.fontFamily,
+    this.themeMode = ThemeMode.system,
   });
 
   static const ThemePreferences defaults = ThemePreferences(
@@ -34,7 +37,15 @@ class ThemePreferences {
     fontFamily: null,
   );
 
+  /// Parses a persisted [ThemeMode.name], falling back to
+  /// [ThemeMode.system] for missing or unknown values.
+  static ThemeMode themeModeFromName(String? name) => ThemeMode.values
+      .firstWhere((mode) => mode.name == name, orElse: () => ThemeMode.system);
+
   final AppStyle style;
+
+  /// Light, dark, or follow the device setting. Applies to every [style].
+  final ThemeMode themeMode;
 
   /// Whether to theme the app from the device's wallpaper-derived accent
   /// color (Material You, Android 12+) instead of the app's own seed color.
@@ -50,9 +61,11 @@ class ThemePreferences {
     AppStyle? style,
     bool? useDynamicColor,
     String? Function()? fontFamily,
+    ThemeMode? themeMode,
   }) => ThemePreferences(
     style: style ?? this.style,
     useDynamicColor: useDynamicColor ?? this.useDynamicColor,
     fontFamily: fontFamily != null ? fontFamily() : this.fontFamily,
+    themeMode: themeMode ?? this.themeMode,
   );
 }

@@ -8,7 +8,10 @@ its shape changed.
 
 Entry lists are stored as `List<String>` where each string is one JSON-encoded model
 (`jsonEncode(entry.toJson())`); this keeps each entry decodable independently, at the cost of
-re-encoding the whole list on every write.
+re-encoding the whole list on every write. Lists are read through `decodeJsonList`
+(`lib/services/json_list.dart`), which skips an entry that doesn't decode instead of failing the
+whole list; the skipped entry is dropped on the list's next save. If a model's `fromJson` changes
+shape, keep it able to read the old shape, or old entries will be silently dropped.
 
 ## `HydrationService` — `lib/services/hydration_service.dart`
 
@@ -73,12 +76,14 @@ existing ones.
 | `settings_active_end_minutes` | `int` | Active-hours window end (minutes since midnight) |
 | `settings_message` | `String?` | Custom reminder notification body; absent means use the localized default |
 | `settings_daily_goal_ml` | `int` | Daily hydration goal |
+| `settings_show_on_lock_screen` | `bool` | Whether reminders show on a secure lock screen (default `true`); `false` schedules them with `secret` visibility |
 
 ## `ThemeService` — `lib/services/theme_service.dart`
 
 | Key | Type | Holds |
 |---|---|---|
 | `theme_style` | `String` | App style: `material`, `cupertino` or `glassDeck`; absent/unknown means `material` |
+| `theme_mode` | `String` | `system`, `light` or `dark` (`ThemeMode.name`); absent/unknown means `system` |
 | `theme_use_dynamic_color` | `bool` | Whether to use Material You dynamic color |
 | `theme_font_family` | `String?` | Android system font family override; absent means Roboto |
 
@@ -100,6 +105,22 @@ records once written; this app never reads them back.
 
 Snapshots and streak-share codes never touch a network — see `lib/services/streak_code.dart` for
 the base64/JSON encoding used to pack a streak into a copy-pasteable string.
+
+## Backups
+
+Everything above lives in shared preferences, which is the only thing Android backs up
+(`android/app/src/main/res/xml/`):
+
+- **Google cloud backup**: only when it's end-to-end encrypted, which needs a screen lock.
+- **Device-to-device transfer** to a new phone: included.
+- **`adb backup`**: excluded. Android 12+ already skips app data for apps targeting API 31+;
+  `backup_rules.xml` excludes it on Android 9–11. Android 8.x ignores those rules, so `adb backup`
+  can still copy the data there. On Android 12+ the automatic exclusion doesn't apply to debuggable
+  builds.
+
+`data_extraction_rules.xml` covers Android 12+, `backup_rules.xml` Android 11 and older. Keep
+both in sync when adding storage outside shared preferences (files, databases), since anything
+not listed there isn't backed up at all.
 
 ## Adding a new persisted field
 

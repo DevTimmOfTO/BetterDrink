@@ -480,6 +480,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationMessageTitle => 'Notification message';
 
   @override
+  String get showOnLockScreenTitle => 'Show on lock screen';
+
+  @override
+  String get showOnLockScreenDescription =>
+      'When off, reminders and their \"Drank it\" button only appear once the phone is unlocked.';
+
+  @override
   String get alcoholProfileTitle => 'Alcohol profile';
 
   @override
@@ -512,6 +519,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appearanceTitle => 'Appearance';
+
+  @override
+  String get themeModeTitle => 'Theme';
+
+  @override
+  String get themeModeSystem => 'System';
+
+  @override
+  String get themeModeLight => 'Light';
+
+  @override
+  String get themeModeDark => 'Dark';
 
   @override
   String get useDynamicColorTitle => 'Use device accent color';
@@ -604,7 +623,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get importFromHealthConnectDescription =>
-      'Load your age, sex, and weight from Google Health Connect to personalize your BAC estimate.';
+      'Load your weight from Google Health Connect to personalize your BAC estimate.';
 
   @override
   String get healthConnectProfileImportSuccess =>
@@ -617,9 +636,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get healthConnectProfileNoData =>
       'No profile data available in Health Connect';
-
-  @override
-  String get healthConnectImportDialogTitle => 'Choose what to import';
 
   @override
   String get import => 'Import';
