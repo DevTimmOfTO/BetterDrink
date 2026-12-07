@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Auto Backup rules for Android 6 to 11 (API 23-30). Android 12+ uses
+     data_extraction_rules.xml instead.
+
+     All app data lives in shared preferences. Each include only applies
+     when the backup has the listed flag, so on Android 9+ the data goes
+     into end-to-end encrypted Google cloud backups and device-to-device
+     transfers, but not into adb backup, which sets neither flag.
+     Android 8.x ignores requireFlags, so there adb backup still copies it. -->
+<full-backup-content>
+    <include domain="sharedpref" path="." requireFlags="clientSideEncryption" />
+    <include domain="sharedpref" path="." requireFlags="deviceToDeviceTransfer" />
+</full-backup-content>

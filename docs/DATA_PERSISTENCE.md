@@ -104,6 +104,22 @@ records once written; this app never reads them back.
 Snapshots and streak-share codes never touch a network — see `lib/services/streak_code.dart` for
 the base64/JSON encoding used to pack a streak into a copy-pasteable string.
 
+## Backups
+
+Everything above lives in shared preferences, which is the only thing Android backs up
+(`android/app/src/main/res/xml/`):
+
+- **Google cloud backup**: only when it's end-to-end encrypted, which needs a screen lock.
+- **Device-to-device transfer** to a new phone: included.
+- **`adb backup`**: excluded. Android 12+ already skips app data for apps targeting API 31+;
+  `backup_rules.xml` excludes it on Android 9–11. Android 8.x ignores those rules, so `adb backup`
+  can still copy the data there. On Android 12+ the automatic exclusion doesn't apply to debuggable
+  builds.
+
+`data_extraction_rules.xml` covers Android 12+, `backup_rules.xml` Android 11 and older. Keep
+both in sync when adding storage outside shared preferences (files, databases), since anything
+not listed there isn't backed up at all.
+
 ## Adding a new persisted field
 
 1. Add the field to the relevant model, with `toJson`/`fromJson` support.
