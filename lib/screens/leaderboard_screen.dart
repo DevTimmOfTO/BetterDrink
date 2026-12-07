@@ -194,7 +194,8 @@ class _ExportSheetState extends ConsumerState<_ExportSheet> {
     final loc = AppLocalizations.of(context)!;
     final leaderboard = ref.watch(leaderboardProvider);
     final name = _nameController.text.trim();
-    final code = name.isEmpty
+    // Only offer codes a friend's app will accept (see decodeStreakCode).
+    final code = !isValidStreakName(name)
         ? null
         : encodeStreakCode(
             displayName: name,
@@ -223,6 +224,7 @@ class _ExportSheetState extends ConsumerState<_ExportSheet> {
           const SizedBox(height: 16),
           TextField(
             controller: _nameController,
+            maxLength: maxStreakNameLength,
             decoration: InputDecoration(labelText: loc.yourNameLabel),
             onChanged: (_) => setState(() {}),
           ),
