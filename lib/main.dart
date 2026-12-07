@@ -69,6 +69,7 @@ class _BetterDrinkAppState extends ConsumerState<BetterDrinkApp>
             dynamicScheme: useDynamic ? darkDynamic : null,
             fontFamily: themePrefs.fontFamily,
           ),
+          themeMode: themePrefs.themeMode,
           localizationsDelegates: const [
             AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,

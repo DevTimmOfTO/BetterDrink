@@ -524,6 +524,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get appearanceTitle => 'Darstellung';
 
   @override
+  String get themeModeTitle => 'Design';
+
+  @override
+  String get themeModeSystem => 'System';
+
+  @override
+  String get themeModeLight => 'Hell';
+
+  @override
+  String get themeModeDark => 'Dunkel';
+
+  @override
   String get useDynamicColorTitle => 'Geräte-Akzentfarbe verwenden';
 
   @override

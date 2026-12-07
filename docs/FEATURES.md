@@ -91,7 +91,7 @@ once today's logged drinks alone cross it — not medical advice, just a nudge. 
 - **Alcohol profile**: sex/age/weight, used only to personalize the BAC estimate — `UserProfile`
   model via `AlcoholService`. "Import from Health Connect" fills in the weight only
   (`HealthConnectService.requestProfileReadPermissions` + `readWeightKg`), after a confirm dialog.
-- **Appearance**: app style picker (Material, Cupertino, Glass Deck), Material You dynamic color
+- **Appearance**: theme mode (System, Light, Dark), app style picker (Material, Cupertino, Glass Deck), Material You dynamic color
   toggle (Material style only) and an optional system font family override —
   `ThemePreferences` model, `ThemeService` persistence, read by `BetterDrinkApp` in `lib/main.dart`.
 - **Health Connect**: the sync toggle (`_HealthConnectSection` widget) drives

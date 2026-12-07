@@ -63,7 +63,7 @@ consumption.
 - Daily hydration goal (ml), used to track goal-hit achievements.
 - Alcohol profile (sex, age, weight) used only to personalize the BAC estimate — it never leaves
   the device. Weight can be imported from Google Health Connect.
-- Appearance: three app styles (Material, iOS-inspired Cupertino, warm Glass Deck), Material You
+- Appearance: light, dark or system theme; three app styles (Material, iOS-inspired Cupertino, warm Glass Deck), Material You
   dynamic color (Android 12+) and an optional system font family.
 - Google Health Connect sync toggle for hydration entries.
 

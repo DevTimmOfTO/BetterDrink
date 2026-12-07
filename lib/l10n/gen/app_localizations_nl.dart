@@ -524,6 +524,18 @@ class AppLocalizationsNl extends AppLocalizations {
   String get appearanceTitle => 'Weergave';
 
   @override
+  String get themeModeTitle => 'Thema';
+
+  @override
+  String get themeModeSystem => 'Systeem';
+
+  @override
+  String get themeModeLight => 'Licht';
+
+  @override
+  String get themeModeDark => 'Donker';
+
+  @override
   String get useDynamicColorTitle => 'Accentkleur van apparaat gebruiken';
 
   @override

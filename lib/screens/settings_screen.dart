@@ -533,6 +533,35 @@ class _AppearanceSectionBody extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        Text(loc.themeModeTitle, style: Theme.of(context).textTheme.labelLarge),
+        const SizedBox(height: 8),
+        SizedBox(
+          width: double.infinity,
+          child: SegmentedButton<ThemeMode>(
+            showSelectedIcon: false,
+            segments: [
+              ButtonSegment(
+                value: ThemeMode.system,
+                icon: const Icon(Icons.brightness_auto_rounded),
+                label: Text(loc.themeModeSystem),
+              ),
+              ButtonSegment(
+                value: ThemeMode.light,
+                icon: const Icon(Icons.light_mode_rounded),
+                label: Text(loc.themeModeLight),
+              ),
+              ButtonSegment(
+                value: ThemeMode.dark,
+                icon: const Icon(Icons.dark_mode_rounded),
+                label: Text(loc.themeModeDark),
+              ),
+            ],
+            selected: {theme.themeMode},
+            onSelectionChanged: (selection) =>
+                notifier.update(theme.copyWith(themeMode: selection.single)),
+          ),
+        ),
+        const SizedBox(height: 20),
         Text(loc.appStyleTitle, style: Theme.of(context).textTheme.labelLarge),
         const SizedBox(height: 8),
         SizedBox(

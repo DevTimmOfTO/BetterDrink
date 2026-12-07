@@ -527,6 +527,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get appearanceTitle => 'Apparence';
 
   @override
+  String get themeModeTitle => 'Thème';
+
+  @override
+  String get themeModeSystem => 'Système';
+
+  @override
+  String get themeModeLight => 'Clair';
+
+  @override
+  String get themeModeDark => 'Sombre';
+
+  @override
   String get useDynamicColorTitle =>
       'Utiliser la couleur d\'accent de l\'appareil';
 
