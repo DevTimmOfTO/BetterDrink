@@ -59,7 +59,7 @@ consumption.
 ### Settings
 - Reminder interval (minutes).
 - Active hours window (start/end time).
-- Custom notification message.
+- Custom notification message, and whether reminders show on the lock screen.
 - Daily hydration goal (ml), used to track goal-hit achievements.
 - Alcohol profile (sex, age, weight) used only to personalize the BAC estimate — it never leaves
   the device. Weight can be imported from Google Health Connect.

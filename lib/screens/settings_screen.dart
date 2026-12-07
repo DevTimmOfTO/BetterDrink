@@ -29,6 +29,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   late final TextEditingController _weightController;
   late int _activeStartMinutes;
   late int _activeEndMinutes;
+  late bool _showOnLockScreen;
   late Sex _sex;
   bool _settingsInitialized = false;
   bool _profileInitialized = false;
@@ -44,6 +45,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     _weightController = TextEditingController();
     _activeStartMinutes = ReminderSettings.defaults.activeStartMinutes;
     _activeEndMinutes = ReminderSettings.defaults.activeEndMinutes;
+    _showOnLockScreen = ReminderSettings.defaults.showOnLockScreen;
     _sex = UserProfile.defaults.sex;
   }
 
@@ -86,6 +88,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     _dailyGoalController.text = settings.dailyGoalMl.toString();
     _activeStartMinutes = settings.activeStartMinutes;
     _activeEndMinutes = settings.activeEndMinutes;
+    _showOnLockScreen = settings.showOnLockScreen;
   }
 
   void _syncFromProfile(UserProfile profile) {
@@ -150,6 +153,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             activeEndMinutes: _activeEndMinutes,
             message: message.isEmpty ? null : message,
             dailyGoalMl: dailyGoalMl,
+            showOnLockScreen: _showOnLockScreen,
           ),
         );
     await ref.read(profileProvider.notifier).update(
@@ -356,6 +360,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   decoration: InputDecoration(
                     hintText: loc.notificationDefaultMessage,
                   ),
+                ),
+                const SizedBox(height: 12),
+                SwitchListTile.adaptive(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(loc.showOnLockScreenTitle),
+                  subtitle: Text(loc.showOnLockScreenDescription),
+                  value: _showOnLockScreen,
+                  onChanged: (value) => setState(() => _showOnLockScreen = value),
                 ),
               ],
             ),

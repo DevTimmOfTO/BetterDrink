@@ -86,7 +86,7 @@ once today's logged drinks alone cross it — not medical advice, just a nudge. 
 
 **Entry point:** `lib/screens/settings_screen.dart`
 
-- **Reminders**: interval, active-hours window, custom message, daily goal — `ReminderSettings`
+- **Reminders**: interval, active-hours window, custom message, lock-screen visibility, daily goal — `ReminderSettings`
   model, `SettingsService` persistence, consumed by `NotificationService` (see ARCHITECTURE.md).
 - **Alcohol profile**: sex/age/weight, used only to personalize the BAC estimate — `UserProfile`
   model via `AlcoholService`. "Import from Health Connect" fills in the weight only

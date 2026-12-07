@@ -147,7 +147,11 @@ class NotificationService {
       activeEndMinutes: settings.activeEndMinutes,
       count: reminderBatchSize,
     );
-    await _scheduleBatch(times, settings.message);
+    await _scheduleBatch(
+      times,
+      settings.message,
+      showOnLockScreen: settings.showOnLockScreen,
+    );
     await HydrationService.instance.saveNextReminderAt(times.first);
     return times.first;
   }
@@ -166,7 +170,19 @@ class NotificationService {
   /// Schedules one OS notification per entry in [times], using consecutive
   /// ids starting at [reminderNotificationId] (see [reminderBatchSize]).
   /// Cancels any previously scheduled batch first, since ids get reused.
-  Future<void> _scheduleBatch(List<DateTime> times, String? message) async {
+  ///
+  /// Lock-screen visibility: `private` shows the full reminder only if the
+  /// user lets Android show sensitive notification content on the lock
+  /// screen; otherwise Android shows just the app name and "Contents
+  /// hidden", without the custom message or the "Drank it" action. With
+  /// [showOnLockScreen] off it's `secret`: nothing appears on a secure lock
+  /// screen until the phone is unlocked. (The plugin doesn't support a
+  /// custom public version or requiring unlock for the action alone.)
+  Future<void> _scheduleBatch(
+    List<DateTime> times,
+    String? message, {
+    required bool showOnLockScreen,
+  }) async {
     await _ensureTimezone();
     await cancelReminder();
     final loc = await _loadNotificationLocalizations();
@@ -177,6 +193,9 @@ class NotificationService {
         channelDescription: loc.notificationChannelDescription,
         importance: Importance.high,
         priority: Priority.high,
+        visibility: showOnLockScreen
+            ? NotificationVisibility.private
+            : NotificationVisibility.secret,
         actions: [
           AndroidNotificationAction(
             drankActionId,

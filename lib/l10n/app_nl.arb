@@ -154,6 +154,8 @@
   "dailyGoalDescription": "Wordt gebruikt om doelprestaties bij te houden op het tabblad Ranglijst.",
   "dailyGoalHint": "bijv. 2000 (500-10000)",
   "notificationMessageTitle": "Meldingstekst",
+  "showOnLockScreenTitle": "Tonen op vergrendelscherm",
+  "showOnLockScreenDescription": "Als dit uit staat, verschijnen herinneringen en hun knop 'Gedronken' pas als het apparaat ontgrendeld is.",
   "alcoholProfileTitle": "Alcoholprofiel",
   "alcoholProfileDescription": "Wordt alleen gebruikt om de schatting van je bloedalcoholgehalte op het tabblad Alcohol te personaliseren — het verlaat nooit je apparaat.",
   "maleLabel": "Man",

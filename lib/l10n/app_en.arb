@@ -223,6 +223,8 @@
   "dailyGoalDescription": "Used to track goal-hit achievements on the Leaderboard tab.",
   "dailyGoalHint": "e.g. 2000 (500-10000)",
   "notificationMessageTitle": "Notification message",
+  "showOnLockScreenTitle": "Show on lock screen",
+  "showOnLockScreenDescription": "When off, reminders and their \"Drank it\" button only appear once the phone is unlocked.",
   "alcoholProfileTitle": "Alcohol profile",
   "alcoholProfileDescription": "Used only to personalize the blood-alcohol estimate on the Alcohol tab — it never leaves your device.",
   "maleLabel": "Male",

@@ -926,6 +926,18 @@ abstract class AppLocalizations {
   /// **'Notification message'**
   String get notificationMessageTitle;
 
+  /// No description provided for @showOnLockScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show on lock screen'**
+  String get showOnLockScreenTitle;
+
+  /// No description provided for @showOnLockScreenDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'When off, reminders and their \"Drank it\" button only appear once the phone is unlocked.'**
+  String get showOnLockScreenDescription;
+
   /// No description provided for @alcoholProfileTitle.
   ///
   /// In en, this message translates to:

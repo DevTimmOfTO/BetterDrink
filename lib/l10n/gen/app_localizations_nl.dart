@@ -483,6 +483,13 @@ class AppLocalizationsNl extends AppLocalizations {
   String get notificationMessageTitle => 'Meldingstekst';
 
   @override
+  String get showOnLockScreenTitle => 'Tonen op vergrendelscherm';
+
+  @override
+  String get showOnLockScreenDescription =>
+      'Als dit uit staat, verschijnen herinneringen en hun knop \'Gedronken\' pas als het apparaat ontgrendeld is.';
+
+  @override
   String get alcoholProfileTitle => 'Alcoholprofiel';
 
   @override

@@ -483,6 +483,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get notificationMessageTitle => 'Benachrichtigungstext';
 
   @override
+  String get showOnLockScreenTitle => 'Auf dem Sperrbildschirm anzeigen';
+
+  @override
+  String get showOnLockScreenDescription =>
+      'Wenn aus, erscheinen Erinnerungen und ihre Schaltfläche „Getrunken“ erst, wenn das Gerät entsperrt ist.';
+
+  @override
   String get alcoholProfileTitle => 'Alkoholprofil';
 
   @override

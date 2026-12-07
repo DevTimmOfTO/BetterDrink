@@ -76,6 +76,7 @@ existing ones.
 | `settings_active_end_minutes` | `int` | Active-hours window end (minutes since midnight) |
 | `settings_message` | `String?` | Custom reminder notification body; absent means use the localized default |
 | `settings_daily_goal_ml` | `int` | Daily hydration goal |
+| `settings_show_on_lock_screen` | `bool` | Whether reminders show on a secure lock screen (default `true`); `false` schedules them with `secret` visibility |
 
 ## `ThemeService` — `lib/services/theme_service.dart`
 

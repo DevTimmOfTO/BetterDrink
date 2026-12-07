@@ -154,6 +154,8 @@
   "dailyGoalDescription": "Wird genutzt, um Zielerreichungs-Erfolge auf dem Bestenliste-Tab zu tracken.",
   "dailyGoalHint": "z. B. 2000 (500-10000)",
   "notificationMessageTitle": "Benachrichtigungstext",
+  "showOnLockScreenTitle": "Auf dem Sperrbildschirm anzeigen",
+  "showOnLockScreenDescription": "Wenn aus, erscheinen Erinnerungen und ihre Schaltfläche „Getrunken“ erst, wenn das Gerät entsperrt ist.",
   "alcoholProfileTitle": "Alkoholprofil",
   "alcoholProfileDescription": "Wird nur genutzt, um die Blutalkohol-Schätzung im Alkohol-Tab zu personalisieren — verlässt niemals dein Gerät.",
   "maleLabel": "Männlich",

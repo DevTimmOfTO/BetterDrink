@@ -486,6 +486,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get notificationMessageTitle => 'Message de notification';
 
   @override
+  String get showOnLockScreenTitle => 'Afficher sur l\'écran de verrouillage';
+
+  @override
+  String get showOnLockScreenDescription =>
+      'Si désactivé, les rappels et leur bouton « J\'ai bu » n\'apparaissent qu\'une fois l\'appareil déverrouillé.';
+
+  @override
   String get alcoholProfileTitle => 'Profil alcool';
 
   @override

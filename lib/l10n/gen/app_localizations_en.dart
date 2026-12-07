@@ -480,6 +480,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationMessageTitle => 'Notification message';
 
   @override
+  String get showOnLockScreenTitle => 'Show on lock screen';
+
+  @override
+  String get showOnLockScreenDescription =>
+      'When off, reminders and their \"Drank it\" button only appear once the phone is unlocked.';
+
+  @override
   String get alcoholProfileTitle => 'Alcohol profile';
 
   @override
