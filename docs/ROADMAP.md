@@ -1,6 +1,6 @@
 # Roadmap: security fixes and notification work
 
-Status: **in progress**. Security #1 is done; everything else is planned (written 2026-11-30,
+Status: **in progress**. Security #1–#5 are done; everything else is planned (written 2026-11-30,
 against 1.3.5). Each section below is meant to become its own branch and PR. Open decisions are
 listed at the end; the defaults noted there apply unless they get changed.
 
@@ -27,6 +27,21 @@ types but one permission to the `health` plugin, which throws on the mismatch, a
 swallowed. The fix differs from the table in one point: `READ_HEIGHT` wasn't added, because
 height isn't used anywhere (the BAC estimate only needs sex, age and weight). The import now asks
 for `READ_WEIGHT` only and fills in the weight. Age and sex are always entered by hand.
+
+**#2 done** with backup policy (a): Google cloud backup only when end-to-end encrypted, plus
+device-to-device transfer; `adb backup` gets nothing on Android 9+ (Android 8.x ignores the
+rules). See DATA_PERSISTENCE.md, "Backups".
+
+**#3 done.** Names: 1–30 characters, no control, line-separator or bidi-override characters.
+Values: `0 <= current <= best <= 10000`, `asOf` between 2020 and one day ahead.
+
+**#4 done** via `decodeJsonList` (`lib/services/json_list.dart`).
+
+**#5 done, differently from the table.** Android notifications were already private by default,
+and `flutter_local_notifications` supports neither a custom public version nor requiring unlock
+for the action alone. Reminders now set private visibility explicitly, and a new "Show on lock
+screen" switch (on by default) switches them to secret visibility, which hides both the message
+and the action on a secure lock screen.
 
 ## 2. Notification options
 
