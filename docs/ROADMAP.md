@@ -1,6 +1,6 @@
 # Roadmap: security fixes and notification work
 
-Status: **in progress**. Security #1–#5 are done; everything else is planned (written 2026-11-30,
+Status: **in progress**. Security #1–#6 are done; everything else is planned (written 2026-11-30,
 against 1.3.5). Each section below is meant to become its own branch and PR. Open decisions are
 listed at the end; the defaults noted there apply unless they get changed.
 
@@ -42,6 +42,17 @@ and `flutter_local_notifications` supports neither a custom public version nor r
 for the action alone. Reminders now set private visibility explicitly, and a new "Show on lock
 screen" switch (on by default) switches them to secret visibility, which hides both the message
 and the action on a secure lock screen.
+
+**#6 done, and it was a bigger bug than the table says.** The handler now awaits its work, but
+that alone changes little: the plugin calls it without waiting either way, and its Android
+receiver doesn't ask the system for extra time (that would need a plugin change). The real
+problem was data loss. "Drank it" always runs in the plugin's background isolate, even while the
+app is open, and that isolate survives between taps. Each isolate has its own in-memory copy of
+`shared_preferences`, so the app could save its stale drink list over a notification drink (on
+the next log, edit or delete), and a later tap could save its stale list over drinks logged in
+the app. Fix: the handler reloads prefs from disk before logging and then pings the app through
+an `IsolateNameServer` port; the app reloads prefs and its providers on that ping and on every
+resume.
 
 ## 2. Notification options
 

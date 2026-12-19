@@ -1,10 +1,17 @@
+import 'dart:isolate';
+import 'dart:ui';
+
 import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'l10n/gen/app_localizations.dart';
 import 'navigation/root_shell.dart';
+import 'providers/hydration_entries_provider.dart';
+import 'providers/hydration_provider.dart';
+import 'providers/leaderboard_provider.dart';
 import 'providers/theme_provider.dart';
 import 'services/notification_service.dart';
 import 'theme/app_theme.dart';
@@ -29,16 +36,50 @@ class BetterDrinkApp extends ConsumerStatefulWidget {
 
 class _BetterDrinkAppState extends ConsumerState<BetterDrinkApp>
     with WidgetsBindingObserver {
+  final _drinkLoggedPort = ReceivePort();
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    // A stale mapping can survive a hot restart or an engine restart;
+    // registering fails while one exists.
+    IsolateNameServer.removePortNameMapping(drinkLoggedPortName);
+    IsolateNameServer.registerPortWithName(
+      _drinkLoggedPort.sendPort,
+      drinkLoggedPortName,
+    );
+    _drinkLoggedPort.listen((_) => _reloadFromDisk());
   }
 
   @override
   void dispose() {
+    IsolateNameServer.removePortNameMapping(drinkLoggedPortName);
+    _drinkLoggedPort.close();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
+  }
+
+  /// Also covers a "Drank it" tap whose message arrived while this isolate
+  /// wasn't listening, e.g. because the app was restarted in between.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _reloadFromDisk();
+  }
+
+  /// Re-reads storage and refreshes everything the notification's "Drank
+  /// it" action changes. That action runs in a separate background isolate,
+  /// so this isolate's in-memory `shared_preferences` copy and provider
+  /// state don't see its drink. Without this, the next drink logged,
+  /// edited or deleted in the app would save the stale list and erase it.
+  Future<void> _reloadFromDisk() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.reload();
+    await Future.wait([
+      ref.read(hydrationEntriesProvider.notifier).reload(),
+      ref.read(hydrationProvider.notifier).reload(),
+      ref.read(leaderboardProvider.notifier).reload(),
+    ]);
   }
 
   /// Re-localizes the reminder notification (channel description + the

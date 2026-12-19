@@ -102,6 +102,13 @@ to avoid silently overwriting an existing on-disk streak with garbage computed f
   (`notificationBackgroundHandler`, annotated `@pragma('vm:entry-point')` so it survives tree
   shaking as a standalone entry point) both funnel through `handleNotificationResponse` so
   foreground and background taps behave identically: log 250ml, then reschedule.
+- Because "Drank it" doesn't open the app, the plugin runs it in its own background isolate even
+  while the app is open, and keeps that isolate between taps. Each isolate has its own in-memory
+  copy of `shared_preferences`, so both sides re-read from disk before trusting it:
+  `handleNotificationResponse` calls `prefs.reload()` before logging, then pings the app through
+  an `IsolateNameServer` port (`drinkLoggedPortName`); `BetterDrinkApp` reloads prefs and the
+  hydration, reminder and streak providers on that ping and on every resume. Without this, either
+  side could save a stale drink list over the other's entries.
 - `refreshLocale()` re-creates the notification channel description and reschedules when the
   device/app locale changes (`BetterDrinkApp.didChangeLocales`) — a reminder's text is baked in at
   schedule time, not resolved when it fires, so without this an already-scheduled reminder would

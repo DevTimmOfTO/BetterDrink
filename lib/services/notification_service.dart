@@ -3,6 +3,7 @@ import 'dart:ui';
 
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
@@ -218,21 +219,37 @@ class NotificationService {
   }
 }
 
+/// Name the main isolate registers a port under (see `BetterDrinkApp`), so
+/// a drink logged by [handleNotificationResponse] in the background isolate
+/// can tell a running app to re-read storage and refresh its screens.
+const String drinkLoggedPortName = 'betterdrink_drink_logged';
+
 /// Confirms a drink and reschedules the next reminder. Shared by the
 /// foreground callback and the background isolate entry point below so
 /// tapping "Drank it" behaves identically either way.
+///
+/// The "Drank it" action doesn't open the app, so the plugin always runs
+/// this in its own background isolate, even while the app is open. That
+/// isolate is kept around between taps, and each isolate has its own
+/// in-memory copy of `shared_preferences`. Without the reload below, a
+/// second tap would append to a drink list that's missing everything the
+/// app logged since the first tap, and overwrite those entries on disk.
 Future<void> handleNotificationResponse(NotificationResponse response) async {
   if (response.actionId != drankActionId) return;
+  final prefs = await SharedPreferences.getInstance();
+  await prefs.reload();
   await HydrationService.instance.logDrink(_quickConfirmMl);
   await NotificationService.instance.rescheduleFromNow();
+  IsolateNameServer.lookupPortByName(drinkLoggedPortName)?.send(null);
 }
 
 /// Background-isolate entry point fired when the "Drank it" action is
-/// tapped while the app process isn't running. Must stay annotated with
-/// `@pragma('vm:entry-point')` so it survives tree-shaking as a native
-/// callback target; delegates to [handleNotificationResponse] so
-/// foreground and background taps behave identically.
+/// tapped. Must stay annotated with `@pragma('vm:entry-point')` so it
+/// survives tree-shaking as a native callback target; delegates to
+/// [handleNotificationResponse] so foreground and background taps behave
+/// identically, and awaits it so the work is one chain whose errors
+/// surface here instead of as an unawaited future.
 @pragma('vm:entry-point')
-void notificationBackgroundHandler(NotificationResponse response) {
-  handleNotificationResponse(response);
+Future<void> notificationBackgroundHandler(NotificationResponse response) async {
+  await handleNotificationResponse(response);
 }

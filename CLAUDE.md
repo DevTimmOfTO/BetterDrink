@@ -75,6 +75,10 @@ screens/ (UI) → providers/ (Riverpod Notifier) → services/ (singleton, persi
 - The "Drank it" notification action and the background isolate entry point
   (`notificationBackgroundHandler`, annotated `@pragma('vm:entry-point')`) both funnel through
   `handleNotificationResponse` so foreground and background taps behave identically.
+- That background isolate runs even while the app is open and has its own in-memory
+  `shared_preferences` copy. The handler reloads prefs before writing and pings the app via
+  `IsolateNameServer` (`drinkLoggedPortName`); `BetterDrinkApp` reloads prefs and providers on
+  the ping and on resume. Keep both sides of that if you touch this flow.
 
 ### Domain notes
 

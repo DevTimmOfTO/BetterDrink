@@ -23,6 +23,10 @@ class HydrationNotifier extends Notifier<DateTime?> {
     state = await NotificationService.instance.ensureScheduled();
   }
 
+  /// Re-runs [_load] to pick up a reminder rescheduled elsewhere (e.g. by
+  /// the notification's "Drank it" action in the background isolate).
+  Future<void> reload() => _load();
+
   /// Logs a drink of [kind], restarts the countdown to the next reminder,
   /// and checks for newly-earned achievements. Returns any achievements
   /// unlocked by this log so the UI can show unlock feedback.
