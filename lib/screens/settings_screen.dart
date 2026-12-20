@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../l10n/gen/app_localizations.dart';
+import '../models/reminder_schedule.dart';
 import '../models/reminder_settings.dart';
 import '../models/theme_preferences.dart';
 import '../models/user_profile.dart';
@@ -10,9 +11,11 @@ import '../providers/profile_provider.dart';
 import '../providers/settings_provider.dart';
 import '../providers/theme_provider.dart';
 import '../services/health_connect_service.dart';
+import '../widgets/days_off_section.dart';
+import '../widgets/reminder_schedule_editor.dart';
 
-/// Settings tab: hydration reminder configuration (interval, active hours,
-/// notification message) plus the alcohol profile (sex, age, weight) used
+/// Settings tab: hydration reminder configuration (interval, weekly
+/// schedule, days off and holidays, notification message) plus the alcohol profile (sex, age, weight) used
 /// to personalize the BAC estimate on the Alcohol tab.
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
@@ -27,8 +30,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   late final TextEditingController _dailyGoalController;
   late final TextEditingController _ageController;
   late final TextEditingController _weightController;
-  late int _activeStartMinutes;
-  late int _activeEndMinutes;
+  late WeeklySchedule _schedule;
   late bool _showOnLockScreen;
   late Sex _sex;
   bool _settingsInitialized = false;
@@ -38,19 +40,19 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   @override
   void initState() {
     super.initState();
-    _intervalController = TextEditingController();
+    _intervalController = TextEditingController()..addListener(_onIntervalChanged);
     _messageController = TextEditingController();
     _dailyGoalController = TextEditingController()..addListener(_onDailyGoalChanged);
     _ageController = TextEditingController();
     _weightController = TextEditingController();
-    _activeStartMinutes = ReminderSettings.defaults.activeStartMinutes;
-    _activeEndMinutes = ReminderSettings.defaults.activeEndMinutes;
+    _schedule = ReminderSettings.defaults.schedule;
     _showOnLockScreen = ReminderSettings.defaults.showOnLockScreen;
     _sex = UserProfile.defaults.sex;
   }
 
   @override
   void dispose() {
+    _intervalController.removeListener(_onIntervalChanged);
     _intervalController.dispose();
     _messageController.dispose();
     _dailyGoalController.removeListener(_onDailyGoalChanged);
@@ -63,6 +65,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   /// Rebuilds on every keystroke so the field's red border/error text
   /// tracks the value live instead of only surfacing on Save.
   void _onDailyGoalChanged() => setState(() {});
+
+  /// Rebuilds so the schedule's reminder counts follow the typed interval.
+  void _onIntervalChanged() => setState(() {});
 
   /// Null when the daily-goal field is empty (not yet edited, or cleared
   /// mid-edit) or holds a valid in-range value — the field only shows an
@@ -86,8 +91,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     _intervalController.text = settings.intervalMinutes.toString();
     _messageController.text = settings.message ?? '';
     _dailyGoalController.text = settings.dailyGoalMl.toString();
-    _activeStartMinutes = settings.activeStartMinutes;
-    _activeEndMinutes = settings.activeEndMinutes;
+    _schedule = settings.schedule;
     _showOnLockScreen = settings.showOnLockScreen;
   }
 
@@ -97,34 +101,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     _weightController.text = profile.weightKg.toStringAsFixed(0);
   }
 
-  Future<void> _pickTime(bool isStart) async {
-    final initial = TimeOfDay(
-      hour: (isStart ? _activeStartMinutes : _activeEndMinutes) ~/ 60,
-      minute: (isStart ? _activeStartMinutes : _activeEndMinutes) % 60,
-    );
-    final picked = await showTimePicker(context: context, initialTime: initial);
-    if (picked == null) return;
-    setState(() {
-      final minutes = picked.hour * 60 + picked.minute;
-      if (isStart) {
-        _activeStartMinutes = minutes;
-      } else {
-        _activeEndMinutes = minutes;
-      }
-    });
-  }
-
   Future<void> _save(AppLocalizations loc) async {
     final interval = int.tryParse(_intervalController.text);
     if (interval == null || interval <= 0) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(loc.errorEnterInterval)),
-      );
-      return;
-    }
-    if (_activeStartMinutes >= _activeEndMinutes) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(loc.errorActiveWindowOrder)),
       );
       return;
     }
@@ -149,8 +130,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     await ref.read(settingsProvider.notifier).update(
           ReminderSettings(
             intervalMinutes: interval,
-            activeStartMinutes: _activeStartMinutes,
-            activeEndMinutes: _activeEndMinutes,
+            schedule: _schedule,
+            // Days off and holidays apply on their own (see DaysOffSection),
+            // so keep whatever is saved rather than form state.
+            daysOff: ref.read(settingsProvider).daysOff,
+            holidays: ref.read(settingsProvider).holidays,
             message: message.isEmpty ? null : message,
             dailyGoalMl: dailyGoalMl,
             showOnLockScreen: _showOnLockScreen,
@@ -326,32 +310,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ),
                 ),
                 const SizedBox(height: 20),
-                Text(loc.activeHoursTitle, style: Theme.of(context).textTheme.titleSmall),
-                const SizedBox(height: 4),
-                Text(
-                  loc.activeHoursDescription,
-                  style: Theme.of(context).textTheme.bodySmall,
+                ReminderScheduleEditor(
+                  schedule: _schedule,
+                  intervalMinutes: int.tryParse(_intervalController.text) ??
+                      settings.intervalMinutes,
+                  onChanged: (schedule) => setState(() => _schedule = schedule),
                 ),
-                const SizedBox(height: 12),
-                Row(
-                  children: [
-                    Expanded(
-                      child: _TimeField(
-                        label: loc.fromLabel,
-                        minutes: _activeStartMinutes,
-                        onTap: () => _pickTime(true),
-                      ),
-                    ),
-                    const SizedBox(width: 16),
-                    Expanded(
-                      child: _TimeField(
-                        label: loc.untilLabel,
-                        minutes: _activeEndMinutes,
-                        onTap: () => _pickTime(false),
-                      ),
-                    ),
-                  ],
-                ),
+                const SizedBox(height: 20),
+                const DaysOffSection(),
                 const SizedBox(height: 20),
                 Text(loc.notificationMessageTitle, style: Theme.of(context).textTheme.titleSmall),
                 const SizedBox(height: 8),
@@ -482,36 +448,6 @@ class _SettingsSection extends StatelessWidget {
         childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         expandedCrossAxisAlignment: CrossAxisAlignment.start,
         children: children,
-      ),
-    );
-  }
-}
-
-class _TimeField extends StatelessWidget {
-  const _TimeField({
-    required this.label,
-    required this.minutes,
-    required this.onTap,
-  });
-
-  final String label;
-  final int minutes;
-  final VoidCallback onTap;
-
-  String get _formatted {
-    final hour = (minutes ~/ 60).toString().padLeft(2, '0');
-    final minute = (minutes % 60).toString().padLeft(2, '0');
-    return '$hour:$minute';
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      borderRadius: BorderRadius.circular(18),
-      onTap: onTap,
-      child: InputDecorator(
-        decoration: InputDecoration(labelText: label),
-        child: Text(_formatted, style: Theme.of(context).textTheme.titleMedium),
       ),
     );
   }

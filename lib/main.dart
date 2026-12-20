@@ -12,6 +12,7 @@ import 'navigation/root_shell.dart';
 import 'providers/hydration_entries_provider.dart';
 import 'providers/hydration_provider.dart';
 import 'providers/leaderboard_provider.dart';
+import 'providers/settings_provider.dart';
 import 'providers/theme_provider.dart';
 import 'services/notification_service.dart';
 import 'theme/app_theme.dart';
@@ -79,6 +80,8 @@ class _BetterDrinkAppState extends ConsumerState<BetterDrinkApp>
       ref.read(hydrationEntriesProvider.notifier).reload(),
       ref.read(hydrationProvider.notifier).reload(),
       ref.read(leaderboardProvider.notifier).reload(),
+      // On a new day, drops days off that have ended.
+      ref.read(settingsProvider.notifier).reload(),
     ]);
   }
 

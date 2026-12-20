@@ -1,19 +1,28 @@
+import 'reminder_schedule.dart';
+
 /// User-configurable hydration reminder settings, persisted via
 /// [SettingsService].
 class ReminderSettings {
-  const ReminderSettings({
+  ReminderSettings({
     required this.intervalMinutes,
-    required this.activeStartMinutes,
-    required this.activeEndMinutes,
+    required this.schedule,
+    this.daysOff = const [],
+    this.holidays = HolidaySettings.defaults,
     this.message,
     required this.dailyGoalMl,
     this.showOnLockScreen = true,
   });
 
-  static const ReminderSettings defaults = ReminderSettings(
+  /// Default window for every day: 08:00-22:00.
+  static const int defaultStartMinutes = 8 * 60;
+  static const int defaultEndMinutes = 22 * 60;
+
+  /// The placeholder `SettingsNotifier` returns before storage has loaded.
+  /// A single instance, so callers can tell it apart from loaded settings
+  /// with `identical`.
+  static final ReminderSettings defaults = ReminderSettings(
     intervalMinutes: 60,
-    activeStartMinutes: 8 * 60,
-    activeEndMinutes: 22 * 60,
+    schedule: WeeklySchedule.uniform(defaultStartMinutes, defaultEndMinutes),
     dailyGoalMl: 2000,
   );
 
@@ -26,13 +35,15 @@ class ReminderSettings {
   /// How often a reminder should fire, in minutes.
   final int intervalMinutes;
 
-  /// Start of the daily window in which reminders are allowed to fire,
-  /// expressed as minutes since midnight (e.g. 8:00 -> 480).
-  final int activeStartMinutes;
+  /// Per weekday: whether reminders come, and in which window.
+  final WeeklySchedule schedule;
 
-  /// End of the daily window in which reminders are allowed to fire,
-  /// expressed as minutes since midnight (e.g. 22:00 -> 1320).
-  final int activeEndMinutes;
+  /// Vacations, pauses and single days off, which override [schedule].
+  /// Past ones are dropped when settings load.
+  final List<DayOff> daysOff;
+
+  /// Whether and how public holidays override [schedule].
+  final HolidaySettings holidays;
 
   /// Custom body text for the reminder notification. Null means the user
   /// hasn't set one, so the localized default is used instead.
@@ -49,16 +60,18 @@ class ReminderSettings {
 
   ReminderSettings copyWith({
     int? intervalMinutes,
-    int? activeStartMinutes,
-    int? activeEndMinutes,
+    WeeklySchedule? schedule,
+    List<DayOff>? daysOff,
+    HolidaySettings? holidays,
     String? message,
     int? dailyGoalMl,
     bool? showOnLockScreen,
   }) {
     return ReminderSettings(
       intervalMinutes: intervalMinutes ?? this.intervalMinutes,
-      activeStartMinutes: activeStartMinutes ?? this.activeStartMinutes,
-      activeEndMinutes: activeEndMinutes ?? this.activeEndMinutes,
+      schedule: schedule ?? this.schedule,
+      daysOff: daysOff ?? this.daysOff,
+      holidays: holidays ?? this.holidays,
       message: message ?? this.message,
       dailyGoalMl: dailyGoalMl ?? this.dailyGoalMl,
       showOnLockScreen: showOnLockScreen ?? this.showOnLockScreen,

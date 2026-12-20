@@ -33,7 +33,8 @@ add any replacement trailer or session link.
 
 Tests live in `test/`, one file per pure-logic module (`alcohol_calculator_test.dart`, `sugar_calculator_test.dart`,
 `reminder_scheduler_test.dart`, `achievement_rules_test.dart`, `history_aggregator_test.dart`, `date_key_test.dart`,
-`streak_code_test.dart`, `json_list_test.dart`, `app_theme_test.dart`) plus `leaderboard_service_test.dart` and the one widget-level test, `widget_test.dart`.
+`streak_code_test.dart`, `json_list_test.dart`, `app_theme_test.dart`, `day_plan_test.dart`, `public_holidays_test.dart`,
+`reminder_schedule_test.dart`) plus `leaderboard_service_test.dart`, `settings_service_test.dart` and the one widget-level test, `widget_test.dart`.
 See [docs/TESTING.md](docs/TESTING.md) for what's covered and how to add more.
 
 ## Architecture
@@ -69,9 +70,11 @@ screens/ (UI) → providers/ (Riverpod Notifier) → services/ (singleton, persi
 - `ensureScheduled()` reuses a still-future stored reminder time rather than resetting the countdown every
   time the app opens; `rescheduleFromNow()` recomputes from the current settings and reschedules with the OS.
   Both persist the next-reminder time via `HydrationService`, which is what drives the countdown ring UI.
-- `computeNextReminder` (`reminder_scheduler.dart`) is pure: it adds the interval and clamps the result into
-  the user's active-hours window. It assumes `activeStartMinutes < activeEndMinutes` (a same-day window, not
-  one that wraps past midnight).
+- `nextAllowedReminder` (`reminder_scheduler.dart`) is pure: it adds the interval and moves the result to the
+  next moment a `WindowForDay` callback allows. `resolveDay` (`day_plan.dart`) builds that callback from the
+  weekly schedule, days off and public holidays, in that order of precedence: day off, holiday, weekly.
+  Windows are same-day (`start < end`, never wrapping past midnight). Holiday dates are computed offline
+  in `public_holidays.dart`; release builds have no INTERNET permission, keep it that way.
 - The "Drank it" notification action and the background isolate entry point
   (`notificationBackgroundHandler`, annotated `@pragma('vm:entry-point')`) both funnel through
   `handleNotificationResponse` so foreground and background taps behave identically.

@@ -878,18 +878,6 @@ abstract class AppLocalizations {
   /// **'e.g. 45'**
   String get intervalHint;
 
-  /// No description provided for @activeHoursTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Active hours'**
-  String get activeHoursTitle;
-
-  /// No description provided for @activeHoursDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Reminders only fire during this window, so you won\'t be woken up at night.'**
-  String get activeHoursDescription;
-
   /// No description provided for @fromLabel.
   ///
   /// In en, this message translates to:
@@ -1237,6 +1225,324 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reminders to drink water'**
   String get notificationChannelDescription;
+
+  /// No description provided for @scheduleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder schedule'**
+  String get scheduleTitle;
+
+  /// No description provided for @scheduleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders only come on the days and hours you pick.'**
+  String get scheduleDescription;
+
+  /// No description provided for @schedulePresetEveryDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get schedulePresetEveryDay;
+
+  /// No description provided for @schedulePresetWorkdays.
+  ///
+  /// In en, this message translates to:
+  /// **'Workdays'**
+  String get schedulePresetWorkdays;
+
+  /// No description provided for @schedulePresetWeekend.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekend'**
+  String get schedulePresetWeekend;
+
+  /// No description provided for @scheduleRemindersPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 reminder} other{{count} reminders}}'**
+  String scheduleRemindersPerDay(int count);
+
+  /// No description provided for @scheduleNoReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'No reminders'**
+  String get scheduleNoReminders;
+
+  /// No description provided for @scheduleAlsoApplyTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Also apply to'**
+  String get scheduleAlsoApplyTo;
+
+  /// No description provided for @schedulePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 reminder a day} other{{count} reminders a day}}, every {interval} min'**
+  String schedulePreview(int count, int interval);
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @daysOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Days off'**
+  String get daysOffTitle;
+
+  /// No description provided for @pauseRemindersButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause reminders…'**
+  String get pauseRemindersButton;
+
+  /// No description provided for @pauseSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause reminders'**
+  String get pauseSheetTitle;
+
+  /// No description provided for @pauseJustToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Just today'**
+  String get pauseJustToday;
+
+  /// No description provided for @pauseJustTodaySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Back tomorrow'**
+  String get pauseJustTodaySubtitle;
+
+  /// No description provided for @pauseUntilDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Until a date'**
+  String get pauseUntilDate;
+
+  /// No description provided for @pauseUntilDateSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the day reminders come back'**
+  String get pauseUntilDateSubtitle;
+
+  /// No description provided for @pauseVacation.
+  ///
+  /// In en, this message translates to:
+  /// **'Vacation'**
+  String get pauseVacation;
+
+  /// No description provided for @pauseVacationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'From – until, ends by itself'**
+  String get pauseVacationSubtitle;
+
+  /// No description provided for @pauseBackOnLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Back on'**
+  String get pauseBackOnLabel;
+
+  /// No description provided for @onTheseDaysLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'On these days'**
+  String get onTheseDaysLabel;
+
+  /// No description provided for @behaviorNoReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'No reminders'**
+  String get behaviorNoReminders;
+
+  /// No description provided for @behaviorSundaySchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Like a Sunday'**
+  String get behaviorSundaySchedule;
+
+  /// No description provided for @pauseSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day off} other{{count} days off}} · back {date}'**
+  String pauseSummary(int count, String date);
+
+  /// No description provided for @dayOffKindVacation.
+  ///
+  /// In en, this message translates to:
+  /// **'Vacation'**
+  String get dayOffKindVacation;
+
+  /// No description provided for @dayOffKindSingle.
+  ///
+  /// In en, this message translates to:
+  /// **'Day off'**
+  String get dayOffKindSingle;
+
+  /// No description provided for @dayOffKindPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get dayOffKindPause;
+
+  /// No description provided for @removeTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get removeTooltip;
+
+  /// No description provided for @daysOffHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Days off and holidays come before the weekly schedule. Past days off are removed automatically.'**
+  String get daysOffHint;
+
+  /// No description provided for @publicHolidaysTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Public holidays'**
+  String get publicHolidaysTitle;
+
+  /// No description provided for @holidaysSkipToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Take public holidays into account'**
+  String get holidaysSkipToggle;
+
+  /// No description provided for @holidaysCountryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get holidaysCountryLabel;
+
+  /// No description provided for @holidaysRegionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Region'**
+  String get holidaysRegionLabel;
+
+  /// No description provided for @holidaysRegionNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nationwide holidays only'**
+  String get holidaysRegionNone;
+
+  /// No description provided for @countryGermany.
+  ///
+  /// In en, this message translates to:
+  /// **'Germany'**
+  String get countryGermany;
+
+  /// No description provided for @countryFrance.
+  ///
+  /// In en, this message translates to:
+  /// **'France'**
+  String get countryFrance;
+
+  /// No description provided for @countryNetherlands.
+  ///
+  /// In en, this message translates to:
+  /// **'Netherlands'**
+  String get countryNetherlands;
+
+  /// No description provided for @onHolidaysLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'On holidays'**
+  String get onHolidaysLabel;
+
+  /// No description provided for @nextHolidaysTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Next holidays'**
+  String get nextHolidaysTitle;
+
+  /// No description provided for @holidayRegionalBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Only some regions'**
+  String get holidayRegionalBadge;
+
+  /// No description provided for @holidaysOfflineNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Worked out on your phone. No internet connection, nothing is sent anywhere.'**
+  String get holidaysOfflineNote;
+
+  /// No description provided for @holidaysOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get holidaysOff;
+
+  /// No description provided for @holidaysNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {date} {name}'**
+  String holidaysNext(String date, String name);
+
+  /// No description provided for @holidaySettingsLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Holiday settings'**
+  String get holidaySettingsLink;
+
+  /// No description provided for @homeNextReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'next reminder'**
+  String get homeNextReminder;
+
+  /// No description provided for @homeNoRemindersPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'no reminders planned'**
+  String get homeNoRemindersPlanned;
+
+  /// No description provided for @homeStatusWeekdayOff.
+  ///
+  /// In en, this message translates to:
+  /// **'No reminders today'**
+  String get homeStatusWeekdayOff;
+
+  /// No description provided for @homeStatusVacation.
+  ///
+  /// In en, this message translates to:
+  /// **'On vacation until {date}'**
+  String homeStatusVacation(String date);
+
+  /// No description provided for @homeStatusPausedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders paused today'**
+  String get homeStatusPausedToday;
+
+  /// No description provided for @homeStatusPausedUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders paused until {date}'**
+  String homeStatusPausedUntil(String date);
+
+  /// No description provided for @homeStatusDayOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Day off today'**
+  String get homeStatusDayOff;
+
+  /// No description provided for @homeStatusHoliday.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · public holiday'**
+  String homeStatusHoliday(String name);
+
+  /// No description provided for @homeEndDayOffNow.
+  ///
+  /// In en, this message translates to:
+  /// **'End now'**
+  String get homeEndDayOffNow;
 }
 
 class _AppLocalizationsDelegate

@@ -72,8 +72,11 @@ existing ones.
 | Key | Type | Holds |
 |---|---|---|
 | `settings_interval_minutes` | `int` | Reminder interval |
-| `settings_active_start_minutes` | `int` | Active-hours window start (minutes since midnight) |
-| `settings_active_end_minutes` | `int` | Active-hours window end (minutes since midnight) |
+| `reminder_schedule` | `String` (JSON list of 7 `DaySchedule`, Monday first) | Per weekday: `enabled`, `start`, `end` (minutes since midnight, `start < end`). Missing or corrupt: built from the legacy window below, every day on |
+| `reminder_days_off` | `List<String>` (one JSON `DayOff` per entry) | Vacations, pauses and single days off: `id`, `start`/`end` (`YYYY-MM-DD`, inclusive), `kind` (`pause`/`vacation`), `behavior` (`noReminders`/`sundaySchedule`). Decoded entry by entry; ones that ended before today are dropped on load |
+| `reminder_holidays` | `String` (JSON `HolidaySettings`) | `enabled`, `country` (`germany`/`france`/`netherlands`), `region` (e.g. `BY`, or `null`), `behavior`. Missing or corrupt: off |
+| `settings_active_start_minutes` | `int` | **Legacy** (before the weekly schedule): the single active-hours window start. Only read to build `reminder_schedule` when that's missing; never written, left in place for downgrades |
+| `settings_active_end_minutes` | `int` | **Legacy**: the matching window end |
 | `settings_message` | `String?` | Custom reminder notification body; absent means use the localized default |
 | `settings_daily_goal_ml` | `int` | Daily hydration goal |
 | `settings_show_on_lock_screen` | `bool` | Whether reminders show on a secure lock screen (default `true`); `false` schedules them with `secret` visibility |

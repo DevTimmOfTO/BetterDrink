@@ -187,6 +187,12 @@ class HydrationService {
     return millis == null ? null : DateTime.fromMillisecondsSinceEpoch(millis);
   }
 
+  /// Forgets the next reminder time, for when nothing is scheduled.
+  Future<void> clearNextReminderAt() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_keyNextReminderAt);
+  }
+
   Future<void> saveNextReminderAt(DateTime at) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setInt(_keyNextReminderAt, at.millisecondsSinceEpoch);

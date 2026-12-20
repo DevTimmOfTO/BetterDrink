@@ -215,8 +215,6 @@
   "reminderIntervalChangeNote": "This will change soon.",
   "minutesUnit": "minutes",
   "intervalHint": "e.g. 45",
-  "activeHoursTitle": "Active hours",
-  "activeHoursDescription": "Reminders only fire during this window, so you won't be woken up at night.",
   "fromLabel": "From",
   "untilLabel": "Until",
   "dailyGoalTitle": "Daily hydration goal",
@@ -279,5 +277,117 @@
   "notificationTitle": "Stay hydrated 💧",
   "notificationDefaultMessage": "Time to drink some water 💧",
   "notificationActionLabel": "Drank it 💧",
-  "notificationChannelDescription": "Reminders to drink water"
+  "notificationChannelDescription": "Reminders to drink water",
+
+  "scheduleTitle": "Reminder schedule",
+  "scheduleDescription": "Reminders only come on the days and hours you pick.",
+  "schedulePresetEveryDay": "Every day",
+  "schedulePresetWorkdays": "Workdays",
+  "schedulePresetWeekend": "Weekend",
+  "scheduleRemindersPerDay": "{count, plural, =1{1 reminder} other{{count} reminders}}",
+  "@scheduleRemindersPerDay": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scheduleNoReminders": "No reminders",
+  "scheduleAlsoApplyTo": "Also apply to",
+  "schedulePreview": "{count, plural, =1{1 reminder a day} other{{count} reminders a day}}, every {interval} min",
+  "@schedulePreview": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "interval": {
+        "type": "int"
+      }
+    }
+  },
+  "done": "Done",
+  "daysOffTitle": "Days off",
+  "pauseRemindersButton": "Pause reminders…",
+  "pauseSheetTitle": "Pause reminders",
+  "pauseJustToday": "Just today",
+  "pauseJustTodaySubtitle": "Back tomorrow",
+  "pauseUntilDate": "Until a date",
+  "pauseUntilDateSubtitle": "Pick the day reminders come back",
+  "pauseVacation": "Vacation",
+  "pauseVacationSubtitle": "From – until, ends by itself",
+  "pauseBackOnLabel": "Back on",
+  "onTheseDaysLabel": "On these days",
+  "behaviorNoReminders": "No reminders",
+  "behaviorSundaySchedule": "Like a Sunday",
+  "pauseSummary": "{count, plural, =1{1 day off} other{{count} days off}} · back {date}",
+  "@pauseSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dayOffKindVacation": "Vacation",
+  "dayOffKindSingle": "Day off",
+  "dayOffKindPause": "Paused",
+  "removeTooltip": "Remove",
+  "daysOffHint": "Days off and holidays come before the weekly schedule. Past days off are removed automatically.",
+  "publicHolidaysTitle": "Public holidays",
+  "holidaysSkipToggle": "Take public holidays into account",
+  "holidaysCountryLabel": "Country",
+  "holidaysRegionLabel": "Region",
+  "holidaysRegionNone": "Nationwide holidays only",
+  "countryGermany": "Germany",
+  "countryFrance": "France",
+  "countryNetherlands": "Netherlands",
+  "onHolidaysLabel": "On holidays",
+  "nextHolidaysTitle": "Next holidays",
+  "holidayRegionalBadge": "Only some regions",
+  "holidaysOfflineNote": "Worked out on your phone. No internet connection, nothing is sent anywhere.",
+  "holidaysOff": "Off",
+  "holidaysNext": "Next: {date} {name}",
+  "@holidaysNext": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "holidaySettingsLink": "Holiday settings",
+  "homeNextReminder": "next reminder",
+  "homeNoRemindersPlanned": "no reminders planned",
+  "homeStatusWeekdayOff": "No reminders today",
+  "homeStatusVacation": "On vacation until {date}",
+  "@homeStatusVacation": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "homeStatusPausedToday": "Reminders paused today",
+  "homeStatusPausedUntil": "Reminders paused until {date}",
+  "@homeStatusPausedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "homeStatusDayOff": "Day off today",
+  "homeStatusHoliday": "{name} · public holiday",
+  "@homeStatusHoliday": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeEndDayOffNow": "End now"
 }

@@ -86,8 +86,21 @@ once today's logged drinks alone cross it — not medical advice, just a nudge. 
 
 **Entry point:** `lib/screens/settings_screen.dart`
 
-- **Reminders**: interval, active-hours window, custom message, lock-screen visibility, daily goal — `ReminderSettings`
+- **Reminders**: interval, custom message, lock-screen visibility, daily goal — `ReminderSettings`
   model, `SettingsService` persistence, consumed by `NotificationService` (see ARCHITECTURE.md).
+- **Reminder schedule** (`lib/widgets/reminder_schedule_editor.dart`): per weekday an on/off switch
+  and a time window, presets (Every day / Workdays / Weekend), and a sheet to edit one day and copy
+  it to others. Part of the Settings form, saved with the Save button. Model: `WeeklySchedule` in
+  `lib/models/reminder_schedule.dart`.
+- **Days off** (`lib/widgets/days_off_section.dart`): "Pause reminders" (just today, until a date,
+  or a vacation range) and the list of active days off. A vacation can mean no reminders or
+  "like a Sunday" (Sunday's rule from the weekly schedule). Applies immediately, not via Save.
+  The home screen shows a pill for today's day off with an "End now" button.
+- **Public holidays** (`lib/screens/public_holidays_screen.dart`): country (Germany, France,
+  Netherlands) and region, behaviour (no reminders / like a Sunday), and a preview of the next
+  holidays. The dates come from `lib/services/public_holidays.dart`: fixed dates plus ones derived
+  from Easter, worked out on the device with no network access. Local holiday names are shown to
+  users of that country's language, English names to everyone else.
 - **Alcohol profile**: sex/age/weight, used only to personalize the BAC estimate — `UserProfile`
   model via `AlcoholService`. "Import from Health Connect" fills in the weight only
   (`HealthConnectService.requestProfileReadPermissions` + `readWeightKg`), after a confirm dialog.

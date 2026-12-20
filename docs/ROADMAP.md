@@ -1,6 +1,6 @@
 # Roadmap: security fixes and notification work
 
-Status: **in progress**. Security #1–#6 are done; everything else is planned (written 2026-11-30,
+Status: **in progress**. Security #1–#6 and section 4 are done; everything else is planned (sections 1–3 written 2026-11-30,
 against 1.3.5). Each section below is meant to become its own branch and PR. Open decisions are
 listed at the end; the defaults noted there apply unless they get changed.
 
@@ -103,6 +103,93 @@ Implementation steps:
 
 Only reminders inside the active-hours window can become alarms.
 
+## 4. Reminder schedule, vacations and public holidays
+
+Today there is one active-hours window for every day of the week. The user should be able to
+choose, per weekday, whether reminders come and between which hours (e.g. Mon–Fri 09:00–17:00,
+weekend off), and to take days out of that schedule for vacations and public holidays.
+
+Design sketches: [design/reminder_schedule.svg](design/reminder_schedule.svg) (4a) and
+[design/days_off_and_holidays.svg](design/days_off_and_holidays.svg) (4b, 4c).
+
+Research (2026-12-20): most water apps only offer one daily window plus a bedtime setting;
+per-day schedules are more common in general reminder apps. Android's own modes
+(`AutomaticZenRule`, Android 15+) are Do Not Disturb rules that silence the phone and need
+notification-policy access, so they're the wrong tool. Do Not Disturb already silences our
+reminders without any work on our side.
+
+### 4a. Weekly schedule
+
+- **Settings card "Reminder schedule"** replacing today's From/Until pair: one row per weekday
+  with a switch, the time window, the number of reminders it gives, and a 24 h bar. Presets
+  **Every day / Workdays / Weekend**, plus "Copy to all days". Tapping a row opens a sheet with
+  From/Until, a range slider, "Also apply to" day chips and a live preview. The week starts on
+  the locale's first day; day names come from `intl`.
+- **Model:** `WeeklySchedule` with 7 `DaySchedule(enabled, startMinutes, endMinutes)` in
+  `ReminderSettings`. The interval stays global.
+- **Storage:** new JSON key `reminder_schedule`. When it's missing, build it from the current
+  `activeStart/End` with all days on, so existing users see no change.
+- **Scheduler** (`reminder_scheduler.dart`, pure): replace the window clamping with "next
+  allowed moment": outside the day's window, jump to the start of the next enabled day (looking
+  at most a year ahead, see 4b). No enabled day means no reminders.
+- **Home screen on an off day:** the ring shows the next real reminder ("Mon 09:00") and a pill
+  such as "Weekend · reminders off" with a link to the schedule. Logging and streaks are not
+  affected; only reminders pause.
+
+### 4b. Vacations and days off
+
+A list of **exceptions**, each a date range with a label and what happens on those days:
+
+- **Kind:** vacation (a range, e.g. 22.12.–04.01.) or a single day off.
+- **Behaviour:** no reminders (default), or use the weekend schedule (for people who still want
+  reminders while at home).
+- **Quick entry points:** "Pause reminders" in the schedule card, with *today*, *until a date*,
+  and *vacation from–to*. The home pill then reads "On vacation until Sun 04.01. · reminders
+  off". Exceptions end on their own and are dropped once they're in the past.
+- **Scheduler:** each day is resolved as exception first, then weekly schedule, as a pure
+  `resolveDay(date)`. Because the batch of 24 is computed with this, a vacation that ends needs
+  no background work: the first reminder after it is already scheduled. Saving an exception
+  reschedules like any settings change.
+- **Storage:** JSON key `reminder_exceptions`, decoded entry by entry with `decodeJsonList`.
+
+### 4c. Public holidays
+
+Holidays become automatic exceptions. Options considered:
+
+| Option | Verdict |
+|---|---|
+| Online API (e.g. Nager.Date, MIT, 100+ countries with regions) | No: release builds have no `INTERNET` permission today, and adding one for this breaks the "everything stays on the device" promise. |
+| Read the phone's holiday calendar (`READ_CALENDAR`) | No: the permission exposes the whole calendar, and it only works if the user subscribed to a holiday calendar. |
+| Pub package (`world_holidays`, `country_holiday`) | No: none covers DE (with states), FR and NL offline; one is built on Google Calendar data. |
+| **Own offline rules in Dart** | **Yes.** Fixed dates plus Easter-based ones (Gauss's algorithm) for the app's languages' countries, as pure functions with unit tests. |
+
+- **Settings:** "Public holidays: Off / Germany / France / Netherlands / …", and for Germany
+  the state (Bundesland), since several holidays only apply in some states. Off by default.
+- **Behaviour:** the same choice as other exceptions (no reminders, or weekend schedule).
+- **Preview:** the next three holidays under the setting, so the user can check the result.
+- **Scope:** start with Germany (all 16 states), then France and the Netherlands. Other
+  countries on request; the rules module is the only place to touch.
+
+Order: 4a → 4b → 4c. 4a also prepares section 2's on/off switch and "stop for the day once the
+goal is reached", which go through the same scheduler.
+
+**4a–4c done** (branch `devtimmofto/reminder-schedule`). Differences from the plan above:
+
+- "Use the weekend schedule" became **"Like a Sunday"**: Sunday's rule from the weekly schedule.
+  "Weekend" is ambiguous when Saturday and Sunday differ, and Sunday matches how holidays are
+  usually treated ("sonn- und feiertags").
+- Days off and holiday settings apply immediately; the weekly schedule is saved with the
+  Settings form's Save button, like the rest of the form.
+- "Copy Monday to all workdays" is the edit sheet's "Also apply to" chips instead of a separate
+  button.
+- Holiday names are shown in the country's language to users of that language and in English
+  to everyone else, rather than translated into every app language.
+- Rules shipped: Germany with all 16 states (Assumption Day counts for all of Bavaria, though it
+  only applies in its mostly Catholic municipalities), France (mainland and Alsace-Moselle), the
+  Netherlands (Good Friday left out, since it isn't a general day off there).
+- Saving settings now also refreshes the home countdown, which fixes it showing the old
+  next-reminder time until the app was reopened.
+
 ## Open decisions
 
 | Decision | Options | Default if not changed |
@@ -110,3 +197,9 @@ Only reminders inside the active-hours window can become alarms.
 | Backup policy (security #2) | (a) keep Google cloud backup but block `adb backup`, (b) exclude all app data from backups, (c) leave as is | (a) |
 | Alarm mode | every reminder as an alarm, or only after an ignored reminder | user picks in Settings; default "only after ignored" |
 | Notification options | the five listed in section 2 | all five |
+| Overnight windows (e.g. 22:00–06:00 night shift) | support now, or later | later (still a same-day window) |
+| Schedule interval | one global interval, or per day | global |
+| Windows per day | one, or several (morning + afternoon) | one |
+| Name in the UI | "Reminder schedule" or "Work mode" | "Reminder schedule", with "Workdays" as a preset |
+| Vacation / holiday behaviour | no reminders, or weekend schedule | no reminders, changeable per exception |
+| Holiday countries | which countries' rules to ship first | Germany (with states), then France and the Netherlands |

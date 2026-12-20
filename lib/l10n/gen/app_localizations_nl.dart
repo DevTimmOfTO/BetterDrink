@@ -457,13 +457,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get intervalHint => 'bijv. 45';
 
   @override
-  String get activeHoursTitle => 'Actieve uren';
-
-  @override
-  String get activeHoursDescription =>
-      'Herinneringen komen alleen binnen dit tijdvenster, zodat je \'s nachts niet wakker wordt gemaakt.';
-
-  @override
   String get fromLabel => 'Van';
 
   @override
@@ -658,4 +651,198 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get notificationChannelDescription =>
       'Herinneringen om water te drinken';
+
+  @override
+  String get scheduleTitle => 'Herinneringsschema';
+
+  @override
+  String get scheduleDescription =>
+      'Herinneringen komen alleen op de dagen en tijden die je kiest.';
+
+  @override
+  String get schedulePresetEveryDay => 'Elke dag';
+
+  @override
+  String get schedulePresetWorkdays => 'Werkdagen';
+
+  @override
+  String get schedulePresetWeekend => 'Weekend';
+
+  @override
+  String scheduleRemindersPerDay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count herinneringen',
+      one: '1 herinnering',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scheduleNoReminders => 'Geen herinneringen';
+
+  @override
+  String get scheduleAlsoApplyTo => 'Ook toepassen op';
+
+  @override
+  String schedulePreview(int count, int interval) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count herinneringen per dag',
+      one: '1 herinnering per dag',
+    );
+    return '$_temp0, elke $interval min';
+  }
+
+  @override
+  String get done => 'Klaar';
+
+  @override
+  String get daysOffTitle => 'Vrije dagen';
+
+  @override
+  String get pauseRemindersButton => 'Herinneringen pauzeren…';
+
+  @override
+  String get pauseSheetTitle => 'Herinneringen pauzeren';
+
+  @override
+  String get pauseJustToday => 'Alleen vandaag';
+
+  @override
+  String get pauseJustTodaySubtitle => 'Morgen weer';
+
+  @override
+  String get pauseUntilDate => 'Tot een datum';
+
+  @override
+  String get pauseUntilDateSubtitle => 'Kies de dag waarop ze terugkomen';
+
+  @override
+  String get pauseVacation => 'Vakantie';
+
+  @override
+  String get pauseVacationSubtitle => 'Van – tot, stopt vanzelf';
+
+  @override
+  String get pauseBackOnLabel => 'Weer vanaf';
+
+  @override
+  String get onTheseDaysLabel => 'Op deze dagen';
+
+  @override
+  String get behaviorNoReminders => 'Geen herinneringen';
+
+  @override
+  String get behaviorSundaySchedule => 'Als op zondag';
+
+  @override
+  String pauseSummary(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count vrije dagen',
+      one: '1 vrije dag',
+    );
+    return '$_temp0 · weer vanaf $date';
+  }
+
+  @override
+  String get dayOffKindVacation => 'Vakantie';
+
+  @override
+  String get dayOffKindSingle => 'Vrije dag';
+
+  @override
+  String get dayOffKindPause => 'Gepauzeerd';
+
+  @override
+  String get removeTooltip => 'Verwijderen';
+
+  @override
+  String get daysOffHint =>
+      'Vrije dagen en feestdagen gaan voor het weekschema. Voorbije vrije dagen worden automatisch verwijderd.';
+
+  @override
+  String get publicHolidaysTitle => 'Feestdagen';
+
+  @override
+  String get holidaysSkipToggle => 'Rekening houden met feestdagen';
+
+  @override
+  String get holidaysCountryLabel => 'Land';
+
+  @override
+  String get holidaysRegionLabel => 'Regio';
+
+  @override
+  String get holidaysRegionNone => 'Alleen landelijke feestdagen';
+
+  @override
+  String get countryGermany => 'Duitsland';
+
+  @override
+  String get countryFrance => 'Frankrijk';
+
+  @override
+  String get countryNetherlands => 'Nederland';
+
+  @override
+  String get onHolidaysLabel => 'Op feestdagen';
+
+  @override
+  String get nextHolidaysTitle => 'Volgende feestdagen';
+
+  @override
+  String get holidayRegionalBadge => 'Alleen sommige regio\'s';
+
+  @override
+  String get holidaysOfflineNote =>
+      'Berekend op je telefoon. Geen internetverbinding, er wordt niets verstuurd.';
+
+  @override
+  String get holidaysOff => 'Uit';
+
+  @override
+  String holidaysNext(String date, String name) {
+    return 'Volgende: $date $name';
+  }
+
+  @override
+  String get holidaySettingsLink => 'Feestdagen instellen';
+
+  @override
+  String get homeNextReminder => 'volgende herinnering';
+
+  @override
+  String get homeNoRemindersPlanned => 'geen herinneringen gepland';
+
+  @override
+  String get homeStatusWeekdayOff => 'Vandaag geen herinneringen';
+
+  @override
+  String homeStatusVacation(String date) {
+    return 'Op vakantie tot $date';
+  }
+
+  @override
+  String get homeStatusPausedToday => 'Herinneringen vandaag gepauzeerd';
+
+  @override
+  String homeStatusPausedUntil(String date) {
+    return 'Herinneringen gepauzeerd tot $date';
+  }
+
+  @override
+  String get homeStatusDayOff => 'Vandaag vrij';
+
+  @override
+  String homeStatusHoliday(String name) {
+    return '$name · feestdag';
+  }
+
+  @override
+  String get homeEndDayOffNow => 'Nu beëindigen';
 }

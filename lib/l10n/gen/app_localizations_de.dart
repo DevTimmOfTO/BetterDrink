@@ -457,13 +457,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get intervalHint => 'z. B. 45';
 
   @override
-  String get activeHoursTitle => 'Aktive Stunden';
-
-  @override
-  String get activeHoursDescription =>
-      'Erinnerungen erscheinen nur in diesem Zeitfenster, damit du nachts nicht geweckt wirst.';
-
-  @override
   String get fromLabel => 'Von';
 
   @override
@@ -656,4 +649,198 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get notificationChannelDescription => 'Erinnerungen zum Trinken';
+
+  @override
+  String get scheduleTitle => 'Erinnerungsplan';
+
+  @override
+  String get scheduleDescription =>
+      'Erinnerungen kommen nur an den Tagen und zu den Zeiten, die du wählst.';
+
+  @override
+  String get schedulePresetEveryDay => 'Jeden Tag';
+
+  @override
+  String get schedulePresetWorkdays => 'Werktage';
+
+  @override
+  String get schedulePresetWeekend => 'Wochenende';
+
+  @override
+  String scheduleRemindersPerDay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Erinnerungen',
+      one: '1 Erinnerung',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scheduleNoReminders => 'Keine Erinnerungen';
+
+  @override
+  String get scheduleAlsoApplyTo => 'Auch übernehmen für';
+
+  @override
+  String schedulePreview(int count, int interval) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Erinnerungen am Tag',
+      one: '1 Erinnerung am Tag',
+    );
+    return '$_temp0, alle $interval Min.';
+  }
+
+  @override
+  String get done => 'Fertig';
+
+  @override
+  String get daysOffTitle => 'Freie Tage';
+
+  @override
+  String get pauseRemindersButton => 'Erinnerungen pausieren…';
+
+  @override
+  String get pauseSheetTitle => 'Erinnerungen pausieren';
+
+  @override
+  String get pauseJustToday => 'Nur heute';
+
+  @override
+  String get pauseJustTodaySubtitle => 'Ab morgen wieder';
+
+  @override
+  String get pauseUntilDate => 'Bis zu einem Datum';
+
+  @override
+  String get pauseUntilDateSubtitle => 'Wähle den Tag, an dem sie wiederkommen';
+
+  @override
+  String get pauseVacation => 'Urlaub';
+
+  @override
+  String get pauseVacationSubtitle => 'Von – bis, endet von selbst';
+
+  @override
+  String get pauseBackOnLabel => 'Wieder ab';
+
+  @override
+  String get onTheseDaysLabel => 'An diesen Tagen';
+
+  @override
+  String get behaviorNoReminders => 'Keine Erinnerungen';
+
+  @override
+  String get behaviorSundaySchedule => 'Wie sonntags';
+
+  @override
+  String pauseSummary(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count freie Tage',
+      one: '1 freier Tag',
+    );
+    return '$_temp0 · wieder ab $date';
+  }
+
+  @override
+  String get dayOffKindVacation => 'Urlaub';
+
+  @override
+  String get dayOffKindSingle => 'Freier Tag';
+
+  @override
+  String get dayOffKindPause => 'Pausiert';
+
+  @override
+  String get removeTooltip => 'Entfernen';
+
+  @override
+  String get daysOffHint =>
+      'Freie Tage und Feiertage gehen dem Wochenplan vor. Vergangene freie Tage werden automatisch entfernt.';
+
+  @override
+  String get publicHolidaysTitle => 'Feiertage';
+
+  @override
+  String get holidaysSkipToggle => 'Feiertage berücksichtigen';
+
+  @override
+  String get holidaysCountryLabel => 'Land';
+
+  @override
+  String get holidaysRegionLabel => 'Region';
+
+  @override
+  String get holidaysRegionNone => 'Nur bundesweite Feiertage';
+
+  @override
+  String get countryGermany => 'Deutschland';
+
+  @override
+  String get countryFrance => 'Frankreich';
+
+  @override
+  String get countryNetherlands => 'Niederlande';
+
+  @override
+  String get onHolidaysLabel => 'An Feiertagen';
+
+  @override
+  String get nextHolidaysTitle => 'Nächste Feiertage';
+
+  @override
+  String get holidayRegionalBadge => 'Nur in einigen Regionen';
+
+  @override
+  String get holidaysOfflineNote =>
+      'Wird auf deinem Handy berechnet. Keine Internetverbindung, nichts wird gesendet.';
+
+  @override
+  String get holidaysOff => 'Aus';
+
+  @override
+  String holidaysNext(String date, String name) {
+    return 'Nächster: $date $name';
+  }
+
+  @override
+  String get holidaySettingsLink => 'Feiertage einstellen';
+
+  @override
+  String get homeNextReminder => 'nächste Erinnerung';
+
+  @override
+  String get homeNoRemindersPlanned => 'keine Erinnerungen geplant';
+
+  @override
+  String get homeStatusWeekdayOff => 'Heute keine Erinnerungen';
+
+  @override
+  String homeStatusVacation(String date) {
+    return 'Im Urlaub bis $date';
+  }
+
+  @override
+  String get homeStatusPausedToday => 'Erinnerungen heute pausiert';
+
+  @override
+  String homeStatusPausedUntil(String date) {
+    return 'Erinnerungen pausiert bis $date';
+  }
+
+  @override
+  String get homeStatusDayOff => 'Heute frei';
+
+  @override
+  String homeStatusHoliday(String name) {
+    return '$name · Feiertag';
+  }
+
+  @override
+  String get homeEndDayOffNow => 'Jetzt beenden';
 }

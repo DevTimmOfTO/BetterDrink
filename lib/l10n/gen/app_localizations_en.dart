@@ -454,13 +454,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get intervalHint => 'e.g. 45';
 
   @override
-  String get activeHoursTitle => 'Active hours';
-
-  @override
-  String get activeHoursDescription =>
-      'Reminders only fire during this window, so you won\'t be woken up at night.';
-
-  @override
   String get fromLabel => 'From';
 
   @override
@@ -651,4 +644,198 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationChannelDescription => 'Reminders to drink water';
+
+  @override
+  String get scheduleTitle => 'Reminder schedule';
+
+  @override
+  String get scheduleDescription =>
+      'Reminders only come on the days and hours you pick.';
+
+  @override
+  String get schedulePresetEveryDay => 'Every day';
+
+  @override
+  String get schedulePresetWorkdays => 'Workdays';
+
+  @override
+  String get schedulePresetWeekend => 'Weekend';
+
+  @override
+  String scheduleRemindersPerDay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reminders',
+      one: '1 reminder',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scheduleNoReminders => 'No reminders';
+
+  @override
+  String get scheduleAlsoApplyTo => 'Also apply to';
+
+  @override
+  String schedulePreview(int count, int interval) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reminders a day',
+      one: '1 reminder a day',
+    );
+    return '$_temp0, every $interval min';
+  }
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get daysOffTitle => 'Days off';
+
+  @override
+  String get pauseRemindersButton => 'Pause reminders…';
+
+  @override
+  String get pauseSheetTitle => 'Pause reminders';
+
+  @override
+  String get pauseJustToday => 'Just today';
+
+  @override
+  String get pauseJustTodaySubtitle => 'Back tomorrow';
+
+  @override
+  String get pauseUntilDate => 'Until a date';
+
+  @override
+  String get pauseUntilDateSubtitle => 'Pick the day reminders come back';
+
+  @override
+  String get pauseVacation => 'Vacation';
+
+  @override
+  String get pauseVacationSubtitle => 'From – until, ends by itself';
+
+  @override
+  String get pauseBackOnLabel => 'Back on';
+
+  @override
+  String get onTheseDaysLabel => 'On these days';
+
+  @override
+  String get behaviorNoReminders => 'No reminders';
+
+  @override
+  String get behaviorSundaySchedule => 'Like a Sunday';
+
+  @override
+  String pauseSummary(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days off',
+      one: '1 day off',
+    );
+    return '$_temp0 · back $date';
+  }
+
+  @override
+  String get dayOffKindVacation => 'Vacation';
+
+  @override
+  String get dayOffKindSingle => 'Day off';
+
+  @override
+  String get dayOffKindPause => 'Paused';
+
+  @override
+  String get removeTooltip => 'Remove';
+
+  @override
+  String get daysOffHint =>
+      'Days off and holidays come before the weekly schedule. Past days off are removed automatically.';
+
+  @override
+  String get publicHolidaysTitle => 'Public holidays';
+
+  @override
+  String get holidaysSkipToggle => 'Take public holidays into account';
+
+  @override
+  String get holidaysCountryLabel => 'Country';
+
+  @override
+  String get holidaysRegionLabel => 'Region';
+
+  @override
+  String get holidaysRegionNone => 'Nationwide holidays only';
+
+  @override
+  String get countryGermany => 'Germany';
+
+  @override
+  String get countryFrance => 'France';
+
+  @override
+  String get countryNetherlands => 'Netherlands';
+
+  @override
+  String get onHolidaysLabel => 'On holidays';
+
+  @override
+  String get nextHolidaysTitle => 'Next holidays';
+
+  @override
+  String get holidayRegionalBadge => 'Only some regions';
+
+  @override
+  String get holidaysOfflineNote =>
+      'Worked out on your phone. No internet connection, nothing is sent anywhere.';
+
+  @override
+  String get holidaysOff => 'Off';
+
+  @override
+  String holidaysNext(String date, String name) {
+    return 'Next: $date $name';
+  }
+
+  @override
+  String get holidaySettingsLink => 'Holiday settings';
+
+  @override
+  String get homeNextReminder => 'next reminder';
+
+  @override
+  String get homeNoRemindersPlanned => 'no reminders planned';
+
+  @override
+  String get homeStatusWeekdayOff => 'No reminders today';
+
+  @override
+  String homeStatusVacation(String date) {
+    return 'On vacation until $date';
+  }
+
+  @override
+  String get homeStatusPausedToday => 'Reminders paused today';
+
+  @override
+  String homeStatusPausedUntil(String date) {
+    return 'Reminders paused until $date';
+  }
+
+  @override
+  String get homeStatusDayOff => 'Day off today';
+
+  @override
+  String homeStatusHoliday(String name) {
+    return '$name · public holiday';
+  }
+
+  @override
+  String get homeEndDayOffNow => 'End now';
 }

@@ -5,15 +5,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../l10n/gen/app_localizations.dart';
 import '../models/achievement.dart';
+import '../models/reminder_schedule.dart';
+import '../models/reminder_settings.dart';
 import '../providers/hydration_entries_provider.dart';
 import '../providers/hydration_history_provider.dart';
 import '../providers/hydration_provider.dart';
 import '../providers/settings_provider.dart';
 import '../services/date_key.dart';
+import '../services/day_plan.dart';
 import '../services/history_aggregator.dart';
 import '../widgets/beverage_quick_add.dart';
 import '../widgets/countdown_ring.dart';
 import '../widgets/history_chart.dart';
+import '../widgets/schedule_format.dart';
 import '../widgets/water_history_list.dart';
 
 /// Number of trailing days shown in the Trends chart.
@@ -76,12 +80,21 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               child: CountdownRing(
                 remaining: remaining.isNegative ? Duration.zero : remaining,
                 total: total,
-                timeLabel: _formatRemaining(remaining, loc),
-                subLabel: remaining.isNegative
-                    ? loc.homeReminderDue
-                    : loc.homeUntilNextReminder,
+                timeLabel: nextReminderAt == null
+                    ? '–'
+                    : _isToday(nextReminderAt)
+                        ? _formatRemaining(remaining, loc)
+                        : formatUpcomingReminder(context, nextReminderAt),
+                subLabel: nextReminderAt == null
+                    ? loc.homeNoRemindersPlanned
+                    : !_isToday(nextReminderAt)
+                        ? loc.homeNextReminder
+                        : remaining.isNegative
+                            ? loc.homeReminderDue
+                            : loc.homeUntilNextReminder,
               ),
             ),
+            _TodayStatus(settings: settings),
             const SizedBox(height: 24),
             _TodayTotalCard(todayMl: todayMl, pouredMl: todayPouredMl),
             const SizedBox(height: 20),
@@ -116,6 +129,93 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             const SizedBox(height: 8),
           ],
         ),
+      ),
+    );
+  }
+}
+
+bool _isToday(DateTime date) => dateKey(date) == dateKey(DateTime.now());
+
+/// A pill under the ring when today differs from a normal reminder day: a
+/// vacation, pause or day off (with a button to end it), a public holiday,
+/// or a weekday the schedule has off. Nothing on an ordinary day.
+class _TodayStatus extends ConsumerWidget {
+  const _TodayStatus({required this.settings});
+
+  final ReminderSettings settings;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final loc = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final today = DateTime.now();
+    final plan = resolveDay(
+      today,
+      schedule: settings.schedule,
+      daysOff: settings.daysOff,
+      holidays: settings.holidays,
+    );
+    final dayOff = plan.dayOff;
+    final holiday = plan.holiday;
+    final label = switch (plan.reason) {
+      DayPlanReason.scheduled => null,
+      DayPlanReason.weekdayOff => loc.homeStatusWeekdayOff,
+      DayPlanReason.holiday => loc.homeStatusHoliday(holiday!.nameFor(
+          settings.holidays.country,
+          Localizations.localeOf(context).languageCode,
+        )),
+      DayPlanReason.dayOff => switch (dayOff!.kind) {
+          DayOffKind.vacation => dayOff.isSingleDay
+              ? loc.homeStatusDayOff
+              : loc.homeStatusVacation(formatShortDate(context, dayOff.end)),
+          DayOffKind.pause => _isToday(dayOff.end)
+              ? loc.homeStatusPausedToday
+              : loc.homeStatusPausedUntil(formatShortDate(context, dayOff.end)),
+        },
+    };
+    if (label == null) return const SizedBox.shrink();
+
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: Column(
+        children: [
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: theme.colorScheme.tertiaryContainer,
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    plan.reason == DayPlanReason.dayOff
+                        ? Icons.luggage_rounded
+                        : Icons.bedtime_outlined,
+                    size: 18,
+                    color: theme.colorScheme.onTertiaryContainer,
+                  ),
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: Text(
+                      label,
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: theme.colorScheme.onTertiaryContainer,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          if (dayOff != null)
+            TextButton(
+              onPressed: () =>
+                  ref.read(settingsProvider.notifier).removeDayOff(dayOff.id),
+              child: Text(loc.homeEndDayOffNow),
+            ),
+        ],
       ),
     );
   }

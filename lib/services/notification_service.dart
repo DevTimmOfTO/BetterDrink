@@ -8,6 +8,7 @@ import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../l10n/gen/app_localizations.dart';
+import 'day_plan.dart';
 import 'hydration_service.dart';
 import 'reminder_scheduler.dart';
 import 'settings_service.dart';
@@ -134,20 +135,30 @@ class NotificationService {
   }
 
   /// Recomputes a batch of upcoming reminders from now using the saved
-  /// settings, schedules all of them with the OS, and persists the
-  /// earliest one so the UI can show it. Scheduling ahead like this (rather
-  /// than just the single next reminder) is what keeps the series going
-  /// even if the app isn't reopened for days after one gets missed or
-  /// dismissed -- see GitHub issue #8.
-  Future<DateTime> rescheduleFromNow() async {
+  /// settings (weekly schedule, days off, public holidays), schedules all
+  /// of them with the OS, and persists the earliest one so the UI can show
+  /// it. Scheduling ahead like this (rather than just the single next
+  /// reminder) is what keeps the series going even if the app isn't
+  /// reopened for days after one gets missed or dismissed -- see GitHub
+  /// issue #8. Returns null, with every reminder cancelled, when no day in
+  /// the next year has reminders (e.g. every weekday is switched off).
+  Future<DateTime?> rescheduleFromNow() async {
     final settings = await SettingsService.instance.load();
-    final times = computeReminderBatch(
+    final times = computeReminderBatchFor(
       from: DateTime.now(),
       intervalMinutes: settings.intervalMinutes,
-      activeStartMinutes: settings.activeStartMinutes,
-      activeEndMinutes: settings.activeEndMinutes,
+      windowFor: windowResolver(
+        schedule: settings.schedule,
+        daysOff: settings.daysOff,
+        holidays: settings.holidays,
+      ),
       count: reminderBatchSize,
     );
+    if (times.isEmpty) {
+      await cancelReminder();
+      await HydrationService.instance.clearNextReminderAt();
+      return null;
+    }
     await _scheduleBatch(
       times,
       settings.message,
@@ -160,7 +171,7 @@ class NotificationService {
   /// Reuses a still-future stored reminder time instead of resetting the
   /// countdown every time the app is opened; falls back to rescheduling
   /// when nothing is stored yet or the stored time has already passed.
-  Future<DateTime> ensureScheduled() async {
+  Future<DateTime?> ensureScheduled() async {
     final stored = await HydrationService.instance.loadNextReminderAt();
     if (stored != null && stored.isAfter(DateTime.now())) {
       return stored;

@@ -94,10 +94,22 @@ to avoid silently overwriting an existing on-disk streak with garbage computed f
   from the current settings and schedules all of them with the OS at once — scheduling ahead like
   this, rather than just the next occurrence, is what keeps the series firing on its own if one
   notification is missed or swiped away without the app being reopened (see GitHub issue #8).
-- `computeNextReminder` / `computeReminderBatch` (`reminder_scheduler.dart`) are pure: they add the
-  interval and clamp the result into the user's active-hours window
-  (`[activeStartMinutes, activeEndMinutes)`). They assume `activeStartMinutes < activeEndMinutes` —
-  a same-day window (e.g. 8:00–22:00), not one that wraps past midnight.
+- Reminder times are pure math in two layers:
+  - `reminder_scheduler.dart` knows nothing about schedules. `nextAllowedReminder` adds the
+    interval, then moves the result to the next moment allowed by a `WindowForDay` callback
+    (date → `DayWindow` or `null` for "no reminders that day"), looking at most a year ahead.
+    `computeReminderBatchFor` chains it and may return fewer than 24 times, or none.
+    `computeNextReminder` / `computeReminderBatch` are the old one-window-for-every-day API, kept as
+    wrappers.
+  - `day_plan.dart` builds that callback: `resolveDay` decides one date in a fixed order — a day
+    off, then a public holiday (if enabled), then the weekly schedule — and says why
+    (`DayPlanReason`), which the home screen uses for its status pill.
+  - Windows are still same-day (`start < end`, e.g. 8:00–22:00), never wrapping past midnight.
+- When nothing within a year has reminders (every weekday off), `rescheduleFromNow()` cancels the
+  batch, clears the stored next-reminder time and returns `null`; the home ring then shows
+  "no reminders planned".
+- `SettingsNotifier.update` reschedules and also reloads `hydrationProvider`, so the home countdown
+  follows any settings change at once. Days off and holiday settings go through the same `update`.
 - The "Drank it" notification action and the background isolate entry point
   (`notificationBackgroundHandler`, annotated `@pragma('vm:entry-point')` so it survives tree
   shaking as a standalone entry point) both funnel through `handleNotificationResponse` so
