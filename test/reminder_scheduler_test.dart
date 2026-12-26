@@ -189,6 +189,45 @@ void main() {
       expect(batch, isEmpty);
     });
   });
+
+  group('reminderBatchKeepingNext', () {
+    test('starts with the stored time and chains the rest off it', () {
+      // Friday 2026-12-18 16:30, workdays 09:00-17:00, every 60 min.
+      final batch = reminderBatchKeepingNext(
+        next: DateTime(2026, 12, 18, 16, 30),
+        intervalMinutes: 60,
+        windowFor: _workdays,
+        count: 3,
+      );
+      expect(batch, [
+        DateTime(2026, 12, 18, 16, 30),
+        DateTime(2026, 12, 21, 9, 0), // weekend skipped
+        DateTime(2026, 12, 21, 10, 0),
+      ]);
+    });
+
+    test('keeps the stored time even when nothing follows it', () {
+      final batch = reminderBatchKeepingNext(
+        next: DateTime(2026, 12, 18, 10, 0),
+        intervalMinutes: 60,
+        windowFor: (_) => null,
+        count: 24,
+      );
+      expect(batch, [DateTime(2026, 12, 18, 10, 0)]);
+    });
+
+    test('returns nothing for a count of zero', () {
+      expect(
+        reminderBatchKeepingNext(
+          next: DateTime(2026, 12, 18, 10, 0),
+          intervalMinutes: 60,
+          windowFor: _workdays,
+          count: 0,
+        ),
+        isEmpty,
+      );
+    });
+  });
 }
 
 /// Weekday rules for the per-day tests: Mon-Fri 09:00-17:00, weekend off.

@@ -8,6 +8,7 @@ import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../l10n/gen/app_localizations.dart';
+import '../models/reminder_settings.dart';
 import 'day_plan.dart';
 import 'hydration_service.dart';
 import 'reminder_scheduler.dart';
@@ -147,11 +148,7 @@ class NotificationService {
     final times = computeReminderBatchFor(
       from: DateTime.now(),
       intervalMinutes: settings.intervalMinutes,
-      windowFor: windowResolver(
-        schedule: settings.schedule,
-        daysOff: settings.daysOff,
-        holidays: settings.holidays,
-      ),
+      windowFor: _windowFor(settings),
       count: reminderBatchSize,
     );
     if (times.isEmpty) {
@@ -171,12 +168,56 @@ class NotificationService {
   /// Reuses a still-future stored reminder time instead of resetting the
   /// countdown every time the app is opened; falls back to rescheduling
   /// when nothing is stored yet or the stored time has already passed.
+  ///
+  /// A stored time doesn't prove Android still has the alarms: a restored
+  /// backup or Android 12+ hibernation drops them while storage survives.
+  /// So the batch is registered again from the stored time on every start
+  /// (see [reminderBatchKeepingNext]); re-registering replaces existing
+  /// alarms with the same ids, so it's harmless when nothing was lost.
   Future<DateTime?> ensureScheduled() async {
     final stored = await HydrationService.instance.loadNextReminderAt();
-    if (stored != null && stored.isAfter(DateTime.now())) {
-      return stored;
+    if (stored == null || !stored.isAfter(DateTime.now())) {
+      return rescheduleFromNow();
     }
-    return rescheduleFromNow();
+    final settings = await SettingsService.instance.load();
+    final times = reminderBatchKeepingNext(
+      next: stored,
+      intervalMinutes: settings.intervalMinutes,
+      windowFor: _windowFor(settings),
+      count: reminderBatchSize,
+    );
+    await _scheduleBatch(
+      times,
+      settings.message,
+      showOnLockScreen: settings.showOnLockScreen,
+    );
+    return stored;
+  }
+
+  WindowForDay _windowFor(ReminderSettings settings) => windowResolver(
+        schedule: settings.schedule,
+        daysOff: settings.daysOff,
+        holidays: settings.holidays,
+      );
+
+  /// Exact timing when Android allows it, otherwise inexact: since Android
+  /// 14, exact alarms aren't granted on fresh installs, and the plugin
+  /// throws for an exact schedule without that permission. Inexact
+  /// reminders can come a few minutes late, but they always come.
+  /// `canScheduleExactNotifications` is null below Android 12, where exact
+  /// alarms need no permission.
+  Future<AndroidScheduleMode> _scheduleMode() async {
+    try {
+      final canExact = await _plugin
+          .resolvePlatformSpecificImplementation<
+              AndroidFlutterLocalNotificationsPlugin>()
+          ?.canScheduleExactNotifications();
+      return canExact == false
+          ? AndroidScheduleMode.inexactAllowWhileIdle
+          : AndroidScheduleMode.exactAllowWhileIdle;
+    } catch (_) {
+      return AndroidScheduleMode.inexactAllowWhileIdle;
+    }
   }
 
   /// Schedules one OS notification per entry in [times], using consecutive
@@ -217,15 +258,28 @@ class NotificationService {
         ],
       ),
     );
-    for (var i = 0; i < times.length; i++) {
-      await _plugin.zonedSchedule(
-        id: reminderNotificationId + i,
-        title: loc.notificationTitle,
-        body: message ?? loc.notificationDefaultMessage,
-        scheduledDate: tz.TZDateTime.from(times[i], tz.local),
-        notificationDetails: details,
-        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-      );
+    Future<void> scheduleAll(AndroidScheduleMode mode) async {
+      for (var i = 0; i < times.length; i++) {
+        await _plugin.zonedSchedule(
+          id: reminderNotificationId + i,
+          title: loc.notificationTitle,
+          body: message ?? loc.notificationDefaultMessage,
+          scheduledDate: tz.TZDateTime.from(times[i], tz.local),
+          notificationDetails: details,
+          androidScheduleMode: mode,
+        );
+      }
+    }
+
+    final mode = await _scheduleMode();
+    try {
+      await scheduleAll(mode);
+    } catch (_) {
+      // The permission can be revoked between the check and the schedule
+      // call; inexact needs none, so retry with it. Same ids, so anything
+      // scheduled before the failure is replaced.
+      if (mode == AndroidScheduleMode.inexactAllowWhileIdle) rethrow;
+      await scheduleAll(AndroidScheduleMode.inexactAllowWhileIdle);
     }
   }
 }

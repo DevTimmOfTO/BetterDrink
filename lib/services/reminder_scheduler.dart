@@ -77,6 +77,33 @@ List<DateTime> computeReminderBatchFor({
   return times;
 }
 
+/// The batch to re-register on app start when a reminder is already
+/// stored for [next]: [next] itself, then up to `count - 1` more chained
+/// off it, so the countdown the user sees doesn't move.
+///
+/// Re-registering is needed because Android can drop the app's alarms
+/// while the plugin's own saved list (and the stored next time) survive:
+/// after a backup is restored to a new phone, and when Android 12+
+/// hibernates an unused app. The saved list can't tell the two cases
+/// apart from "all fine", so the app simply registers the batch again.
+List<DateTime> reminderBatchKeepingNext({
+  required DateTime next,
+  required int intervalMinutes,
+  required WindowForDay windowFor,
+  required int count,
+}) {
+  if (count <= 0) return const [];
+  return [
+    next,
+    ...computeReminderBatchFor(
+      from: next,
+      intervalMinutes: intervalMinutes,
+      windowFor: windowFor,
+      count: count - 1,
+    ),
+  ];
+}
+
 /// [nextAllowedReminder] with the same `[activeStartMinutes,
 /// activeEndMinutes)` window on every day -- the app's behaviour before the
 /// weekly schedule existed. Assumes `activeStartMinutes < activeEndMinutes`.
