@@ -109,6 +109,16 @@ records once written; this app never reads them back.
 Snapshots and streak-share codes never touch a network — see `lib/services/streak_code.dart` for
 the base64/JSON encoding used to pack a streak into a copy-pasteable string.
 
+## `OnboardingService` — `lib/services/onboarding_service.dart`
+
+| Key | Type | Holds |
+|---|---|---|
+| `onboarding_version` | `int` | Version of the introduction last finished or skipped (`currentOnboardingVersion`); absent until then |
+
+The first-run check also reads `hydration_next_reminder_at` (see `HydrationService`): every 1.3
+user who opened the app has it, so updating doesn't show the full introduction. The check runs in
+`main()` before anything schedules reminders, since that writes the key.
+
 ## `PermissionService` — `lib/services/permission_service.dart`
 
 | Key | Type | Holds |

@@ -903,4 +903,128 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeRemindersBlockedFix => 'Fix';
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingBack => 'Back';
+
+  @override
+  String get onboardingContinue => 'Continue';
+
+  @override
+  String get onboardingGetStarted => 'Get started';
+
+  @override
+  String get onboardingStart => 'Start';
+
+  @override
+  String get onboardingWelcomeTitle => 'Welcome to BetterDrink';
+
+  @override
+  String get onboardingWelcomeSubtitle =>
+      'Drink enough water, and keep an eye on sugar and alcohol.';
+
+  @override
+  String get onboardingFeatureRemindersTitle => 'Gentle reminders';
+
+  @override
+  String get onboardingFeatureRemindersBody =>
+      'On the days and hours you choose';
+
+  @override
+  String get onboardingFeatureTrackTitle => 'Track water, sugar and alcohol';
+
+  @override
+  String get onboardingFeatureTrackBody => 'With daily totals and trends';
+
+  @override
+  String get onboardingFeaturePrivateTitle => 'Everything stays on your phone';
+
+  @override
+  String get onboardingFeaturePrivateBody => 'No account, no ads, no internet';
+
+  @override
+  String get onboardingTakesAMinute => 'Takes about a minute';
+
+  @override
+  String get onboardingLookTitle => 'Make it yours';
+
+  @override
+  String get onboardingLookSubtitle =>
+      'Pick a look. You\'ll see it right away.';
+
+  @override
+  String get onboardingLookFooter =>
+      'More options later in Settings › Appearance.';
+
+  @override
+  String get onboardingGoalTitle => 'Your daily goal';
+
+  @override
+  String get onboardingGoalSubtitle => 'How much do you want to drink a day?';
+
+  @override
+  String onboardingGoalGlasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'About $count glasses of 250 ml',
+      one: 'About 1 glass of 250 ml',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onboardingGoalNote =>
+      'About 2 litres a day is a common guideline. You\'ll need more when it\'s hot or you exercise. Informational only, not medical advice.';
+
+  @override
+  String get onboardingRemindersTitle => 'When should we remind you?';
+
+  @override
+  String get onboardingIntervalTitle => 'Remind me every';
+
+  @override
+  String get onboardingRemindersFooter =>
+      'Vacations, days off and public holidays can be set later in Settings.';
+
+  @override
+  String get onboardingPermissionsTitle => 'Let reminders reach you';
+
+  @override
+  String get onboardingPermissionsSubtitle =>
+      'Android asks you for these. We only ask for what reminders need.';
+
+  @override
+  String get onboardingPermissionsFooter =>
+      'You can change all of this later in Settings › Permissions.';
+
+  @override
+  String get onboardingDoneTitle => 'You\'re all set';
+
+  @override
+  String onboardingFirstReminder(String time) {
+    return 'First reminder: $time';
+  }
+
+  @override
+  String get onboardingSummaryLook => 'Look';
+
+  @override
+  String get onboardingSummaryReminders => 'Reminders';
+
+  @override
+  String get onboardingSummaryInterval => 'Every';
+
+  @override
+  String get onboardingScheduleCustom => 'Custom schedule';
+
+  @override
+  String get onboardingMoreLater =>
+      'Want more? Any time later in Settings: public holidays, Health Connect sync and the alcohol estimate profile.';
+
+  @override
+  String get settingsShowIntroAgain => 'Show introduction again';
 }

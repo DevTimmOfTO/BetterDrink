@@ -914,4 +914,132 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get homeRemindersBlockedFix => 'Corriger';
+
+  @override
+  String get onboardingSkip => 'Passer';
+
+  @override
+  String get onboardingBack => 'Retour';
+
+  @override
+  String get onboardingContinue => 'Continuer';
+
+  @override
+  String get onboardingGetStarted => 'Commencer';
+
+  @override
+  String get onboardingStart => 'C\'est parti';
+
+  @override
+  String get onboardingWelcomeTitle => 'Bienvenue dans BetterDrink';
+
+  @override
+  String get onboardingWelcomeSubtitle =>
+      'Buvez assez d\'eau et gardez un œil sur le sucre et l\'alcool.';
+
+  @override
+  String get onboardingFeatureRemindersTitle => 'Des rappels en douceur';
+
+  @override
+  String get onboardingFeatureRemindersBody =>
+      'Les jours et aux heures que vous choisissez';
+
+  @override
+  String get onboardingFeatureTrackTitle =>
+      'Suivez l\'eau, le sucre et l\'alcool';
+
+  @override
+  String get onboardingFeatureTrackBody =>
+      'Avec des totaux quotidiens et des tendances';
+
+  @override
+  String get onboardingFeaturePrivateTitle => 'Tout reste sur votre téléphone';
+
+  @override
+  String get onboardingFeaturePrivateBody =>
+      'Pas de compte, pas de pub, pas d\'internet';
+
+  @override
+  String get onboardingTakesAMinute => 'Environ une minute';
+
+  @override
+  String get onboardingLookTitle => 'Personnalisez l\'appli';
+
+  @override
+  String get onboardingLookSubtitle =>
+      'Choisissez un style. Vous le voyez tout de suite.';
+
+  @override
+  String get onboardingLookFooter =>
+      'Plus d\'options plus tard dans Réglages › Apparence.';
+
+  @override
+  String get onboardingGoalTitle => 'Votre objectif quotidien';
+
+  @override
+  String get onboardingGoalSubtitle => 'Combien voulez-vous boire par jour ?';
+
+  @override
+  String onboardingGoalGlasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Environ $count verres de 250 ml',
+      one: 'Environ 1 verre de 250 ml',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onboardingGoalNote =>
+      'Environ 2 litres par jour est une recommandation courante. Il en faut plus quand il fait chaud ou que vous faites du sport. À titre informatif uniquement, pas un avis médical.';
+
+  @override
+  String get onboardingRemindersTitle => 'Quand devons-nous vous le rappeler ?';
+
+  @override
+  String get onboardingIntervalTitle => 'Me rappeler toutes les';
+
+  @override
+  String get onboardingRemindersFooter =>
+      'Vacances, jours de congé et jours fériés se règlent plus tard dans les Réglages.';
+
+  @override
+  String get onboardingPermissionsTitle =>
+      'Pour que les rappels vous parviennent';
+
+  @override
+  String get onboardingPermissionsSubtitle =>
+      'Android vous le demande. Nous ne demandons que ce dont les rappels ont besoin.';
+
+  @override
+  String get onboardingPermissionsFooter =>
+      'Vous pourrez tout modifier plus tard dans Réglages › Autorisations.';
+
+  @override
+  String get onboardingDoneTitle => 'Tout est prêt';
+
+  @override
+  String onboardingFirstReminder(String time) {
+    return 'Premier rappel : $time';
+  }
+
+  @override
+  String get onboardingSummaryLook => 'Style';
+
+  @override
+  String get onboardingSummaryReminders => 'Rappels';
+
+  @override
+  String get onboardingSummaryInterval => 'Toutes les';
+
+  @override
+  String get onboardingScheduleCustom => 'Planning personnalisé';
+
+  @override
+  String get onboardingMoreLater =>
+      'Envie de plus ? À tout moment dans les Réglages : jours fériés, synchronisation Health Connect et profil pour l\'estimation d\'alcool.';
+
+  @override
+  String get settingsShowIntroAgain => 'Revoir l\'introduction';
 }

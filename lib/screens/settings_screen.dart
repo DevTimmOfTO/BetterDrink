@@ -4,14 +4,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../models/reminder_schedule.dart';
 import '../models/reminder_settings.dart';
-import '../models/theme_preferences.dart';
 import '../models/user_profile.dart';
 import '../providers/health_connect_provider.dart';
 import '../providers/permissions_provider.dart';
 import '../providers/profile_provider.dart';
 import '../providers/settings_provider.dart';
-import '../providers/theme_provider.dart';
 import '../services/health_connect_service.dart';
+import 'onboarding_screen.dart';
+import '../widgets/appearance_options.dart';
 import '../widgets/days_off_section.dart';
 import '../widgets/permission_widgets.dart';
 import '../widgets/reminder_schedule_editor.dart';
@@ -152,6 +152,22 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     }
   }
 
+  /// Opens the introduction again. It saves through the same providers,
+  /// so the form is refreshed afterwards; otherwise Save would write the
+  /// old values back.
+  Future<void> _showIntroduction() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        fullscreenDialog: true,
+        builder: (routeContext) => OnboardingScreen(
+          onDone: () => Navigator.of(routeContext).pop(),
+        ),
+      ),
+    );
+    if (!mounted) return;
+    setState(() => _syncFromSettings(ref.read(settingsProvider)));
+  }
+
   /// Shows the latest weight Health Connect has on record and asks before
   /// putting it into the profile. Returns true if the user confirmed.
   Future<bool> _confirmWeightImport(AppLocalizations loc, double weightKg) async {
@@ -279,7 +295,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             _SettingsSection(
               icon: Icons.palette_rounded,
               title: loc.appearanceTitle,
-              children: const [_AppearanceSectionBody()],
+              children: const [AppearanceOptions()],
             ),
             const SizedBox(height: 16),
             _SettingsSection(
@@ -430,6 +446,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 child: Text(loc.save),
               ),
             ),
+            const SizedBox(height: 8),
+            TextButton.icon(
+              onPressed: _showIntroduction,
+              icon: const Icon(Icons.replay_rounded),
+              label: Text(loc.settingsShowIntroAgain),
+            ),
           ],
         ),
       ),
@@ -470,128 +492,8 @@ class _SettingsSection extends StatelessWidget {
   }
 }
 
-/// Appearance options (app style, device accent color, font). Applies
-/// immediately on change rather than being gated behind the Save button,
-/// matching how a live theme preview is normally expected to behave.
-class _AppearanceSectionBody extends ConsumerWidget {
-  const _AppearanceSectionBody();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final loc = AppLocalizations.of(context)!;
-    final theme = ref.watch(themeProvider);
-    final notifier = ref.read(themeProvider.notifier);
-    final dynamicColorAvailable = theme.style == AppStyle.material;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(loc.themeModeTitle, style: Theme.of(context).textTheme.labelLarge),
-        const SizedBox(height: 8),
-        SizedBox(
-          width: double.infinity,
-          child: SegmentedButton<ThemeMode>(
-            showSelectedIcon: false,
-            segments: [
-              ButtonSegment(
-                value: ThemeMode.system,
-                icon: const Icon(Icons.brightness_auto_rounded),
-                label: Text(loc.themeModeSystem),
-              ),
-              ButtonSegment(
-                value: ThemeMode.light,
-                icon: const Icon(Icons.light_mode_rounded),
-                label: Text(loc.themeModeLight),
-              ),
-              ButtonSegment(
-                value: ThemeMode.dark,
-                icon: const Icon(Icons.dark_mode_rounded),
-                label: Text(loc.themeModeDark),
-              ),
-            ],
-            selected: {theme.themeMode},
-            onSelectionChanged: (selection) =>
-                notifier.update(theme.copyWith(themeMode: selection.single)),
-          ),
-        ),
-        const SizedBox(height: 20),
-        Text(loc.appStyleTitle, style: Theme.of(context).textTheme.labelLarge),
-        const SizedBox(height: 8),
-        SizedBox(
-          width: double.infinity,
-          child: SegmentedButton<AppStyle>(
-            showSelectedIcon: false,
-            segments: [
-              ButtonSegment(
-                value: AppStyle.material,
-                label: Text(loc.appStyleMaterial),
-              ),
-              ButtonSegment(
-                value: AppStyle.cupertino,
-                label: Text(loc.appStyleCupertino),
-              ),
-              ButtonSegment(
-                value: AppStyle.glassDeck,
-                label: Text(loc.appStyleGlassDeck),
-              ),
-            ],
-            selected: {theme.style},
-            onSelectionChanged: (selection) =>
-                notifier.update(theme.copyWith(style: selection.single)),
-          ),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          switch (theme.style) {
-            AppStyle.material => loc.appStyleMaterialDescription,
-            AppStyle.cupertino => loc.appStyleCupertinoDescription,
-            AppStyle.glassDeck => loc.appStyleGlassDeckDescription,
-          },
-          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-            color: Theme.of(context).colorScheme.onSurfaceVariant,
-          ),
-        ),
-        const SizedBox(height: 8),
-        SwitchListTile.adaptive(
-          contentPadding: EdgeInsets.zero,
-          title: Text(loc.useDynamicColorTitle),
-          subtitle: Text(
-            dynamicColorAvailable
-                ? loc.useDynamicColorDescription
-                : loc.useDynamicColorUnavailable,
-          ),
-          value: dynamicColorAvailable && theme.useDynamicColor,
-          onChanged: dynamicColorAvailable
-              ? (value) =>
-                    notifier.update(theme.copyWith(useDynamicColor: value))
-              : null,
-        ),
-        const SizedBox(height: 12),
-        DropdownButtonFormField<String?>(
-          initialValue: theme.fontFamily,
-          decoration: InputDecoration(labelText: loc.fontFamilyTitle),
-          items: [
-            DropdownMenuItem(value: null, child: Text(loc.fontFamilyDefault)),
-            DropdownMenuItem(value: 'serif', child: Text(loc.fontFamilySerif)),
-            DropdownMenuItem(
-              value: 'sans-serif-condensed',
-              child: Text(loc.fontFamilyCondensed),
-            ),
-            DropdownMenuItem(
-              value: 'monospace',
-              child: Text(loc.fontFamilyMonospace),
-            ),
-          ],
-          onChanged: (value) =>
-              notifier.update(theme.copyWith(fontFamily: () => value)),
-        ),
-      ],
-    );
-  }
-}
-
 /// Opt-in toggle for mirroring logged water intake into Google Health
-/// Connect. Applies immediately, same as [_AppearanceSectionBody] -- there's
+/// Connect. Applies immediately, same as [AppearanceOptions] -- there's
 /// nothing to gate behind the Save button since this doesn't affect the
 /// reminder/profile fields in the other sections.
 class _HealthConnectSectionBody extends ConsumerWidget {

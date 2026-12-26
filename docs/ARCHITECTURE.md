@@ -85,7 +85,9 @@ to avoid silently overwriting an existing on-disk streak with garbage computed f
 `NotificationService` (singleton, `lib/services/notification_service.dart`) wraps
 `flutter_local_notifications` + `timezone`.
 
-- `main()` calls `NotificationService.instance.init()` **before** `runApp` — a reminder can fire
+- `main()` first checks whether this is the first start (`OnboardingService`; it relies on
+  `hydration_next_reminder_at` not being written yet), then calls
+  `NotificationService.instance.init()` **before** `runApp` — a reminder can fire
   while the app isn't running, so the plugin needs to be wired up before there's a widget tree.
   It doesn't ask for permissions: that happens from a button with the reason next to it (the
   home banner, Settings › Permissions).

@@ -91,7 +91,11 @@ class RemindersBlockedBanner extends ConsumerWidget {
 /// each with a way to fix it, plus whether Health Connect sync is on.
 /// Rows that don't exist on the running Android version are left out.
 class PermissionsSectionBody extends ConsumerWidget {
-  const PermissionsSectionBody({super.key});
+  const PermissionsSectionBody({super.key, this.inOnboarding = false});
+
+  /// Onboarding brings its own explanation and leaves Health Connect for
+  /// later, so both are left out there.
+  final bool inOnboarding;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -103,11 +107,13 @@ class PermissionsSectionBody extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          loc.permissionsDescription,
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
-        const SizedBox(height: 8),
+        if (!inOnboarding) ...[
+          Text(
+            loc.permissionsDescription,
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+          const SizedBox(height: 8),
+        ],
         if (permissions == null)
           const Padding(
             padding: EdgeInsets.symmetric(vertical: 12),
@@ -142,17 +148,18 @@ class PermissionsSectionBody extends ConsumerWidget {
             onAction: notifier.openKeepRunningSettings,
           ),
         ],
-        _PermissionRow(
-          state: healthConnectOn
-              ? PermissionState.granted
-              : PermissionState.denied,
-          title: loc.healthConnectTitle,
-          description: loc.permissionHealthConnectDescription,
-          grantedLabel: loc.permissionStatusOn,
-          deniedLabel: loc.permissionStatusOff,
-          // Optional, and switched in its own section: no warning look.
-          neutralWhenDenied: true,
-        ),
+        if (!inOnboarding)
+          _PermissionRow(
+            state: healthConnectOn
+                ? PermissionState.granted
+                : PermissionState.denied,
+            title: loc.healthConnectTitle,
+            description: loc.permissionHealthConnectDescription,
+            grantedLabel: loc.permissionStatusOn,
+            deniedLabel: loc.permissionStatusOff,
+            // Optional, and switched in its own section: no warning look.
+            neutralWhenDenied: true,
+          ),
       ],
     );
   }

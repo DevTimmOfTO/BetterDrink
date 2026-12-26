@@ -910,4 +910,130 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get homeRemindersBlockedFix => 'Beheben';
+
+  @override
+  String get onboardingSkip => 'Überspringen';
+
+  @override
+  String get onboardingBack => 'Zurück';
+
+  @override
+  String get onboardingContinue => 'Weiter';
+
+  @override
+  String get onboardingGetStarted => 'Los geht\'s';
+
+  @override
+  String get onboardingStart => 'Starten';
+
+  @override
+  String get onboardingWelcomeTitle => 'Willkommen bei BetterDrink';
+
+  @override
+  String get onboardingWelcomeSubtitle =>
+      'Trink genug Wasser und behalte Zucker und Alkohol im Blick.';
+
+  @override
+  String get onboardingFeatureRemindersTitle => 'Sanfte Erinnerungen';
+
+  @override
+  String get onboardingFeatureRemindersBody =>
+      'An den Tagen und zu den Zeiten, die du wählst';
+
+  @override
+  String get onboardingFeatureTrackTitle =>
+      'Wasser, Zucker und Alkohol erfassen';
+
+  @override
+  String get onboardingFeatureTrackBody => 'Mit Tagessummen und Verläufen';
+
+  @override
+  String get onboardingFeaturePrivateTitle => 'Alles bleibt auf deinem Handy';
+
+  @override
+  String get onboardingFeaturePrivateBody =>
+      'Kein Konto, keine Werbung, kein Internet';
+
+  @override
+  String get onboardingTakesAMinute => 'Dauert etwa eine Minute';
+
+  @override
+  String get onboardingLookTitle => 'Mach sie zu deiner App';
+
+  @override
+  String get onboardingLookSubtitle =>
+      'Wähle einen Look. Du siehst ihn sofort.';
+
+  @override
+  String get onboardingLookFooter =>
+      'Weitere Optionen später unter Einstellungen › Darstellung.';
+
+  @override
+  String get onboardingGoalTitle => 'Dein Tagesziel';
+
+  @override
+  String get onboardingGoalSubtitle => 'Wie viel möchtest du am Tag trinken?';
+
+  @override
+  String onboardingGoalGlasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Etwa $count Gläser à 250 ml',
+      one: 'Etwa 1 Glas à 250 ml',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onboardingGoalNote =>
+      'Etwa 2 Liter am Tag sind ein gängiger Richtwert. Bei Hitze oder Sport brauchst du mehr. Nur zur Information, keine medizinische Beratung.';
+
+  @override
+  String get onboardingRemindersTitle => 'Wann sollen wir dich erinnern?';
+
+  @override
+  String get onboardingIntervalTitle => 'Erinnere mich alle';
+
+  @override
+  String get onboardingRemindersFooter =>
+      'Urlaub, freie Tage und Feiertage kannst du später in den Einstellungen festlegen.';
+
+  @override
+  String get onboardingPermissionsTitle => 'Damit Erinnerungen ankommen';
+
+  @override
+  String get onboardingPermissionsSubtitle =>
+      'Android fragt dich danach. Wir fragen nur, was Erinnerungen brauchen.';
+
+  @override
+  String get onboardingPermissionsFooter =>
+      'Du kannst das alles später unter Einstellungen › Berechtigungen ändern.';
+
+  @override
+  String get onboardingDoneTitle => 'Alles bereit';
+
+  @override
+  String onboardingFirstReminder(String time) {
+    return 'Erste Erinnerung: $time';
+  }
+
+  @override
+  String get onboardingSummaryLook => 'Look';
+
+  @override
+  String get onboardingSummaryReminders => 'Erinnerungen';
+
+  @override
+  String get onboardingSummaryInterval => 'Alle';
+
+  @override
+  String get onboardingScheduleCustom => 'Eigener Zeitplan';
+
+  @override
+  String get onboardingMoreLater =>
+      'Mehr gefällig? Jederzeit später in den Einstellungen: Feiertage, Health-Connect-Synchronisierung und das Profil für die Alkohol-Schätzung.';
+
+  @override
+  String get settingsShowIntroAgain => 'Einführung erneut zeigen';
 }

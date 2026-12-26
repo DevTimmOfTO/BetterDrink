@@ -910,4 +910,128 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get homeRemindersBlockedFix => 'Oplossen';
+
+  @override
+  String get onboardingSkip => 'Overslaan';
+
+  @override
+  String get onboardingBack => 'Terug';
+
+  @override
+  String get onboardingContinue => 'Doorgaan';
+
+  @override
+  String get onboardingGetStarted => 'Aan de slag';
+
+  @override
+  String get onboardingStart => 'Starten';
+
+  @override
+  String get onboardingWelcomeTitle => 'Welkom bij BetterDrink';
+
+  @override
+  String get onboardingWelcomeSubtitle =>
+      'Drink genoeg water en houd suiker en alcohol in de gaten.';
+
+  @override
+  String get onboardingFeatureRemindersTitle => 'Vriendelijke herinneringen';
+
+  @override
+  String get onboardingFeatureRemindersBody =>
+      'Op de dagen en uren die jij kiest';
+
+  @override
+  String get onboardingFeatureTrackTitle => 'Houd water, suiker en alcohol bij';
+
+  @override
+  String get onboardingFeatureTrackBody => 'Met dagtotalen en trends';
+
+  @override
+  String get onboardingFeaturePrivateTitle => 'Alles blijft op je telefoon';
+
+  @override
+  String get onboardingFeaturePrivateBody =>
+      'Geen account, geen advertenties, geen internet';
+
+  @override
+  String get onboardingTakesAMinute => 'Duurt ongeveer een minuut';
+
+  @override
+  String get onboardingLookTitle => 'Maak het van jou';
+
+  @override
+  String get onboardingLookSubtitle => 'Kies een stijl. Je ziet hem meteen.';
+
+  @override
+  String get onboardingLookFooter =>
+      'Meer opties later in Instellingen › Weergave.';
+
+  @override
+  String get onboardingGoalTitle => 'Je dagdoel';
+
+  @override
+  String get onboardingGoalSubtitle => 'Hoeveel wil je per dag drinken?';
+
+  @override
+  String onboardingGoalGlasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ongeveer $count glazen van 250 ml',
+      one: 'Ongeveer 1 glas van 250 ml',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onboardingGoalNote =>
+      'Ongeveer 2 liter per dag is een gangbare richtlijn. Als het warm is of je sport, heb je meer nodig. Alleen ter informatie, geen medisch advies.';
+
+  @override
+  String get onboardingRemindersTitle => 'Wanneer moeten we je herinneren?';
+
+  @override
+  String get onboardingIntervalTitle => 'Herinner me elke';
+
+  @override
+  String get onboardingRemindersFooter =>
+      'Vakanties, vrije dagen en feestdagen stel je later in bij Instellingen.';
+
+  @override
+  String get onboardingPermissionsTitle => 'Zodat herinneringen aankomen';
+
+  @override
+  String get onboardingPermissionsSubtitle =>
+      'Android vraagt je hierom. We vragen alleen wat herinneringen nodig hebben.';
+
+  @override
+  String get onboardingPermissionsFooter =>
+      'Je kunt dit allemaal later wijzigen in Instellingen › Machtigingen.';
+
+  @override
+  String get onboardingDoneTitle => 'Je bent er klaar voor';
+
+  @override
+  String onboardingFirstReminder(String time) {
+    return 'Eerste herinnering: $time';
+  }
+
+  @override
+  String get onboardingSummaryLook => 'Stijl';
+
+  @override
+  String get onboardingSummaryReminders => 'Herinneringen';
+
+  @override
+  String get onboardingSummaryInterval => 'Elke';
+
+  @override
+  String get onboardingScheduleCustom => 'Eigen schema';
+
+  @override
+  String get onboardingMoreLater =>
+      'Meer nodig? Altijd later in Instellingen: feestdagen, Health Connect-synchronisatie en het profiel voor de alcoholschatting.';
+
+  @override
+  String get settingsShowIntroAgain => 'Introductie opnieuw tonen';
 }

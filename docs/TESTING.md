@@ -17,6 +17,7 @@ flutter test test/alcohol_calculator_test.dart      # one file
 | `day_plan_test.dart` | Which rule applies to a date: day off, holiday, weekly schedule (`lib/services/day_plan.dart`) |
 | `public_holidays_test.dart` | Easter and holiday rules for DE (with states), FR, NL (`lib/services/public_holidays.dart`) |
 | `reminder_schedule_test.dart` | `WeeklySchedule` presets and JSON, `DayOff` ranges, `HolidaySettings` (`lib/models/reminder_schedule.dart`) |
+| `onboarding_rules_test.dart` | When the first-run introduction shows: fresh install vs. update from 1.3 vs. already done (`lib/services/onboarding_rules.dart`) |
 | `permission_rules_test.dart` | Turning plugin/channel answers into permission states per Android version, when asking opens settings (`lib/services/permission_rules.dart`) |
 | `settings_service_test.dart` | Carrying the old single window over, corrupt data, dropping past days off |
 | `achievement_rules_test.dart` | Achievement unlock thresholds (`lib/services/achievement_rules.dart`) |

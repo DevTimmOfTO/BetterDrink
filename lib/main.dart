@@ -15,23 +15,31 @@ import 'providers/leaderboard_provider.dart';
 import 'providers/permissions_provider.dart';
 import 'providers/settings_provider.dart';
 import 'providers/theme_provider.dart';
+import 'screens/onboarding_screen.dart';
 import 'services/notification_service.dart';
+import 'services/onboarding_service.dart';
 import 'theme/app_theme.dart';
 
 /// Entry point: sets up notifications before the widget tree exists, since
 /// a scheduled reminder can fire before the user ever opens the app.
 /// Permissions aren't requested here: the user grants them from a button
-/// with the reason next to it (home banner, Settings › Permissions).
+/// with the reason next to it (onboarding, home banner, Settings ›
+/// Permissions).
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Before anything schedules reminders, which stores the next-reminder
+  // time this check relies on.
+  final firstRun = await OnboardingService.instance.shouldShowFirstRun();
   await NotificationService.instance.init();
-  runApp(const ProviderScope(child: BetterDrinkApp()));
+  runApp(ProviderScope(child: BetterDrinkApp(showOnboarding: firstRun)));
 }
 
 /// Root widget: wires up the user's chosen app style and the tabbed
-/// [RootShell].
+/// [RootShell], with the introduction in front of it on the first start.
 class BetterDrinkApp extends ConsumerStatefulWidget {
-  const BetterDrinkApp({super.key});
+  const BetterDrinkApp({super.key, this.showOnboarding = false});
+
+  final bool showOnboarding;
 
   @override
   ConsumerState<BetterDrinkApp> createState() => _BetterDrinkAppState();
@@ -40,6 +48,7 @@ class BetterDrinkApp extends ConsumerStatefulWidget {
 class _BetterDrinkAppState extends ConsumerState<BetterDrinkApp>
     with WidgetsBindingObserver {
   final _drinkLoggedPort = ReceivePort();
+  late bool _showOnboarding = widget.showOnboarding;
 
   @override
   void initState() {
@@ -128,7 +137,11 @@ class _BetterDrinkAppState extends ConsumerState<BetterDrinkApp>
             GlobalCupertinoLocalizations.delegate,
           ],
           supportedLocales: AppLocalizations.supportedLocales,
-          home: const RootShell(),
+          home: _showOnboarding
+              ? OnboardingScreen(
+                  onDone: () => setState(() => _showOnboarding = false),
+                )
+              : const RootShell(),
         );
       },
     );

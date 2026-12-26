@@ -1663,6 +1663,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fix'**
   String get homeRemindersBlockedFix;
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingSkip;
+
+  /// No description provided for @onboardingBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get onboardingBack;
+
+  /// No description provided for @onboardingContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get onboardingContinue;
+
+  /// No description provided for @onboardingGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get onboardingGetStarted;
+
+  /// No description provided for @onboardingStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get onboardingStart;
+
+  /// No description provided for @onboardingWelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to BetterDrink'**
+  String get onboardingWelcomeTitle;
+
+  /// No description provided for @onboardingWelcomeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Drink enough water, and keep an eye on sugar and alcohol.'**
+  String get onboardingWelcomeSubtitle;
+
+  /// No description provided for @onboardingFeatureRemindersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle reminders'**
+  String get onboardingFeatureRemindersTitle;
+
+  /// No description provided for @onboardingFeatureRemindersBody.
+  ///
+  /// In en, this message translates to:
+  /// **'On the days and hours you choose'**
+  String get onboardingFeatureRemindersBody;
+
+  /// No description provided for @onboardingFeatureTrackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Track water, sugar and alcohol'**
+  String get onboardingFeatureTrackTitle;
+
+  /// No description provided for @onboardingFeatureTrackBody.
+  ///
+  /// In en, this message translates to:
+  /// **'With daily totals and trends'**
+  String get onboardingFeatureTrackBody;
+
+  /// No description provided for @onboardingFeaturePrivateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything stays on your phone'**
+  String get onboardingFeaturePrivateTitle;
+
+  /// No description provided for @onboardingFeaturePrivateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No account, no ads, no internet'**
+  String get onboardingFeaturePrivateBody;
+
+  /// No description provided for @onboardingTakesAMinute.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes about a minute'**
+  String get onboardingTakesAMinute;
+
+  /// No description provided for @onboardingLookTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it yours'**
+  String get onboardingLookTitle;
+
+  /// No description provided for @onboardingLookSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a look. You\'ll see it right away.'**
+  String get onboardingLookSubtitle;
+
+  /// No description provided for @onboardingLookFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'More options later in Settings › Appearance.'**
+  String get onboardingLookFooter;
+
+  /// No description provided for @onboardingGoalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your daily goal'**
+  String get onboardingGoalTitle;
+
+  /// No description provided for @onboardingGoalSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How much do you want to drink a day?'**
+  String get onboardingGoalSubtitle;
+
+  /// No description provided for @onboardingGoalGlasses.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{About 1 glass of 250 ml} other{About {count} glasses of 250 ml}}'**
+  String onboardingGoalGlasses(int count);
+
+  /// No description provided for @onboardingGoalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'About 2 litres a day is a common guideline. You\'ll need more when it\'s hot or you exercise. Informational only, not medical advice.'**
+  String get onboardingGoalNote;
+
+  /// No description provided for @onboardingRemindersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'When should we remind you?'**
+  String get onboardingRemindersTitle;
+
+  /// No description provided for @onboardingIntervalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me every'**
+  String get onboardingIntervalTitle;
+
+  /// No description provided for @onboardingRemindersFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Vacations, days off and public holidays can be set later in Settings.'**
+  String get onboardingRemindersFooter;
+
+  /// No description provided for @onboardingPermissionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Let reminders reach you'**
+  String get onboardingPermissionsTitle;
+
+  /// No description provided for @onboardingPermissionsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Android asks you for these. We only ask for what reminders need.'**
+  String get onboardingPermissionsSubtitle;
+
+  /// No description provided for @onboardingPermissionsFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change all of this later in Settings › Permissions.'**
+  String get onboardingPermissionsFooter;
+
+  /// No description provided for @onboardingDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re all set'**
+  String get onboardingDoneTitle;
+
+  /// No description provided for @onboardingFirstReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'First reminder: {time}'**
+  String onboardingFirstReminder(String time);
+
+  /// No description provided for @onboardingSummaryLook.
+  ///
+  /// In en, this message translates to:
+  /// **'Look'**
+  String get onboardingSummaryLook;
+
+  /// No description provided for @onboardingSummaryReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get onboardingSummaryReminders;
+
+  /// No description provided for @onboardingSummaryInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Every'**
+  String get onboardingSummaryInterval;
+
+  /// No description provided for @onboardingScheduleCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom schedule'**
+  String get onboardingScheduleCustom;
+
+  /// No description provided for @onboardingMoreLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Want more? Any time later in Settings: public holidays, Health Connect sync and the alcohol estimate profile.'**
+  String get onboardingMoreLater;
+
+  /// No description provided for @settingsShowIntroAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Show introduction again'**
+  String get settingsShowIntroAgain;
 }
 
 class _AppLocalizationsDelegate

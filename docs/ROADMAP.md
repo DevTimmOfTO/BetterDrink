@@ -295,8 +295,12 @@ DATA_PERSISTENCE.md. Tip selection (which tip on which day) is a pure function w
   Checked on the Android 10 emulator: with notifications off in system settings the banner shows,
   Fix opens the app's notification page, and after turning them on the banner goes away on
   return. "Show introduction again" moved to 5d, since there's no introduction to show yet.
-- **5d. First-run flow:** a `PageView` with the 7 steps, plus "Show introduction again" in
-  Settings, saving through the existing notifiers
+- **5d. First-run flow:** **done** with 6 steps (Habits comes with 5g), plus "Show introduction
+  again" in Settings. First-run detection is the small `isFirstRun` rule (no `onboarding_version`,
+  no `hydration_next_reminder_at`), checked in `main()`; 5e grows it into `decideOnboarding`.
+  Checked on the Android 10 emulator after clearing app data: all steps, live theme switching,
+  saved values, no introduction after a restart, and Settings showing values changed in the
+  introduction. Planned as: a `PageView` with the 7 steps, saving through the existing notifiers
   (`settingsProvider.update` for goal, schedule and interval, the theme notifier for the look).
   The Look step (style with a mini preview of each, System / Light / Dark, device accent color,
   font) comes second and applies immediately, so the rest of the flow already uses it. It
@@ -304,9 +308,9 @@ DATA_PERSISTENCE.md. Tip selection (which tip on which day) is a pure function w
   style, as in Settings. Only permission cards that exist on
   the running Android version are shown.
 - **5e. Welcome back and What's new:** a pure `decideOnboarding(...)` function (none / first run /
-  what's new / welcome back) with unit tests, including the clock going backwards. New keys
-  `onboarding_version` (int) and `app_last_opened_at` (epoch ms), documented in
-  DATA_PERSISTENCE.md.
+  what's new / welcome back) with unit tests, including the clock going backwards, replacing
+  5d's `isFirstRun`. New key `app_last_opened_at` (epoch ms), documented in DATA_PERSISTENCE.md
+  (`onboarding_version` already exists since 5d).
 - **5g. Habits step and tip cards** (see "Habits step" below): the onboarding step, a Settings
   entry to change the answers later, and the tip cards on the Alcohol, Sugar and Hydration tabs.
 - **5f. Release 1.4:** version `1.4.0+13`, release notes, translations, testing on Android 14+

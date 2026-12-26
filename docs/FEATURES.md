@@ -84,6 +84,25 @@ once today's logged drinks alone cross it — not medical advice, just a nudge. 
   a point-in-time export/import, not a live sync. `decodeStreakCode` never throws on malformed
   input (returns `null`) so a mistyped/garbled code fails softly in the UI instead of crashing.
 
+## Introduction (onboarding)
+
+**Entry point:** `lib/screens/onboarding_screen.dart`
+
+- Shown on the very first start (`main()` asks `OnboardingService.shouldShowFirstRun`, pure rule in
+  `onboarding_rules.dart`) in place of `RootShell`, and from Settings › "Show introduction again"
+  as a full-screen route.
+- Six steps in a `PageView` that only the buttons move: Welcome, Look, Daily goal, Reminders,
+  Permissions, Done. Skip is always there and keeps whatever is already saved.
+- **Look** applies immediately through `themeProvider` (style previews drawn with
+  `AppTheme.build`, plus the shared `AppearanceOptions` widget from Settings › Appearance), so the
+  rest of the flow already uses it.
+- **Daily goal** and **Reminders** (interval chips + the shared `ReminderScheduleEditor`) are
+  saved through `settingsProvider.update` when the user continues past their step, which also
+  reschedules, so **Done** shows the real first reminder.
+- **Permissions** reuses `PermissionsSectionBody(inOnboarding: true)`.
+- Finishing or skipping writes `onboarding_version`. Settings re-reads its form after the
+  introduction closes, otherwise its Save button would write the old values back.
+
 ## Settings
 
 **Entry point:** `lib/screens/settings_screen.dart`
