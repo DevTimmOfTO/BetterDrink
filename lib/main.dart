@@ -12,6 +12,7 @@ import 'navigation/root_shell.dart';
 import 'providers/hydration_entries_provider.dart';
 import 'providers/hydration_provider.dart';
 import 'providers/leaderboard_provider.dart';
+import 'providers/permissions_provider.dart';
 import 'providers/settings_provider.dart';
 import 'providers/theme_provider.dart';
 import 'services/notification_service.dart';
@@ -63,9 +64,14 @@ class _BetterDrinkAppState extends ConsumerState<BetterDrinkApp>
 
   /// Also covers a "Drank it" tap whose message arrived while this isolate
   /// wasn't listening, e.g. because the app was restarted in between.
+  ///
+  /// Permissions are rechecked too: the user may have changed them in the
+  /// system settings, often on a page the app itself opened.
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) _reloadFromDisk();
+    if (state != AppLifecycleState.resumed) return;
+    _reloadFromDisk();
+    ref.read(permissionsProvider.notifier).refresh();
   }
 
   /// Re-reads storage and refreshes everything the notification's "Drank

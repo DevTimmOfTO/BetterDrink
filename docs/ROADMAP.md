@@ -283,11 +283,13 @@ DATA_PERSISTENCE.md. Tip selection (which tip on which day) is a pure function w
   stored time on every start. Checked on the Android 10 emulator: after a force-stop (which drops
   the app's alarms) Android had 0 alarms; opening the app restored all 24 with the countdown
   unchanged. The Android 14+ fallback still needs testing on a 14+ device.
-- **5b. Permission layer:** `PermissionService` with status and request/open-settings for
-  notifications, exact timing and unused-app restrictions; a provider that rechecks on resume.
-  Remove `requestPermissions()` from `main()`.
+- **5b. Permission layer:** **done.** `PermissionService` with status and request/open-settings
+  for notifications, exact timing and unused-app restrictions (native channel in `MainActivity`);
+  `permissionsProvider` rechecks on resume. Checked on the Android 10 emulator (channel answers
+  `sdk=29`, `unavailable`). `requestPermissions()` stays in `main()` until 5c has the UI to ask
+  from, otherwise new installs on Android 13+ could never allow notifications.
 - **5c. Settings › Permissions card** (status of each, plus Health Connect), the **home banner**,
-  and "Show introduction again".
+  and "Show introduction again". Then remove `requestPermissions()` from `main()`.
 - **5d. First-run flow:** a `PageView` with the 7 steps, saving through the existing notifiers
   (`settingsProvider.update` for goal, schedule and interval, the theme notifier for the look).
   The Look step (style with a mini preview of each, System / Light / Dark, device accent color,

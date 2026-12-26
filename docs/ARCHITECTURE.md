@@ -88,6 +88,13 @@ to avoid silently overwriting an existing on-disk streak with garbage computed f
 - `main()` calls `NotificationService.instance.init()` and `.requestPermissions()` **before**
   `runApp` — a reminder can fire while the app isn't running, so the plugin needs to be wired up
   before there's a widget tree.
+- What reminders need from Android (notifications, exact alarms, not being paused when unused)
+  is read by `PermissionService` (`lib/services/permission_service.dart`): the first two through
+  the plugin, the Android version, the unused-app-restrictions status and the notification
+  settings page through a `MethodChannel` (`dev.timmofto.betterdrink/permissions`) in
+  `MainActivity.kt`. The decisions are pure functions in `permission_rules.dart`. A failed check
+  counts as granted, so a platform error never shows a false warning. `permissionsProvider`
+  rechecks on every resume, and re-registers the reminders when exact alarms were just allowed.
 - `ensureScheduled()` reuses a still-future stored reminder time (persisted via
   `HydrationService.saveNextReminderAt`) rather than resetting the countdown every time the app
   opens. `rescheduleFromNow()` recomputes a *batch* of `reminderBatchSize` (24) upcoming reminders

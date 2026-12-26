@@ -109,6 +109,15 @@ records once written; this app never reads them back.
 Snapshots and streak-share codes never touch a network — see `lib/services/streak_code.dart` for
 the base64/JSON encoding used to pack a streak into a copy-pasteable string.
 
+## `PermissionService` — `lib/services/permission_service.dart`
+
+| Key | Type | Holds |
+|---|---|---|
+| `permission_notification_denials` | `int` | How often in a row the notification permission dialog was denied; reset to 0 once granted. From 2 on, asking opens the system settings page instead, since Android stops showing the dialog |
+
+The permissions themselves aren't stored: Android is the source of truth, and they're rechecked
+on every resume.
+
 ## Backups
 
 Everything above lives in shared preferences, which is the only thing Android backs up
