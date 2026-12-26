@@ -203,8 +203,8 @@ Design sketches: [design/onboarding_first_run.svg](design/onboarding_first_run.s
 
 | Situation | How it's recognised | Shown |
 |---|---|---|
-| First start | no `hydration_next_reminder_at` and no `onboarding_version` | 7 steps: Welcome, Look, Daily goal, Habits, Reminders, Permissions, Done |
-| Update from 1.3 | `hydration_next_reminder_at` exists (every 1.3 user who opened the app has it), no `onboarding_version` | "What's new in 1.4", then the Permissions step only if something is missing |
+| First start | no `onboarding_version`, and not an update from 1.3 (also shown again if it was left halfway) | 7 steps: Welcome, Look, Daily goal, Habits, Reminders, Permissions, Done |
+| Update from 1.3 | `hydration_next_reminder_at` exists (every 1.3 user who opened the app has it), no `onboarding_version`, no `app_last_opened_at` | "What's new in 1.4", then the Permissions step only if something is missing |
 | Back after a long break | `app_last_opened_at` 30+ days ago | "Welcome back": what Android changed, permission fixes, "still your schedule?" |
 | Any start with a missing permission | live check | banner on the home screen with a Fix button, no pop-up |
 
@@ -307,10 +307,16 @@ DATA_PERSISTENCE.md. Tip selection (which tip on which day) is a pure function w
   starts from the current setting; the accent-color switch is disabled outside the Material
   style, as in Settings. Only permission cards that exist on
   the running Android version are shown.
-- **5e. Welcome back and What's new:** a pure `decideOnboarding(...)` function (none / first run /
+- **5e. Welcome back and What's new:** **done.** A pure `decideOnboarding(...)` (none / first run /
   what's new / welcome back) with unit tests, including the clock going backwards, replacing
-  5d's `isFirstRun`. New key `app_last_opened_at` (epoch ms), documented in DATA_PERSISTENCE.md
-  (`onboarding_version` already exists since 5d).
+  5d's `isFirstRun`. New key `app_last_opened_at` (epoch ms), written on every start and resume.
+  It also closes 5d's gap: an introduction left halfway is shown again on the next start. Both
+  short flows reuse the introduction's Reminders, Permissions and Done steps; Permissions is
+  skipped when nothing is missing. The sketch's "a vacation that ended while you were away was
+  removed" line was left out. Checked on the Android 10 emulator with edited prefs: a faked 1.3
+  user gets What's new once (both buttons), 94 days away shows Welcome back with the right
+  schedule and "Change", a last start in the future shows nothing, and an introduction killed
+  halfway comes back. Interval chips now use a short "min" label.
 - **5g. Habits step and tip cards** (see "Habits step" below): the onboarding step, a Settings
   entry to change the answers later, and the tip cards on the Alcohol, Sugar and Hydration tabs.
 - **5f. Release 1.4:** version `1.4.0+13`, release notes, translations, testing on Android 14+

@@ -113,11 +113,14 @@ the base64/JSON encoding used to pack a streak into a copy-pasteable string.
 
 | Key | Type | Holds |
 |---|---|---|
-| `onboarding_version` | `int` | Version of the introduction last finished or skipped (`currentOnboardingVersion`); absent until then |
+| `onboarding_version` | `int` | Version of the introduction last finished or skipped, or of "What's new" once shown (`currentOnboardingVersion`); absent until then |
+| `app_last_opened_at` | `int` (epoch ms) | When the app was last started or brought to the foreground; drives "Welcome back". Absent before 1.4 |
 
-The first-run check also reads `hydration_next_reminder_at` (see `HydrationService`): every 1.3
-user who opened the app has it, so updating doesn't show the full introduction. The check runs in
-`main()` before anything schedules reminders, since that writes the key.
+`OnboardingService.start()` reads both, plus `hydration_next_reminder_at` (see `HydrationService`):
+every 1.3 user who opened the app has it, so an install with a stored reminder but no
+`app_last_opened_at` is an update from 1.3 and gets "What's new" instead of the full introduction.
+It runs in `main()` before anything schedules reminders, since that writes the key, and then
+records the start in `app_last_opened_at`.
 
 ## `PermissionService` — `lib/services/permission_service.dart`
 

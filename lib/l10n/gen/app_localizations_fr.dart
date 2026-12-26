@@ -1042,4 +1042,97 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsShowIntroAgain => 'Revoir l\'introduction';
+
+  @override
+  String minutesShort(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get onboardingLater => 'Plus tard';
+
+  @override
+  String get onboardingSetUpSchedule => 'Configurer le planning';
+
+  @override
+  String get onboardingWhatsNewVersion => 'Version 1.4';
+
+  @override
+  String get onboardingWhatsNewTitle => 'Nouveautés';
+
+  @override
+  String get onboardingWhatsNewSubtitle =>
+      'Des rappels adaptés à votre semaine.';
+
+  @override
+  String get onboardingWhatsNewScheduleTitle => 'Planning hebdomadaire';
+
+  @override
+  String get onboardingWhatsNewScheduleBody =>
+      'Des horaires différents chaque jour, ou seulement en semaine.';
+
+  @override
+  String get onboardingWhatsNewDaysOffTitle => 'Vacances et jours de congé';
+
+  @override
+  String get onboardingWhatsNewDaysOffBody =>
+      'Mettez les rappels en pause pour un jour ou tout un voyage.';
+
+  @override
+  String get onboardingWhatsNewHolidaysTitle => 'Jours fériés';
+
+  @override
+  String get onboardingWhatsNewHolidaysBody =>
+      'Allemagne, France et Pays-Bas, calculés sur votre téléphone.';
+
+  @override
+  String get onboardingWhatsNewPermissionsTitle =>
+      'Moins de demandes d\'autorisation';
+
+  @override
+  String get onboardingWhatsNewPermissionsBody =>
+      'Demandées une fois, avec une raison. État dans les Réglages.';
+
+  @override
+  String get onboardingWhatsNewFooter =>
+      'Vos réglages actuels restent inchangés.';
+
+  @override
+  String get onboardingWelcomeBackTitle => 'Bon retour !';
+
+  @override
+  String onboardingWelcomeBackAway(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Dernière ouverture il y a $days jours.',
+      one: 'Dernière ouverture il y a 1 jour.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onboardingWelcomeBackPermissions =>
+      'Pendant votre absence, Android a peut-être mis BetterDrink en pause ou retiré une autorisation.';
+
+  @override
+  String get onboardingWelcomeBackRescheduled =>
+      'Les rappels sont de nouveau programmés';
+
+  @override
+  String onboardingNextReminder(String time) {
+    return 'Prochain rappel : $time';
+  }
+
+  @override
+  String get onboardingStillYourSchedule =>
+      'Votre planning vous convient toujours ?';
+
+  @override
+  String onboardingEveryMinutes(int minutes) {
+    return 'toutes les $minutes min';
+  }
+
+  @override
+  String get onboardingChangeSchedule => 'Modifier';
 }

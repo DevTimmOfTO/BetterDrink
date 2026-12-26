@@ -1873,6 +1873,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show introduction again'**
   String get settingsShowIntroAgain;
+
+  /// No description provided for @minutesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String minutesShort(int minutes);
+
+  /// No description provided for @onboardingLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get onboardingLater;
+
+  /// No description provided for @onboardingSetUpSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up schedule'**
+  String get onboardingSetUpSchedule;
+
+  /// No description provided for @onboardingWhatsNewVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version 1.4'**
+  String get onboardingWhatsNewVersion;
+
+  /// No description provided for @onboardingWhatsNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s new'**
+  String get onboardingWhatsNewTitle;
+
+  /// No description provided for @onboardingWhatsNewSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders that fit your week.'**
+  String get onboardingWhatsNewSubtitle;
+
+  /// No description provided for @onboardingWhatsNewScheduleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly schedule'**
+  String get onboardingWhatsNewScheduleTitle;
+
+  /// No description provided for @onboardingWhatsNewScheduleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Different hours per day, or workdays only.'**
+  String get onboardingWhatsNewScheduleBody;
+
+  /// No description provided for @onboardingWhatsNewDaysOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vacations and days off'**
+  String get onboardingWhatsNewDaysOffTitle;
+
+  /// No description provided for @onboardingWhatsNewDaysOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause reminders for a day or a whole trip.'**
+  String get onboardingWhatsNewDaysOffBody;
+
+  /// No description provided for @onboardingWhatsNewHolidaysTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Public holidays'**
+  String get onboardingWhatsNewHolidaysTitle;
+
+  /// No description provided for @onboardingWhatsNewHolidaysBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Germany, France and the Netherlands, worked out on your phone.'**
+  String get onboardingWhatsNewHolidaysBody;
+
+  /// No description provided for @onboardingWhatsNewPermissionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer permission pop-ups'**
+  String get onboardingWhatsNewPermissionsTitle;
+
+  /// No description provided for @onboardingWhatsNewPermissionsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked once, with a reason. Status in Settings.'**
+  String get onboardingWhatsNewPermissionsBody;
+
+  /// No description provided for @onboardingWhatsNewFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Your current settings stay as they are.'**
+  String get onboardingWhatsNewFooter;
+
+  /// No description provided for @onboardingWelcomeBackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back!'**
+  String get onboardingWelcomeBackTitle;
+
+  /// No description provided for @onboardingWelcomeBackAway.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{You were away for 1 day.} other{You were away for {days} days.}}'**
+  String onboardingWelcomeBackAway(int days);
+
+  /// No description provided for @onboardingWelcomeBackPermissions.
+  ///
+  /// In en, this message translates to:
+  /// **'While you were away, Android may have paused BetterDrink or turned off a permission.'**
+  String get onboardingWelcomeBackPermissions;
+
+  /// No description provided for @onboardingWelcomeBackRescheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders are set again'**
+  String get onboardingWelcomeBackRescheduled;
+
+  /// No description provided for @onboardingNextReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Next reminder: {time}'**
+  String onboardingNextReminder(String time);
+
+  /// No description provided for @onboardingStillYourSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Still your schedule?'**
+  String get onboardingStillYourSchedule;
+
+  /// No description provided for @onboardingEveryMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'every {minutes} min'**
+  String onboardingEveryMinutes(int minutes);
+
+  /// No description provided for @onboardingChangeSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get onboardingChangeSchedule;
 }
 
 class _AppLocalizationsDelegate

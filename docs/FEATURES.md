@@ -88,9 +88,11 @@ once today's logged drinks alone cross it — not medical advice, just a nudge. 
 
 **Entry point:** `lib/screens/onboarding_screen.dart`
 
-- Shown on the very first start (`main()` asks `OnboardingService.shouldShowFirstRun`, pure rule in
-  `onboarding_rules.dart`) in place of `RootShell`, and from Settings › "Show introduction again"
-  as a full-screen route.
+- `main()` asks `OnboardingService.start()` which flow to show in place of `RootShell` (pure rule
+  `decideOnboarding` in `onboarding_rules.dart`): the full introduction on the first start (and
+  again if it was left halfway), **What's new** once after updating from 1.3, **Welcome back**
+  after 30+ days without opening the app, or nothing. Settings › "Show introduction again" opens
+  the full introduction as a full-screen route.
 - Six steps in a `PageView` that only the buttons move: Welcome, Look, Daily goal, Reminders,
   Permissions, Done. Skip is always there and keeps whatever is already saved.
 - **Look** applies immediately through `themeProvider` (style previews drawn with
@@ -102,6 +104,14 @@ once today's logged drinks alone cross it — not medical advice, just a nudge. 
 - **Permissions** reuses `PermissionsSectionBody(inOnboarding: true)`.
 - Finishing or skipping writes `onboarding_version`. Settings re-reads its form after the
   introduction closes, otherwise its Save button would write the old values back.
+- **What's new** (`OnboardingFlow.whatsNew`): the 1.4 changes, then "Set up schedule" (Reminders,
+  Permissions, Done) or "Later" (Permissions, or straight into the app). It counts as seen as soon
+  as it's decided, so it's shown once.
+- **Welcome back** (`OnboardingFlow.welcomeBack`): days away, the permission rows if anything is
+  missing (hibernation takes permissions back), the next reminder (already re-registered by
+  `main()`), and the current schedule with "Change" leading to Reminders and Done.
+- In both short flows the Permissions step is skipped when nothing is missing, and there are no
+  page dots.
 
 ## Settings
 

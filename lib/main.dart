@@ -17,6 +17,7 @@ import 'providers/settings_provider.dart';
 import 'providers/theme_provider.dart';
 import 'screens/onboarding_screen.dart';
 import 'services/notification_service.dart';
+import 'services/onboarding_rules.dart';
 import 'services/onboarding_service.dart';
 import 'theme/app_theme.dart';
 
@@ -28,18 +29,22 @@ import 'theme/app_theme.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // Before anything schedules reminders, which stores the next-reminder
-  // time this check relies on.
-  final firstRun = await OnboardingService.instance.shouldShowFirstRun();
+  // time this decision relies on.
+  final onboarding = await OnboardingService.instance.start();
   await NotificationService.instance.init();
-  runApp(ProviderScope(child: BetterDrinkApp(showOnboarding: firstRun)));
+  runApp(ProviderScope(child: BetterDrinkApp(onboarding: onboarding)));
 }
 
 /// Root widget: wires up the user's chosen app style and the tabbed
-/// [RootShell], with the introduction in front of it on the first start.
+/// [RootShell], with an introduction in front of it when `main()` decided
+/// to show one (first run, "What's new" or "Welcome back").
 class BetterDrinkApp extends ConsumerStatefulWidget {
-  const BetterDrinkApp({super.key, this.showOnboarding = false});
+  const BetterDrinkApp({
+    super.key,
+    this.onboarding = const OnboardingStart(OnboardingFlow.none),
+  });
 
-  final bool showOnboarding;
+  final OnboardingStart onboarding;
 
   @override
   ConsumerState<BetterDrinkApp> createState() => _BetterDrinkAppState();
@@ -48,7 +53,7 @@ class BetterDrinkApp extends ConsumerStatefulWidget {
 class _BetterDrinkAppState extends ConsumerState<BetterDrinkApp>
     with WidgetsBindingObserver {
   final _drinkLoggedPort = ReceivePort();
-  late bool _showOnboarding = widget.showOnboarding;
+  late bool _showOnboarding = widget.onboarding.flow != OnboardingFlow.none;
 
   @override
   void initState() {
@@ -82,6 +87,7 @@ class _BetterDrinkAppState extends ConsumerState<BetterDrinkApp>
     if (state != AppLifecycleState.resumed) return;
     _reloadFromDisk();
     ref.read(permissionsProvider.notifier).refresh();
+    OnboardingService.instance.recordOpened();
   }
 
   /// Re-reads storage and refreshes everything the notification's "Drank
@@ -139,6 +145,8 @@ class _BetterDrinkAppState extends ConsumerState<BetterDrinkApp>
           supportedLocales: AppLocalizations.supportedLocales,
           home: _showOnboarding
               ? OnboardingScreen(
+                  flow: widget.onboarding.flow,
+                  daysAway: widget.onboarding.daysAway,
                   onDone: () => setState(() => _showOnboarding = false),
                 )
               : const RootShell(),

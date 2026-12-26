@@ -11,6 +11,7 @@ import '../providers/hydration_provider.dart';
 import '../providers/permissions_provider.dart';
 import '../providers/settings_provider.dart';
 import '../providers/theme_provider.dart';
+import '../services/onboarding_rules.dart';
 import '../services/onboarding_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/appearance_options.dart';
@@ -18,7 +19,41 @@ import '../widgets/permission_widgets.dart';
 import '../widgets/reminder_schedule_editor.dart';
 import '../widgets/schedule_format.dart';
 
-enum _Step { welcome, look, goal, reminders, permissions, done }
+enum _Step {
+  welcome,
+  look,
+  goal,
+  reminders,
+  permissions,
+  done,
+  whatsNew,
+  welcomeBack,
+}
+
+/// The steps of each flow. "What's new" and "Welcome back" reach the
+/// reminders step only through "Set up schedule" / "Change"; their
+/// permissions step is left out when nothing is missing.
+List<_Step> _stepsFor(OnboardingFlow flow) => switch (flow) {
+  OnboardingFlow.whatsNew => const [
+    _Step.whatsNew,
+    _Step.reminders,
+    _Step.permissions,
+    _Step.done,
+  ],
+  OnboardingFlow.welcomeBack => const [
+    _Step.welcomeBack,
+    _Step.reminders,
+    _Step.done,
+  ],
+  _ => const [
+    _Step.welcome,
+    _Step.look,
+    _Step.goal,
+    _Step.reminders,
+    _Step.permissions,
+    _Step.done,
+  ],
+};
 
 /// Daily-goal presets offered as chips, in ml.
 const _goalPresetsMl = [1500, 2000, 2500, 3000];
@@ -31,16 +66,31 @@ const _intervalPresets = [30, 45, 60, 90, 120];
 /// from Settings › "Show introduction again". Every step is optional;
 /// Skip keeps what's already saved and marks the introduction as done.
 ///
+/// The same screen shows the short flows for returning users ([flow]):
+/// "What's new" once after updating from 1.3, and "Welcome back" after
+/// [welcomeBackAfter] or more without opening the app. They reuse the
+/// reminders, permissions and done steps.
+///
 /// The look applies immediately through [themeProvider], so the following
 /// steps already use it. The daily goal and the reminder schedule are saved
 /// through [settingsProvider] when the user continues past their step,
 /// which also reschedules the reminders, so the Done step can show the
 /// real first reminder.
 class OnboardingScreen extends ConsumerStatefulWidget {
-  const OnboardingScreen({super.key, required this.onDone});
+  const OnboardingScreen({
+    super.key,
+    required this.onDone,
+    this.flow = OnboardingFlow.firstRun,
+    this.daysAway = 0,
+  });
 
   /// Called after the introduction was finished or skipped.
   final VoidCallback onDone;
+
+  final OnboardingFlow flow;
+
+  /// Shown by "Welcome back".
+  final int daysAway;
 
   @override
   ConsumerState<OnboardingScreen> createState() => _OnboardingScreenState();
@@ -56,7 +106,27 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   late int _intervalMinutes;
   bool _settingsInitialized = false;
 
-  _Step get _step => _Step.values[_page];
+  late final List<_Step> _steps = _stepsFor(widget.flow);
+
+  _Step get _step => _steps[_page];
+
+  /// Returning users only see the permissions step if something's missing.
+  bool _skips(_Step step) {
+    if (step != _Step.permissions || widget.flow == OnboardingFlow.firstRun) {
+      return false;
+    }
+    final permissions = ref.read(permissionsProvider);
+    return permissions != null && !permissions.anyMissing;
+  }
+
+  /// The next page from [from] in [direction] (+1 or -1) that isn't skipped.
+  int _pageAfter(int from, int direction) {
+    var page = from + direction;
+    while (page > 0 && page < _steps.length - 1 && _skips(_steps[page])) {
+      page += direction;
+    }
+    return page;
+  }
 
   @override
   void initState() {
@@ -104,10 +174,20 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       if (mounted) setState(() => _busy = false);
     }
     if (!mounted) return;
-    _goTo(_page + 1);
+    _goTo(_pageAfter(_page, 1));
   }
 
-  void _back() => _goTo(_page - 1);
+  void _back() => _goTo(_pageAfter(_page, -1));
+
+  /// "Later" on "What's new": straight to the missing permissions, if any.
+  void _later() {
+    final permissionsPage = _steps.indexOf(_Step.permissions);
+    if (permissionsPage < 0 || _skips(_Step.permissions)) {
+      _finish();
+    } else {
+      _goTo(permissionsPage);
+    }
+  }
 
   void _goTo(int page) {
     setState(() => _page = page);
@@ -128,6 +208,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
     final settings = ref.watch(settingsProvider);
+    // Starts the permission check now, so [_skips] has an answer by the
+    // time the user reaches the permissions step.
+    ref.watch(permissionsProvider);
     // Same placeholder check as the Settings screen: don't seed the form
     // from the synchronous placeholder before storage has loaded.
     if (!_settingsInitialized &&
@@ -136,22 +219,35 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       _settingsInitialized = true;
     }
 
-    final pages = <Widget>[
-      const _WelcomePage(),
-      const _LookPage(),
-      _GoalPage(
-        goalMl: _goalMl,
-        onChanged: (ml) => setState(() => _goalMl = ml),
-      ),
-      _RemindersPage(
-        schedule: _schedule,
-        intervalMinutes: _intervalMinutes,
-        onScheduleChanged: (s) => setState(() => _schedule = s),
-        onIntervalChanged: (m) => setState(() => _intervalMinutes = m),
-      ),
-      const _PermissionsPage(),
-      const _DonePage(),
+    final pages = [
+      for (final step in _steps)
+        switch (step) {
+          _Step.welcome => const _WelcomePage(),
+          _Step.look => const _LookPage(),
+          _Step.goal => _GoalPage(
+            goalMl: _goalMl,
+            onChanged: (ml) => setState(() => _goalMl = ml),
+          ),
+          _Step.reminders => _RemindersPage(
+            schedule: _schedule,
+            intervalMinutes: _intervalMinutes,
+            onScheduleChanged: (s) => setState(() => _schedule = s),
+            onIntervalChanged: (m) => setState(() => _intervalMinutes = m),
+          ),
+          _Step.permissions => const _PermissionsPage(),
+          _Step.done => const _DonePage(),
+          _Step.whatsNew => const _WhatsNewPage(),
+          _Step.welcomeBack => _WelcomeBackPage(
+            daysAway: widget.daysAway,
+            onChangeSchedule: _busy ? null : _next,
+          ),
+        },
     ];
+    // The first page of the short flows has its own way out.
+    final showSkip =
+        _step != _Step.done &&
+        _step != _Step.whatsNew &&
+        _step != _Step.welcomeBack;
 
     return PopScope(
       // System back goes one step back instead of leaving the app.
@@ -167,7 +263,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 height: 48,
                 child: Align(
                   alignment: AlignmentDirectional.centerEnd,
-                  child: _step == _Step.done
+                  child: !showSkip
                       ? null
                       : TextButton(
                           onPressed: _busy ? null : _finish,
@@ -184,7 +280,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   children: pages,
                 ),
               ),
-              _PageDots(count: pages.length, current: _page),
+              // The short flows mostly end on their first page.
+              if (widget.flow == OnboardingFlow.firstRun)
+                _PageDots(count: pages.length, current: _page),
               Padding(
                 padding: const EdgeInsets.fromLTRB(24, 12, 24, 16),
                 child: _buildButtons(loc),
@@ -211,6 +309,20 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     return switch (_step) {
       _Step.welcome => wide(loc.onboardingGetStarted, _next),
       _Step.done => wide(loc.onboardingStart, _finish),
+      _Step.welcomeBack => wide(loc.onboardingContinue, _finish),
+      _Step.whatsNew => Row(
+        children: [
+          TextButton(
+            onPressed: _busy ? null : _later,
+            child: Text(loc.onboardingLater),
+          ),
+          const Spacer(),
+          FilledButton(
+            onPressed: _busy ? null : _next,
+            child: Text(loc.onboardingSetUpSchedule),
+          ),
+        ],
+      ),
       _ => Row(
         children: [
           TextButton(
@@ -262,12 +374,15 @@ class _PageDots extends StatelessWidget {
 /// note, shared by every step.
 class _StepPage extends StatelessWidget {
   const _StepPage({
+    this.overline,
     required this.title,
     this.subtitle,
     required this.children,
     this.footer,
   });
 
+  /// Small line above the title, e.g. "Version 1.4".
+  final String? overline;
   final String title;
   final String? subtitle;
   final List<Widget> children;
@@ -279,6 +394,13 @@ class _StepPage extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
       children: [
+        if (overline != null)
+          Text(
+            overline!,
+            style: theme.textTheme.labelLarge?.copyWith(
+              color: theme.colorScheme.primary,
+            ),
+          ),
         Text(title, style: theme.textTheme.headlineSmall),
         if (subtitle != null) ...[
           const SizedBox(height: 8),
@@ -305,16 +427,22 @@ class _StepPage extends StatelessWidget {
   }
 }
 
-class _WelcomePage extends StatelessWidget {
-  const _WelcomePage();
+/// An icon in a tinted circle with a title and a line of text.
+class _FeatureRow extends StatelessWidget {
+  const _FeatureRow({
+    required this.icon,
+    required this.title,
+    required this.body,
+  });
+
+  final IconData icon;
+  final String title;
+  final String body;
 
   @override
   Widget build(BuildContext context) {
-    final loc = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-
-    Widget feature(IconData icon, String title, String body) => ListTile(
+    final colors = Theme.of(context).colorScheme;
+    return ListTile(
       contentPadding: EdgeInsets.zero,
       leading: CircleAvatar(
         backgroundColor: colors.primaryContainer,
@@ -324,6 +452,17 @@ class _WelcomePage extends StatelessWidget {
       title: Text(title),
       subtitle: Text(body),
     );
+  }
+}
+
+class _WelcomePage extends StatelessWidget {
+  const _WelcomePage();
+
+  @override
+  Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
@@ -354,20 +493,20 @@ class _WelcomePage extends StatelessWidget {
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 24),
-        feature(
-          Icons.notifications_active_rounded,
-          loc.onboardingFeatureRemindersTitle,
-          loc.onboardingFeatureRemindersBody,
+        _FeatureRow(
+          icon: Icons.notifications_active_rounded,
+          title: loc.onboardingFeatureRemindersTitle,
+          body: loc.onboardingFeatureRemindersBody,
         ),
-        feature(
-          Icons.insights_rounded,
-          loc.onboardingFeatureTrackTitle,
-          loc.onboardingFeatureTrackBody,
+        _FeatureRow(
+          icon: Icons.insights_rounded,
+          title: loc.onboardingFeatureTrackTitle,
+          body: loc.onboardingFeatureTrackBody,
         ),
-        feature(
-          Icons.lock_rounded,
-          loc.onboardingFeaturePrivateTitle,
-          loc.onboardingFeaturePrivateBody,
+        _FeatureRow(
+          icon: Icons.lock_rounded,
+          title: loc.onboardingFeaturePrivateTitle,
+          body: loc.onboardingFeaturePrivateBody,
         ),
         const SizedBox(height: 16),
         Text(
@@ -667,7 +806,7 @@ class _RemindersPage extends StatelessWidget {
           children: [
             for (final minutes in intervals)
               ChoiceChip(
-                label: Text('$minutes ${loc.minutesUnit}'),
+                label: Text(loc.minutesShort(minutes)),
                 selected: intervalMinutes == minutes,
                 onSelected: (_) => onIntervalChanged(minutes),
               ),
@@ -816,6 +955,125 @@ class _DonePage extends ConsumerWidget {
           loc.onboardingMoreLater,
           style: theme.textTheme.bodySmall?.copyWith(
             color: colors.onSurfaceVariant,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Shown once after updating from 1.3. The buttons below it lead to the
+/// reminders step ("Set up schedule") or past it ("Later").
+class _WhatsNewPage extends StatelessWidget {
+  const _WhatsNewPage();
+
+  @override
+  Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+    return _StepPage(
+      overline: loc.onboardingWhatsNewVersion,
+      title: loc.onboardingWhatsNewTitle,
+      subtitle: loc.onboardingWhatsNewSubtitle,
+      footer: loc.onboardingWhatsNewFooter,
+      children: [
+        _FeatureRow(
+          icon: Icons.calendar_view_week_rounded,
+          title: loc.onboardingWhatsNewScheduleTitle,
+          body: loc.onboardingWhatsNewScheduleBody,
+        ),
+        _FeatureRow(
+          icon: Icons.beach_access_rounded,
+          title: loc.onboardingWhatsNewDaysOffTitle,
+          body: loc.onboardingWhatsNewDaysOffBody,
+        ),
+        _FeatureRow(
+          icon: Icons.event_rounded,
+          title: loc.onboardingWhatsNewHolidaysTitle,
+          body: loc.onboardingWhatsNewHolidaysBody,
+        ),
+        _FeatureRow(
+          icon: Icons.verified_user_rounded,
+          title: loc.onboardingWhatsNewPermissionsTitle,
+          body: loc.onboardingWhatsNewPermissionsBody,
+        ),
+      ],
+    );
+  }
+}
+
+/// Shown after a long time without opening the app. Android may have put
+/// the app into hibernation meanwhile, which takes back permissions; the
+/// reminders themselves were already registered again by `main()`.
+class _WelcomeBackPage extends ConsumerWidget {
+  const _WelcomeBackPage({
+    required this.daysAway,
+    required this.onChangeSchedule,
+  });
+
+  final int daysAway;
+  final VoidCallback? onChangeSchedule;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final loc = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final settings = ref.watch(settingsProvider);
+    final nextReminder = ref.watch(hydrationProvider);
+    final anyMissing = ref.watch(permissionsProvider)?.anyMissing ?? false;
+
+    return _StepPage(
+      title: loc.onboardingWelcomeBackTitle,
+      subtitle: loc.onboardingWelcomeBackAway(daysAway),
+      children: [
+        if (anyMissing) ...[
+          Text(loc.onboardingWelcomeBackPermissions),
+          const PermissionsSectionBody(inOnboarding: true),
+          const SizedBox(height: 16),
+        ],
+        Card(
+          margin: EdgeInsets.zero,
+          child: ListTile(
+            leading: Icon(Icons.alarm_on_rounded, color: colors.primary),
+            title: Text(loc.onboardingWelcomeBackRescheduled),
+            subtitle: Text(
+              nextReminder == null
+                  ? loc.homeNoRemindersPlanned
+                  : loc.onboardingNextReminder(
+                      formatUpcomingReminder(context, nextReminder),
+                    ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+        Card(
+          margin: EdgeInsets.zero,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 8, 4),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  loc.onboardingStillYourSchedule,
+                  style: theme.textTheme.titleSmall,
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  '${_scheduleSummary(loc, settings.schedule)} · '
+                  '${loc.onboardingEveryMinutes(settings.intervalMinutes)}',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: colors.onSurfaceVariant,
+                  ),
+                ),
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: TextButton(
+                    onPressed: onChangeSchedule,
+                    child: Text(loc.onboardingChangeSchedule),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ],

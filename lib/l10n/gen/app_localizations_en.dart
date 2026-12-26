@@ -1027,4 +1027,93 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsShowIntroAgain => 'Show introduction again';
+
+  @override
+  String minutesShort(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get onboardingLater => 'Later';
+
+  @override
+  String get onboardingSetUpSchedule => 'Set up schedule';
+
+  @override
+  String get onboardingWhatsNewVersion => 'Version 1.4';
+
+  @override
+  String get onboardingWhatsNewTitle => 'What\'s new';
+
+  @override
+  String get onboardingWhatsNewSubtitle => 'Reminders that fit your week.';
+
+  @override
+  String get onboardingWhatsNewScheduleTitle => 'Weekly schedule';
+
+  @override
+  String get onboardingWhatsNewScheduleBody =>
+      'Different hours per day, or workdays only.';
+
+  @override
+  String get onboardingWhatsNewDaysOffTitle => 'Vacations and days off';
+
+  @override
+  String get onboardingWhatsNewDaysOffBody =>
+      'Pause reminders for a day or a whole trip.';
+
+  @override
+  String get onboardingWhatsNewHolidaysTitle => 'Public holidays';
+
+  @override
+  String get onboardingWhatsNewHolidaysBody =>
+      'Germany, France and the Netherlands, worked out on your phone.';
+
+  @override
+  String get onboardingWhatsNewPermissionsTitle => 'Fewer permission pop-ups';
+
+  @override
+  String get onboardingWhatsNewPermissionsBody =>
+      'Asked once, with a reason. Status in Settings.';
+
+  @override
+  String get onboardingWhatsNewFooter =>
+      'Your current settings stay as they are.';
+
+  @override
+  String get onboardingWelcomeBackTitle => 'Welcome back!';
+
+  @override
+  String onboardingWelcomeBackAway(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'You were away for $days days.',
+      one: 'You were away for 1 day.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onboardingWelcomeBackPermissions =>
+      'While you were away, Android may have paused BetterDrink or turned off a permission.';
+
+  @override
+  String get onboardingWelcomeBackRescheduled => 'Reminders are set again';
+
+  @override
+  String onboardingNextReminder(String time) {
+    return 'Next reminder: $time';
+  }
+
+  @override
+  String get onboardingStillYourSchedule => 'Still your schedule?';
+
+  @override
+  String onboardingEveryMinutes(int minutes) {
+    return 'every $minutes min';
+  }
+
+  @override
+  String get onboardingChangeSchedule => 'Change';
 }

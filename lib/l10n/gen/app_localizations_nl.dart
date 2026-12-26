@@ -1034,4 +1034,95 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get settingsShowIntroAgain => 'Introductie opnieuw tonen';
+
+  @override
+  String minutesShort(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get onboardingLater => 'Later';
+
+  @override
+  String get onboardingSetUpSchedule => 'Schema instellen';
+
+  @override
+  String get onboardingWhatsNewVersion => 'Versie 1.4';
+
+  @override
+  String get onboardingWhatsNewTitle => 'Wat is er nieuw';
+
+  @override
+  String get onboardingWhatsNewSubtitle =>
+      'Herinneringen die bij je week passen.';
+
+  @override
+  String get onboardingWhatsNewScheduleTitle => 'Weekschema';
+
+  @override
+  String get onboardingWhatsNewScheduleBody =>
+      'Andere tijden per dag, of alleen op werkdagen.';
+
+  @override
+  String get onboardingWhatsNewDaysOffTitle => 'Vakanties en vrije dagen';
+
+  @override
+  String get onboardingWhatsNewDaysOffBody =>
+      'Pauzeer herinneringen voor een dag of een hele reis.';
+
+  @override
+  String get onboardingWhatsNewHolidaysTitle => 'Feestdagen';
+
+  @override
+  String get onboardingWhatsNewHolidaysBody =>
+      'Duitsland, Frankrijk en Nederland, berekend op je telefoon.';
+
+  @override
+  String get onboardingWhatsNewPermissionsTitle => 'Minder toestemmingsvragen';
+
+  @override
+  String get onboardingWhatsNewPermissionsBody =>
+      'Eén keer gevraagd, met uitleg. Status in Instellingen.';
+
+  @override
+  String get onboardingWhatsNewFooter =>
+      'Je huidige instellingen blijven zoals ze zijn.';
+
+  @override
+  String get onboardingWelcomeBackTitle => 'Welkom terug!';
+
+  @override
+  String onboardingWelcomeBackAway(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Je was $days dagen weg.',
+      one: 'Je was 1 dag weg.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onboardingWelcomeBackPermissions =>
+      'Terwijl je weg was, heeft Android BetterDrink misschien gepauzeerd of een toestemming ingetrokken.';
+
+  @override
+  String get onboardingWelcomeBackRescheduled =>
+      'Herinneringen staan weer ingepland';
+
+  @override
+  String onboardingNextReminder(String time) {
+    return 'Volgende herinnering: $time';
+  }
+
+  @override
+  String get onboardingStillYourSchedule => 'Klopt je schema nog?';
+
+  @override
+  String onboardingEveryMinutes(int minutes) {
+    return 'elke $minutes min';
+  }
+
+  @override
+  String get onboardingChangeSchedule => 'Wijzigen';
 }
