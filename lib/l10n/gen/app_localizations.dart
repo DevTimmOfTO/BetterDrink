@@ -1543,6 +1543,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'End now'**
   String get homeEndDayOffNow;
+
+  /// No description provided for @permissionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Permissions'**
+  String get permissionsTitle;
+
+  /// No description provided for @permissionsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'What reminders need from Android. Rechecked every time you come back to the app.'**
+  String get permissionsDescription;
+
+  /// No description provided for @permissionNotificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get permissionNotificationsTitle;
+
+  /// No description provided for @permissionNotificationsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Needed to show reminders at all.'**
+  String get permissionNotificationsDescription;
+
+  /// No description provided for @permissionExactTimingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact timing'**
+  String get permissionExactTimingTitle;
+
+  /// No description provided for @permissionExactTimingDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'So reminders come on time. Without it, Android may deliver them late.'**
+  String get permissionExactTimingDescription;
+
+  /// No description provided for @permissionKeepRunningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep reminders running'**
+  String get permissionKeepRunningTitle;
+
+  /// No description provided for @permissionKeepRunningDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Android pauses apps you don\'t open for months, and their reminders with them. Turn that off for BetterDrink.'**
+  String get permissionKeepRunningDescription;
+
+  /// No description provided for @permissionHealthConnectDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Writes logged water to Health Connect. Turn it on or off in the Health Connect section.'**
+  String get permissionHealthConnectDescription;
+
+  /// No description provided for @permissionStatusAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed'**
+  String get permissionStatusAllowed;
+
+  /// No description provided for @permissionStatusOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get permissionStatusOff;
+
+  /// No description provided for @permissionStatusOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get permissionStatusOn;
+
+  /// No description provided for @permissionStatusNeverPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Never paused'**
+  String get permissionStatusNeverPaused;
+
+  /// No description provided for @permissionStatusMayBePaused.
+  ///
+  /// In en, this message translates to:
+  /// **'May be paused'**
+  String get permissionStatusMayBePaused;
+
+  /// No description provided for @permissionAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get permissionAllow;
+
+  /// No description provided for @permissionOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get permissionOpenSettings;
+
+  /// No description provided for @permissionNotificationsStillOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are still off.'**
+  String get permissionNotificationsStillOff;
+
+  /// No description provided for @homeRemindersBlockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders can\'t reach you'**
+  String get homeRemindersBlockedTitle;
+
+  /// No description provided for @homeRemindersBlockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are turned off.'**
+  String get homeRemindersBlockedBody;
+
+  /// No description provided for @homeRemindersBlockedFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix'**
+  String get homeRemindersBlockedFix;
 }
 
 class _AppLocalizationsDelegate

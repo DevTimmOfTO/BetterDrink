@@ -838,4 +838,69 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeEndDayOffNow => 'End now';
+
+  @override
+  String get permissionsTitle => 'Permissions';
+
+  @override
+  String get permissionsDescription =>
+      'What reminders need from Android. Rechecked every time you come back to the app.';
+
+  @override
+  String get permissionNotificationsTitle => 'Notifications';
+
+  @override
+  String get permissionNotificationsDescription =>
+      'Needed to show reminders at all.';
+
+  @override
+  String get permissionExactTimingTitle => 'Exact timing';
+
+  @override
+  String get permissionExactTimingDescription =>
+      'So reminders come on time. Without it, Android may deliver them late.';
+
+  @override
+  String get permissionKeepRunningTitle => 'Keep reminders running';
+
+  @override
+  String get permissionKeepRunningDescription =>
+      'Android pauses apps you don\'t open for months, and their reminders with them. Turn that off for BetterDrink.';
+
+  @override
+  String get permissionHealthConnectDescription =>
+      'Writes logged water to Health Connect. Turn it on or off in the Health Connect section.';
+
+  @override
+  String get permissionStatusAllowed => 'Allowed';
+
+  @override
+  String get permissionStatusOff => 'Off';
+
+  @override
+  String get permissionStatusOn => 'On';
+
+  @override
+  String get permissionStatusNeverPaused => 'Never paused';
+
+  @override
+  String get permissionStatusMayBePaused => 'May be paused';
+
+  @override
+  String get permissionAllow => 'Allow';
+
+  @override
+  String get permissionOpenSettings => 'Open settings';
+
+  @override
+  String get permissionNotificationsStillOff => 'Notifications are still off.';
+
+  @override
+  String get homeRemindersBlockedTitle => 'Reminders can\'t reach you';
+
+  @override
+  String get homeRemindersBlockedBody => 'Notifications are turned off.';
+
+  @override
+  String get homeRemindersBlockedFix => 'Fix';
 }

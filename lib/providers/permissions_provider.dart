@@ -11,8 +11,14 @@ import '../services/permission_service.dart';
 class PermissionsNotifier extends Notifier<AppPermissions?> {
   @override
   AppPermissions? build() {
-    refresh();
+    _load();
     return null;
+  }
+
+  // Separate from [refresh], which reads [state]: that throws until build()
+  // has returned.
+  Future<void> _load() async {
+    state = await PermissionService.instance.check();
   }
 
   Future<void> refresh() async {
@@ -28,10 +34,15 @@ class PermissionsNotifier extends Notifier<AppPermissions?> {
     }
   }
 
-  Future<void> requestNotifications() async {
-    await PermissionService.instance.requestNotifications();
+  Future<NotificationRequestResult> requestNotifications() async {
+    final result = await PermissionService.instance.requestNotifications();
     await refresh();
+    return result;
   }
+
+  /// Opens a system page; the result arrives through [refresh] on resume.
+  Future<void> openNotificationSettings() =>
+      PermissionService.instance.openNotificationSettings();
 
   /// Opens a system page; the result arrives through [refresh] on resume.
   Future<void> requestExactTiming() =>

@@ -262,5 +262,26 @@
   "homeStatusPausedUntil": "Herinneringen gepauzeerd tot {date}",
   "homeStatusDayOff": "Vandaag vrij",
   "homeStatusHoliday": "{name} · feestdag",
-  "homeEndDayOffNow": "Nu beëindigen"
+  "homeEndDayOffNow": "Nu beëindigen",
+
+  "permissionsTitle": "Machtigingen",
+  "permissionsDescription": "Wat herinneringen van Android nodig hebben. Wordt elke keer gecontroleerd als je terugkomt in de app.",
+  "permissionNotificationsTitle": "Meldingen",
+  "permissionNotificationsDescription": "Nodig om herinneringen te kunnen tonen.",
+  "permissionExactTimingTitle": "Precieze tijd",
+  "permissionExactTimingDescription": "Zodat herinneringen op tijd komen. Zonder deze machtiging kan Android ze te laat bezorgen.",
+  "permissionKeepRunningTitle": "Herinneringen actief houden",
+  "permissionKeepRunningDescription": "Android pauzeert apps die je maandenlang niet opent, en daarmee ook hun herinneringen. Zet dat uit voor BetterDrink.",
+  "permissionHealthConnectDescription": "Schrijft gelogd water naar Health Connect. Zet het aan of uit in het onderdeel Health Connect.",
+  "permissionStatusAllowed": "Toegestaan",
+  "permissionStatusOff": "Uit",
+  "permissionStatusOn": "Aan",
+  "permissionStatusNeverPaused": "Wordt nooit gepauzeerd",
+  "permissionStatusMayBePaused": "Kan worden gepauzeerd",
+  "permissionAllow": "Toestaan",
+  "permissionOpenSettings": "Instellingen openen",
+  "permissionNotificationsStillOff": "Meldingen staan nog uit.",
+  "homeRemindersBlockedTitle": "Herinneringen komen niet aan",
+  "homeRemindersBlockedBody": "Meldingen staan uit.",
+  "homeRemindersBlockedFix": "Oplossen"
 }

@@ -22,7 +22,7 @@ class AppPermissions {
   final PermissionState notifications;
 
   /// Whether reminders may use exact alarms (Android 12+). Denied means
-  /// they're scheduled inexactly and can come a few minutes late.
+  /// they're scheduled inexactly and Android may deliver them late.
   final PermissionState exactTiming;
 
   /// Granted when Android won't pause the app after months without use
@@ -32,4 +32,11 @@ class AppPermissions {
 
   /// Reminders can't reach the user at all: the home banner's condition.
   bool get remindersBlocked => notifications == PermissionState.denied;
+
+  /// Anything the Settings › Permissions section can fix.
+  bool get anyMissing => [
+    notifications,
+    exactTiming,
+    keepRunning,
+  ].contains(PermissionState.denied);
 }

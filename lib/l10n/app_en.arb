@@ -389,5 +389,26 @@
       }
     }
   },
-  "homeEndDayOffNow": "End now"
+  "homeEndDayOffNow": "End now",
+
+  "permissionsTitle": "Permissions",
+  "permissionsDescription": "What reminders need from Android. Rechecked every time you come back to the app.",
+  "permissionNotificationsTitle": "Notifications",
+  "permissionNotificationsDescription": "Needed to show reminders at all.",
+  "permissionExactTimingTitle": "Exact timing",
+  "permissionExactTimingDescription": "So reminders come on time. Without it, Android may deliver them late.",
+  "permissionKeepRunningTitle": "Keep reminders running",
+  "permissionKeepRunningDescription": "Android pauses apps you don't open for months, and their reminders with them. Turn that off for BetterDrink.",
+  "permissionHealthConnectDescription": "Writes logged water to Health Connect. Turn it on or off in the Health Connect section.",
+  "permissionStatusAllowed": "Allowed",
+  "permissionStatusOff": "Off",
+  "permissionStatusOn": "On",
+  "permissionStatusNeverPaused": "Never paused",
+  "permissionStatusMayBePaused": "May be paused",
+  "permissionAllow": "Allow",
+  "permissionOpenSettings": "Open settings",
+  "permissionNotificationsStillOff": "Notifications are still off.",
+  "homeRemindersBlockedTitle": "Reminders can't reach you",
+  "homeRemindersBlockedBody": "Notifications are turned off.",
+  "homeRemindersBlockedFix": "Fix"
 }

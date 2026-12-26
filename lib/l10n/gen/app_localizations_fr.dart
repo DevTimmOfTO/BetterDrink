@@ -847,4 +847,71 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get homeEndDayOffNow => 'Terminer maintenant';
+
+  @override
+  String get permissionsTitle => 'Autorisations';
+
+  @override
+  String get permissionsDescription =>
+      'Ce dont les rappels ont besoin d\'Android. Vérifié à chaque retour dans l\'appli.';
+
+  @override
+  String get permissionNotificationsTitle => 'Notifications';
+
+  @override
+  String get permissionNotificationsDescription =>
+      'Nécessaires pour que les rappels s\'affichent.';
+
+  @override
+  String get permissionExactTimingTitle => 'Heure exacte';
+
+  @override
+  String get permissionExactTimingDescription =>
+      'Pour que les rappels arrivent à l\'heure. Sans cela, Android peut les distribuer en retard.';
+
+  @override
+  String get permissionKeepRunningTitle => 'Garder les rappels actifs';
+
+  @override
+  String get permissionKeepRunningDescription =>
+      'Android met en pause les applis que vous n\'ouvrez pas pendant des mois, et leurs rappels avec. Désactivez cela pour BetterDrink.';
+
+  @override
+  String get permissionHealthConnectDescription =>
+      'Enregistre l\'eau consignée dans Health Connect. Activez-le ou désactivez-le dans la section Health Connect.';
+
+  @override
+  String get permissionStatusAllowed => 'Autorisé';
+
+  @override
+  String get permissionStatusOff => 'Désactivé';
+
+  @override
+  String get permissionStatusOn => 'Activé';
+
+  @override
+  String get permissionStatusNeverPaused => 'Jamais mise en pause';
+
+  @override
+  String get permissionStatusMayBePaused => 'Peut être mise en pause';
+
+  @override
+  String get permissionAllow => 'Autoriser';
+
+  @override
+  String get permissionOpenSettings => 'Ouvrir les réglages';
+
+  @override
+  String get permissionNotificationsStillOff =>
+      'Les notifications sont toujours désactivées.';
+
+  @override
+  String get homeRemindersBlockedTitle =>
+      'Les rappels ne peuvent pas vous parvenir';
+
+  @override
+  String get homeRemindersBlockedBody => 'Les notifications sont désactivées.';
+
+  @override
+  String get homeRemindersBlockedFix => 'Corriger';
 }

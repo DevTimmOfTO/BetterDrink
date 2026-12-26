@@ -17,6 +17,7 @@ import '../services/history_aggregator.dart';
 import '../widgets/beverage_quick_add.dart';
 import '../widgets/countdown_ring.dart';
 import '../widgets/history_chart.dart';
+import '../widgets/permission_widgets.dart';
 import '../widgets/schedule_format.dart';
 import '../widgets/water_history_list.dart';
 
@@ -25,6 +26,7 @@ const int _trendWindowDays = 14;
 
 /// Hydration tab: a depleting countdown ring to the next reminder, today's
 /// credited intake, and per-drink quick-add buttons (coffee, tea, water).
+/// A banner on top says when notifications are off.
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
@@ -76,6 +78,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         child: ListView(
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
           children: [
+            const RemindersBlockedBanner(),
             Center(
               child: CountdownRing(
                 remaining: remaining.isNegative ? Duration.zero : remaining,

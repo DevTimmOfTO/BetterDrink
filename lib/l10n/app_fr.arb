@@ -262,5 +262,26 @@
   "homeStatusPausedUntil": "Rappels en pause jusqu'au {date}",
   "homeStatusDayOff": "Jour de repos aujourd'hui",
   "homeStatusHoliday": "{name} · jour férié",
-  "homeEndDayOffNow": "Terminer maintenant"
+  "homeEndDayOffNow": "Terminer maintenant",
+
+  "permissionsTitle": "Autorisations",
+  "permissionsDescription": "Ce dont les rappels ont besoin d'Android. Vérifié à chaque retour dans l'appli.",
+  "permissionNotificationsTitle": "Notifications",
+  "permissionNotificationsDescription": "Nécessaires pour que les rappels s'affichent.",
+  "permissionExactTimingTitle": "Heure exacte",
+  "permissionExactTimingDescription": "Pour que les rappels arrivent à l'heure. Sans cela, Android peut les distribuer en retard.",
+  "permissionKeepRunningTitle": "Garder les rappels actifs",
+  "permissionKeepRunningDescription": "Android met en pause les applis que vous n'ouvrez pas pendant des mois, et leurs rappels avec. Désactivez cela pour BetterDrink.",
+  "permissionHealthConnectDescription": "Enregistre l'eau consignée dans Health Connect. Activez-le ou désactivez-le dans la section Health Connect.",
+  "permissionStatusAllowed": "Autorisé",
+  "permissionStatusOff": "Désactivé",
+  "permissionStatusOn": "Activé",
+  "permissionStatusNeverPaused": "Jamais mise en pause",
+  "permissionStatusMayBePaused": "Peut être mise en pause",
+  "permissionAllow": "Autoriser",
+  "permissionOpenSettings": "Ouvrir les réglages",
+  "permissionNotificationsStillOff": "Les notifications sont toujours désactivées.",
+  "homeRemindersBlockedTitle": "Les rappels ne peuvent pas vous parvenir",
+  "homeRemindersBlockedBody": "Les notifications sont désactivées.",
+  "homeRemindersBlockedFix": "Corriger"
 }

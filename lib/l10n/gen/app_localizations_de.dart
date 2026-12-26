@@ -843,4 +843,71 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get homeEndDayOffNow => 'Jetzt beenden';
+
+  @override
+  String get permissionsTitle => 'Berechtigungen';
+
+  @override
+  String get permissionsDescription =>
+      'Was Erinnerungen von Android brauchen. Wird jedes Mal geprüft, wenn du zur App zurückkehrst.';
+
+  @override
+  String get permissionNotificationsTitle => 'Benachrichtigungen';
+
+  @override
+  String get permissionNotificationsDescription =>
+      'Nötig, damit Erinnerungen überhaupt erscheinen.';
+
+  @override
+  String get permissionExactTimingTitle => 'Pünktliche Erinnerungen';
+
+  @override
+  String get permissionExactTimingDescription =>
+      'Damit Erinnerungen pünktlich kommen. Ohne diese Berechtigung kann Android sie verspätet zustellen.';
+
+  @override
+  String get permissionKeepRunningTitle => 'Erinnerungen aktiv halten';
+
+  @override
+  String get permissionKeepRunningDescription =>
+      'Android pausiert Apps, die du monatelang nicht öffnest, und damit auch ihre Erinnerungen. Schalte das für BetterDrink aus.';
+
+  @override
+  String get permissionHealthConnectDescription =>
+      'Schreibt eingetragenes Wasser in Health Connect. Ein- und ausschalten im Bereich Health Connect.';
+
+  @override
+  String get permissionStatusAllowed => 'Erlaubt';
+
+  @override
+  String get permissionStatusOff => 'Aus';
+
+  @override
+  String get permissionStatusOn => 'An';
+
+  @override
+  String get permissionStatusNeverPaused => 'Wird nie pausiert';
+
+  @override
+  String get permissionStatusMayBePaused => 'Kann pausiert werden';
+
+  @override
+  String get permissionAllow => 'Erlauben';
+
+  @override
+  String get permissionOpenSettings => 'Einstellungen öffnen';
+
+  @override
+  String get permissionNotificationsStillOff =>
+      'Benachrichtigungen sind noch aus.';
+
+  @override
+  String get homeRemindersBlockedTitle => 'Erinnerungen kommen nicht an';
+
+  @override
+  String get homeRemindersBlockedBody =>
+      'Benachrichtigungen sind ausgeschaltet.';
+
+  @override
+  String get homeRemindersBlockedFix => 'Beheben';
 }

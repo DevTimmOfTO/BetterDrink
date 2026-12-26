@@ -115,16 +115,6 @@ class NotificationService {
     await rescheduleFromNow();
   }
 
-  /// Requests both the notification-post permission and the exact-alarm
-  /// permission — reminders rely on exact scheduling, which Android gates
-  /// separately from ordinary notification permission.
-  Future<void> requestPermissions() async {
-    final android = _plugin.resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin>();
-    await android?.requestNotificationsPermission();
-    await android?.requestExactAlarmsPermission();
-  }
-
   /// Cancels every notification in the reminder id pool, not just the next
   /// one -- the whole batch scheduled by [rescheduleFromNow] needs clearing
   /// before a fresh batch is scheduled, otherwise stale future occurrences

@@ -5,6 +5,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../models/app_permissions.dart';
 import 'permission_rules.dart';
 
+/// What [PermissionService.requestNotifications] did.
+enum NotificationRequestResult {
+  granted,
+  denied,
+
+  /// Opened the system settings page; the outcome arrives on resume.
+  openedSettings,
+}
+
 /// Checks and requests what reminders need from Android: notifications,
 /// exact timing, and not being paused after months without use. Asking
 /// happens from a button with the reason next to it (onboarding, Settings,
@@ -59,10 +68,10 @@ class PermissionService {
 
   /// Shows Android's notification dialog, or the app's notification
   /// settings page where the dialog can't help (see
-  /// [notificationRequestOpensSettings]). Returns whether notifications are
-  /// allowed afterwards; after opening settings that's only known once the
-  /// user comes back, so it returns false and the caller rechecks on resume.
-  Future<bool> requestNotifications() async {
+  /// [notificationRequestOpensSettings]). After opening settings the result
+  /// is only known once the user comes back, so the caller rechecks on
+  /// resume.
+  Future<NotificationRequestResult> requestNotifications() async {
     final prefs = await SharedPreferences.getInstance();
     final denials = prefs.getInt(_keyNotificationDenials) ?? 0;
     if (notificationRequestOpensSettings(
@@ -70,24 +79,34 @@ class PermissionService {
       sdkInt: await _guard(_sdk(), notificationPermissionSdk),
       deniedRequests: denials,
     )) {
-      await _channel.invokeMethod<bool>('openNotificationSettings');
-      return false;
+      await openNotificationSettings();
+      return NotificationRequestResult.openedSettings;
     }
     final granted = await _android?.requestNotificationsPermission() ?? false;
     await prefs.setInt(_keyNotificationDenials, granted ? 0 : denials + 1);
-    return granted;
+    return granted
+        ? NotificationRequestResult.granted
+        : NotificationRequestResult.denied;
+  }
+
+  /// Opens the app's notification settings page.
+  Future<void> openNotificationSettings() async {
+    await _guard(_channel.invokeMethod<bool>('openNotificationSettings'), null);
   }
 
   /// Opens Android's "Alarms & reminders" page for the app (Android 12+).
   /// The result is only known after the user comes back.
   Future<void> requestExactTiming() async {
-    await _android?.requestExactAlarmsPermission();
+    await _guard(_android?.requestExactAlarmsPermission(), null);
   }
 
   /// Opens the page where the user can stop Android from pausing the app
   /// when it's unused (Android 11+ and some older devices).
   Future<void> openKeepRunningSettings() async {
-    await _channel.invokeMethod<bool>('openUnusedAppRestrictionsSettings');
+    await _guard(
+      _channel.invokeMethod<bool>('openUnusedAppRestrictionsSettings'),
+      null,
+    );
   }
 
   static Future<T> _guard<T>(Future<T>? future, T fallback) async {

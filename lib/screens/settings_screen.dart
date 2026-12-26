@@ -7,14 +7,16 @@ import '../models/reminder_settings.dart';
 import '../models/theme_preferences.dart';
 import '../models/user_profile.dart';
 import '../providers/health_connect_provider.dart';
+import '../providers/permissions_provider.dart';
 import '../providers/profile_provider.dart';
 import '../providers/settings_provider.dart';
 import '../providers/theme_provider.dart';
 import '../services/health_connect_service.dart';
 import '../widgets/days_off_section.dart';
+import '../widgets/permission_widgets.dart';
 import '../widgets/reminder_schedule_editor.dart';
 
-/// Settings tab: hydration reminder configuration (interval, weekly
+/// Settings tab: what reminders need from Android (permissions), hydration reminder configuration (interval, weekly
 /// schedule, days off and holidays, notification message) plus the alcohol profile (sex, age, weight) used
 /// to personalize the BAC estimate on the Alcohol tab.
 class SettingsScreen extends ConsumerStatefulWidget {
@@ -238,6 +240,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final loc = AppLocalizations.of(context)!;
     final settings = ref.watch(settingsProvider);
     final profile = ref.watch(profileProvider);
+    final permissionsMissing =
+        ref.watch(permissionsProvider)?.anyMissing ?? false;
     // The notifiers return a synchronous placeholder (.defaults) from
     // build() and only replace it with the real persisted values a tick
     // later, once their async load resolves (see CLAUDE.md). Syncing on
@@ -261,6 +265,17 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
           children: [
+            _SettingsSection(
+              icon: permissionsMissing
+                  ? Icons.error_rounded
+                  : Icons.verified_user_rounded,
+              iconColor: permissionsMissing
+                  ? Theme.of(context).colorScheme.error
+                  : null,
+              title: loc.permissionsTitle,
+              children: const [PermissionsSectionBody()],
+            ),
+            const SizedBox(height: 16),
             _SettingsSection(
               icon: Icons.palette_rounded,
               title: loc.appearanceTitle,
@@ -430,9 +445,11 @@ class _SettingsSection extends StatelessWidget {
     required this.icon,
     required this.title,
     required this.children,
+    this.iconColor,
   });
 
   final IconData icon;
+  final Color? iconColor;
   final String title;
   final List<Widget> children;
 
@@ -442,7 +459,7 @@ class _SettingsSection extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       margin: EdgeInsets.zero,
       child: ExpansionTile(
-        leading: Icon(icon),
+        leading: Icon(icon, color: iconColor),
         title: Text(title, style: Theme.of(context).textTheme.titleMedium),
         initiallyExpanded: false,
         childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),

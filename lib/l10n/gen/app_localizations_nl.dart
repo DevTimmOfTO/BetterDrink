@@ -845,4 +845,69 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get homeEndDayOffNow => 'Nu beëindigen';
+
+  @override
+  String get permissionsTitle => 'Machtigingen';
+
+  @override
+  String get permissionsDescription =>
+      'Wat herinneringen van Android nodig hebben. Wordt elke keer gecontroleerd als je terugkomt in de app.';
+
+  @override
+  String get permissionNotificationsTitle => 'Meldingen';
+
+  @override
+  String get permissionNotificationsDescription =>
+      'Nodig om herinneringen te kunnen tonen.';
+
+  @override
+  String get permissionExactTimingTitle => 'Precieze tijd';
+
+  @override
+  String get permissionExactTimingDescription =>
+      'Zodat herinneringen op tijd komen. Zonder deze machtiging kan Android ze te laat bezorgen.';
+
+  @override
+  String get permissionKeepRunningTitle => 'Herinneringen actief houden';
+
+  @override
+  String get permissionKeepRunningDescription =>
+      'Android pauzeert apps die je maandenlang niet opent, en daarmee ook hun herinneringen. Zet dat uit voor BetterDrink.';
+
+  @override
+  String get permissionHealthConnectDescription =>
+      'Schrijft gelogd water naar Health Connect. Zet het aan of uit in het onderdeel Health Connect.';
+
+  @override
+  String get permissionStatusAllowed => 'Toegestaan';
+
+  @override
+  String get permissionStatusOff => 'Uit';
+
+  @override
+  String get permissionStatusOn => 'Aan';
+
+  @override
+  String get permissionStatusNeverPaused => 'Wordt nooit gepauzeerd';
+
+  @override
+  String get permissionStatusMayBePaused => 'Kan worden gepauzeerd';
+
+  @override
+  String get permissionAllow => 'Toestaan';
+
+  @override
+  String get permissionOpenSettings => 'Instellingen openen';
+
+  @override
+  String get permissionNotificationsStillOff => 'Meldingen staan nog uit.';
+
+  @override
+  String get homeRemindersBlockedTitle => 'Herinneringen komen niet aan';
+
+  @override
+  String get homeRemindersBlockedBody => 'Meldingen staan uit.';
+
+  @override
+  String get homeRemindersBlockedFix => 'Oplossen';
 }

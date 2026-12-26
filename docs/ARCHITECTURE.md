@@ -85,9 +85,10 @@ to avoid silently overwriting an existing on-disk streak with garbage computed f
 `NotificationService` (singleton, `lib/services/notification_service.dart`) wraps
 `flutter_local_notifications` + `timezone`.
 
-- `main()` calls `NotificationService.instance.init()` and `.requestPermissions()` **before**
-  `runApp` — a reminder can fire while the app isn't running, so the plugin needs to be wired up
-  before there's a widget tree.
+- `main()` calls `NotificationService.instance.init()` **before** `runApp` — a reminder can fire
+  while the app isn't running, so the plugin needs to be wired up before there's a widget tree.
+  It doesn't ask for permissions: that happens from a button with the reason next to it (the
+  home banner, Settings › Permissions).
 - What reminders need from Android (notifications, exact alarms, not being paused when unused)
   is read by `PermissionService` (`lib/services/permission_service.dart`): the first two through
   the plugin, the Android version, the unused-app-restrictions status and the notification

@@ -262,5 +262,26 @@
   "homeStatusPausedUntil": "Erinnerungen pausiert bis {date}",
   "homeStatusDayOff": "Heute frei",
   "homeStatusHoliday": "{name} · Feiertag",
-  "homeEndDayOffNow": "Jetzt beenden"
+  "homeEndDayOffNow": "Jetzt beenden",
+
+  "permissionsTitle": "Berechtigungen",
+  "permissionsDescription": "Was Erinnerungen von Android brauchen. Wird jedes Mal geprüft, wenn du zur App zurückkehrst.",
+  "permissionNotificationsTitle": "Benachrichtigungen",
+  "permissionNotificationsDescription": "Nötig, damit Erinnerungen überhaupt erscheinen.",
+  "permissionExactTimingTitle": "Pünktliche Erinnerungen",
+  "permissionExactTimingDescription": "Damit Erinnerungen pünktlich kommen. Ohne diese Berechtigung kann Android sie verspätet zustellen.",
+  "permissionKeepRunningTitle": "Erinnerungen aktiv halten",
+  "permissionKeepRunningDescription": "Android pausiert Apps, die du monatelang nicht öffnest, und damit auch ihre Erinnerungen. Schalte das für BetterDrink aus.",
+  "permissionHealthConnectDescription": "Schreibt eingetragenes Wasser in Health Connect. Ein- und ausschalten im Bereich Health Connect.",
+  "permissionStatusAllowed": "Erlaubt",
+  "permissionStatusOff": "Aus",
+  "permissionStatusOn": "An",
+  "permissionStatusNeverPaused": "Wird nie pausiert",
+  "permissionStatusMayBePaused": "Kann pausiert werden",
+  "permissionAllow": "Erlauben",
+  "permissionOpenSettings": "Einstellungen öffnen",
+  "permissionNotificationsStillOff": "Benachrichtigungen sind noch aus.",
+  "homeRemindersBlockedTitle": "Erinnerungen kommen nicht an",
+  "homeRemindersBlockedBody": "Benachrichtigungen sind ausgeschaltet.",
+  "homeRemindersBlockedFix": "Beheben"
 }

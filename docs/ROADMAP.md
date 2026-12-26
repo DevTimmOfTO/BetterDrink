@@ -66,7 +66,8 @@ Planned additions:
 - **Snooze** action on the notification (also needed by the alarm mode below).
 - **Stop for the day once the daily goal is reached.**
 - **Configurable "Drank it" amount** instead of the fixed 250 ml.
-- **Don't ask for permissions on every launch**; ask once and offer a button in Settings.
+- **Don't ask for permissions on every launch**; ask once and offer a button in Settings. **Done in 5c:**
+  nothing asks at startup; Settings › Permissions and the home banner ask from a button.
 
 ## 3. Alarm-style reminders
 
@@ -288,9 +289,14 @@ DATA_PERSISTENCE.md. Tip selection (which tip on which day) is a pure function w
   `permissionsProvider` rechecks on resume. Checked on the Android 10 emulator (channel answers
   `sdk=29`, `unavailable`). `requestPermissions()` stays in `main()` until 5c has the UI to ask
   from, otherwise new installs on Android 13+ could never allow notifications.
-- **5c. Settings › Permissions card** (status of each, plus Health Connect), the **home banner**,
-  and "Show introduction again". Then remove `requestPermissions()` from `main()`.
-- **5d. First-run flow:** a `PageView` with the 7 steps, saving through the existing notifiers
+- **5c. Settings › Permissions card and home banner:** **done.** A Permissions section at the top
+  of Settings (state of each, plus Health Connect sync) and a banner on Home while notifications
+  are off. `requestPermissions()` is gone from `main()`, so nothing asks at startup any more.
+  Checked on the Android 10 emulator: with notifications off in system settings the banner shows,
+  Fix opens the app's notification page, and after turning them on the banner goes away on
+  return. "Show introduction again" moved to 5d, since there's no introduction to show yet.
+- **5d. First-run flow:** a `PageView` with the 7 steps, plus "Show introduction again" in
+  Settings, saving through the existing notifiers
   (`settingsProvider.update` for goal, schedule and interval, the theme notifier for the look).
   The Look step (style with a mini preview of each, System / Light / Dark, device accent color,
   font) comes second and applies immediately, so the rest of the flow already uses it. It

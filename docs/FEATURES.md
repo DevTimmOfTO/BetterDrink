@@ -7,6 +7,8 @@ files it pulls in. Read [ARCHITECTURE.md](ARCHITECTURE.md) first for the general
 
 **Entry point:** `lib/screens/home_screen.dart`
 
+- `RemindersBlockedBanner` (`lib/widgets/permission_widgets.dart`) sits on top while notifications
+  are off (`permissionsProvider`), with a Fix button that asks for them.
 - A depleting `CountdownRing` (`lib/widgets/countdown_ring.dart`) counts down to the next reminder,
   backed by `hydrationProvider` → `NotificationService.ensureScheduled()`.
 - Logging a drink (`BeverageQuickAdd` widget, presets from `lib/data/beverage_servings.dart`) goes
@@ -86,6 +88,12 @@ once today's logged drinks alone cross it — not medical advice, just a nudge. 
 
 **Entry point:** `lib/screens/settings_screen.dart`
 
+- **Permissions** (`PermissionsSectionBody` in `lib/widgets/permission_widgets.dart`): notifications,
+  exact timing, "keep reminders running" and Health Connect sync, each with its state and a button
+  to fix it. Rows that don't exist on the running Android version are hidden; the section icon
+  turns red while something is missing. Backed by `permissionsProvider` → `PermissionService`
+  (see ARCHITECTURE.md). Asking for notifications goes through `requestNotificationPermission`,
+  shared with the home banner: after a denied dialog a snack bar offers the system settings.
 - **Reminders**: interval, custom message, lock-screen visibility, daily goal — `ReminderSettings`
   model, `SettingsService` persistence, consumed by `NotificationService` (see ARCHITECTURE.md).
 - **Reminder schedule** (`lib/widgets/reminder_schedule_editor.dart`): per weekday an on/off switch

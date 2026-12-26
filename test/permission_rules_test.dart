@@ -15,6 +15,7 @@ void main() {
       expect(p.exactTiming, PermissionState.notApplicable);
       expect(p.keepRunning, PermissionState.notApplicable);
       expect(p.remindersBlocked, isFalse);
+      expect(p.anyMissing, isFalse);
     });
 
     test('Android 14 fresh install: nothing granted yet', () {
@@ -28,6 +29,18 @@ void main() {
       expect(p.exactTiming, PermissionState.denied);
       expect(p.keepRunning, PermissionState.denied);
       expect(p.remindersBlocked, isTrue);
+      expect(p.anyMissing, isTrue);
+    });
+
+    test('only "keep running" missing: no banner, but Settings shows it', () {
+      final p = appPermissionsFrom(
+        sdkInt: 34,
+        notificationsEnabled: true,
+        canScheduleExact: true,
+        unusedAppRestrictions: 'enabled',
+      );
+      expect(p.remindersBlocked, isFalse);
+      expect(p.anyMissing, isTrue);
     });
 
     test('everything granted', () {

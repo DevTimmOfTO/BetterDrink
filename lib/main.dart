@@ -20,10 +20,11 @@ import 'theme/app_theme.dart';
 
 /// Entry point: sets up notifications before the widget tree exists, since
 /// a scheduled reminder can fire before the user ever opens the app.
+/// Permissions aren't requested here: the user grants them from a button
+/// with the reason next to it (home banner, Settings › Permissions).
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await NotificationService.instance.init();
-  await NotificationService.instance.requestPermissions();
   runApp(const ProviderScope(child: BetterDrinkApp()));
 }
 
