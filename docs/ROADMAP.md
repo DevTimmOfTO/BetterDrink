@@ -1,6 +1,6 @@
 # Roadmap: security fixes and notification work
 
-Status: **in progress**. Security #1–#6 and section 4 are done; everything else is planned (sections 1–3 written 2026-11-30,
+Status: **in progress**. Security #1–#6 and section 4 are done; everything else is planned (sections 1–3 written 2026-11-30, 4–5 on 2026-12-20,
 against 1.3.5). Each section below is meant to become its own branch and PR. Open decisions are
 listed at the end; the defaults noted there apply unless they get changed.
 
@@ -190,6 +190,121 @@ goal is reached", which go through the same scheduler.
 - Saving settings now also refreshes the home countdown, which fixes it showing the old
   next-reminder time until the app was reopened.
 
+## 5. Onboarding and the 1.4 release
+
+An onboarding flow that sets up what matters when someone opens the app for the first time, after
+an update, or after a long break. Together with section 4 this makes up release **1.4**.
+
+Design sketches: [design/onboarding_first_run.svg](design/onboarding_first_run.svg) and
+[design/onboarding_returning.svg](design/onboarding_returning.svg).
+
+### When what is shown
+
+| Situation | How it's recognised | Shown |
+|---|---|---|
+| First start | no `hydration_next_reminder_at` and no `onboarding_version` | 7 steps: Welcome, Look, Daily goal, Habits, Reminders, Permissions, Done |
+| Update from 1.3 | `hydration_next_reminder_at` exists (every 1.3 user who opened the app has it), no `onboarding_version` | "What's new in 1.4", then the Permissions step only if something is missing |
+| Back after a long break | `app_last_opened_at` 30+ days ago | "Welcome back": what Android changed, permission fixes, "still your schedule?" |
+| Any start with a missing permission | live check | banner on the home screen with a Fix button, no pop-up |
+
+Skip is always possible. Skipping keeps the defaults (Material style following the system theme,
+every day 08:00–22:00, 2,000 ml) and marks the flow as done; missing permissions then show up as the home banner.
+
+### Research (2026-12-20)
+
+- **App hibernation, Android 12+:** after a few months unused, Android resets the app's runtime
+  permissions and stops its alarms. When the app is opened again it leaves hibernation, but it
+  must reschedule its alarms itself, and the user must grant permissions again. Scheduling alarms
+  doesn't count as use. Apps can send users to turn this off
+  (`IntentCompat.createManageUnusedAppRestrictionsIntent`, status via
+  `PackageManagerCompat.getUnusedAppRestrictionsStatus`).
+- **Exact alarms, Android 14+:** `SCHEDULE_EXACT_ALARM` is no longer granted on fresh installs and
+  isn't carried over by backup and restore. `USE_EXACT_ALARM` is only for alarm-clock and calendar
+  apps, so it's not an option here. Check `canScheduleExactAlarms()` and send the user to the
+  system page.
+- **Notifications, Android 13+:** off by default until the app asks. Ask in context, from a
+  button, with the reason next to it. After repeated denials Android stops showing the dialog, so
+  the button must then open the system notification settings instead.
+- **Onboarding guidance** (Android design guide, UX literature): explain each permission where it's
+  needed, only ask for what you can explain, keep a visible skip, keep the walkthrough short.
+
+### Checked against the code
+
+1. **Bug, must ship in 1.4 either way:** `_scheduleBatch` always uses `exactAllowWhileIdle`. When
+   exact alarms aren't allowed, the plugin throws `ExactAlarmPermissionException`
+   (`checkCanScheduleExactAlarms`), so on Android 14+ a user who doesn't grant it gets no
+   reminders and saving settings fails. Fix: check `canScheduleExactNotifications()` and fall back to
+   `inexactAllowWhileIdle` (reminders may come a few minutes late), and catch scheduling errors.
+2. **Gap after restore or hibernation:** `ensureScheduled()` trusts a stored next-reminder time in
+   the future. After a restore to a new phone, or after hibernation, that time can be in the future
+   while the OS has nothing scheduled. `pendingNotificationRequests()` can't detect this: it reads
+   the plugin's own saved list, which survives both. Fix: re-register the batch from the stored
+   time on every start (`reminderBatchKeepingNext`), so the countdown doesn't move.
+3. `main()` calls `requestPermissions()` before `runApp` on every launch, without explanation.
+   Onboarding replaces that, which also completes section 2's "don't ask for permissions on every
+   launch" item.
+4. The unused-app-restrictions status needs native code: a `MethodChannel` in `MainActivity.kt`
+   using `androidx.core` (add the dependency explicitly).
+5. Testing: only an Android 10 image is installed (the AVD named "API 36" uses the android-29
+   image). Android 10 has no notification permission, no exact-alarm permission and no
+   hibernation, so 1.4 needs an Android 14+ emulator image or a real phone.
+
+### Habits step (added 2026-12-26)
+
+A step after "Daily goal": **"Anything you'd like to cut down on?"** with one row each for
+alcohol, sugary drinks and coffee, and three answers per row: **No** (default), **Drink less**,
+**Stop**. The step is optional like every other one; skipping leaves all three on No. The Done
+screen lists the choices, and Settings gets a "Habits" entry to change them later.
+
+Any answer other than No turns on a **"Tip of the day" card** on the tab where that drink is
+tracked: alcohol on the Alcohol tab, sugar on the Sugar tab, coffee on the Hydration tab (coffee is
+logged there). The card shows one tip a day, matching the answer (cut-down tips for Drink less,
+quitting tips for Stop), can be dismissed for the day, and disappears when the answer goes back
+to No. Tips are short localized strings bundled with the app, no network.
+
+Rules for the tips:
+
+- Supportive, never shaming; informational only, not medical advice, like the rest of the app.
+- **Alcohol, Stop:** the first tip, and a permanent line on the card, says that people who drink
+  a lot every day should talk to a doctor before stopping, because stopping suddenly can be
+  dangerous. The card links to the existing help sheet (`alcohol_help_sheet.dart`).
+- **Coffee, Stop:** suggest cutting down gradually, since stopping at once often causes headaches.
+- Examples: drink-free days, a glass of water between drinks, smaller glasses, tracking what
+  you drink (alcohol); water or unsweetened tea instead of soft drinks, diluting juice (sugar);
+  half-caf, no coffee after early afternoon (coffee).
+
+New keys `habit_alcohol`, `habit_sugar`, `habit_coffee` (`none` / `less` / `stop`), documented in
+DATA_PERSISTENCE.md. Tip selection (which tip on which day) is a pure function with unit tests.
+
+### Implementation steps
+
+- **5a. Scheduling robustness** (first, independent): **done.** Inexact fallback when exact alarms
+  aren't allowed (also as a retry if scheduling throws), and the batch is re-registered from the
+  stored time on every start. Checked on the Android 10 emulator: after a force-stop (which drops
+  the app's alarms) Android had 0 alarms; opening the app restored all 24 with the countdown
+  unchanged. The Android 14+ fallback still needs testing on a 14+ device.
+- **5b. Permission layer:** `PermissionService` with status and request/open-settings for
+  notifications, exact timing and unused-app restrictions; a provider that rechecks on resume.
+  Remove `requestPermissions()` from `main()`.
+- **5c. Settings › Permissions card** (status of each, plus Health Connect), the **home banner**,
+  and "Show introduction again".
+- **5d. First-run flow:** a `PageView` with the 7 steps, saving through the existing notifiers
+  (`settingsProvider.update` for goal, schedule and interval, the theme notifier for the look).
+  The Look step (style with a mini preview of each, System / Light / Dark, device accent color,
+  font) comes second and applies immediately, so the rest of the flow already uses it. It
+  starts from the current setting; the accent-color switch is disabled outside the Material
+  style, as in Settings. Only permission cards that exist on
+  the running Android version are shown.
+- **5e. Welcome back and What's new:** a pure `decideOnboarding(...)` function (none / first run /
+  what's new / welcome back) with unit tests, including the clock going backwards. New keys
+  `onboarding_version` (int) and `app_last_opened_at` (epoch ms), documented in
+  DATA_PERSISTENCE.md.
+- **5g. Habits step and tip cards** (see "Habits step" below): the onboarding step, a Settings
+  entry to change the answers later, and the tip cards on the Alcohol, Sugar and Hydration tabs.
+- **5f. Release 1.4:** version `1.4.0+13`, release notes, translations, testing on Android 14+
+  (permissions, Do Not Disturb, hibernation via the adb commands in the hibernation docs), build
+  with `scripts/build_release.sh`, releases on Codeberg and GitHub.
+
 ## Open decisions
 
 | Decision | Options | Default if not changed |
@@ -201,5 +316,13 @@ goal is reached", which go through the same scheduler.
 | Schedule interval | one global interval, or per day | global |
 | Windows per day | one, or several (morning + afternoon) | one |
 | Name in the UI | "Reminder schedule" or "Work mode" | "Reminder schedule", with "Workdays" as a preset |
-| Vacation / holiday behaviour | no reminders, or weekend schedule | no reminders, changeable per exception |
+| Vacation / holiday behaviour | no reminders, or like a Sunday | no reminders, changeable per exception (decided, shipped in section 4) |
 | Holiday countries | which countries' rules to ship first | Germany (with states), then France and the Netherlands |
+| Welcome-back threshold | 30 / 60 / 90 days away | 30 days |
+| What's new for 1.3 users | show once, or not at all | show once |
+| Daily-goal step | in onboarding, or Settings only | in onboarding, 2,000 ml default, no weight-based formula (no medical claims) |
+| "Keep reminders running" card | ask in onboarding, or Settings only | optional card in onboarding and Settings |
+| Habits step drinks | alcohol only, or more | alcohol, sugary drinks and coffee (decided) |
+| Habits answers | yes/no, or No / Drink less / Stop | No / Drink less / Stop (decided) |
+| Where tips appear | tab card, notification, inside water reminders | tab card only (decided); notifications maybe later |
+| Number of tips | how many per drink and answer | about 10 each, so a tip repeats roughly every 10 days |
