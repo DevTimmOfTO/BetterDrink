@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../l10n/gen/app_localizations.dart';
 import '../models/achievement.dart';
+import '../models/habits.dart';
 import '../models/reminder_schedule.dart';
 import '../models/reminder_settings.dart';
 import '../providers/hydration_entries_provider.dart';
@@ -16,6 +17,7 @@ import '../services/day_plan.dart';
 import '../services/history_aggregator.dart';
 import '../widgets/beverage_quick_add.dart';
 import '../widgets/countdown_ring.dart';
+import '../widgets/habit_tip_card.dart';
 import '../widgets/history_chart.dart';
 import '../widgets/permission_widgets.dart';
 import '../widgets/schedule_format.dart';
@@ -99,6 +101,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             ),
             _TodayStatus(settings: settings),
             const SizedBox(height: 24),
+            const HabitTipCard(drink: HabitDrink.coffee),
             _TodayTotalCard(todayMl: todayMl, pouredMl: todayPouredMl),
             const SizedBox(height: 20),
             BeverageQuickAdd(

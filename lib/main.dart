@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'l10n/gen/app_localizations.dart';
 import 'navigation/root_shell.dart';
+import 'providers/habits_provider.dart';
 import 'providers/hydration_entries_provider.dart';
 import 'providers/hydration_provider.dart';
 import 'providers/leaderboard_provider.dart';
@@ -104,6 +105,8 @@ class _BetterDrinkAppState extends ConsumerState<BetterDrinkApp>
       ref.read(leaderboardProvider.notifier).reload(),
       // On a new day, drops days off that have ended.
       ref.read(settingsProvider.notifier).reload(),
+      // On a new day, shows the next tip and brings hidden tip cards back.
+      ref.read(habitsProvider.notifier).reload(),
     ]);
   }
 

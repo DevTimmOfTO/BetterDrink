@@ -17,6 +17,7 @@ flutter test test/alcohol_calculator_test.dart      # one file
 | `day_plan_test.dart` | Which rule applies to a date: day off, holiday, weekly schedule (`lib/services/day_plan.dart`) |
 | `public_holidays_test.dart` | Easter and holiday rules for DE (with states), FR, NL (`lib/services/public_holidays.dart`) |
 | `reminder_schedule_test.dart` | `WeeklySchedule` presets and JSON, `DayOff` ranges, `HolidaySettings` (`lib/models/reminder_schedule.dart`) |
+| `habit_tips_test.dart` | Tip of the day (`lib/services/habit_tips.dart`): one tip per day from the day the answer was chosen, wrapping, daylight saving, clock set back; when the card shows or is hidden for the day; what a new answer resets. Also checks every tip list has 10 distinct tips in every language |
 | `onboarding_rules_test.dart` | Which introduction shows (`decideOnboarding`): fresh install, introduction left halfway, update from 1.3 ("What's new"), 30+ days away ("Welcome back"), the clock set back; plus `daysAway` (`lib/services/onboarding_rules.dart`) |
 | `permission_rules_test.dart` | Turning plugin/channel answers into permission states per Android version, when asking opens settings (`lib/services/permission_rules.dart`) |
 | `settings_service_test.dart` | Carrying the old single window over, corrupt data, dropping past days off |

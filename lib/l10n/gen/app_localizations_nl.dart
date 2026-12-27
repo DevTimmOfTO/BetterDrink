@@ -1125,4 +1125,312 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get onboardingChangeSchedule => 'Wijzigen';
+
+  @override
+  String get habitsTitle => 'Gewoontes';
+
+  @override
+  String get habitsDescription =>
+      'Kies waar je wilt minderen. Bij elke keuze krijg je een tip van de dag op het tabblad van dat drankje.';
+
+  @override
+  String get habitDrinkAlcohol => 'Alcohol';
+
+  @override
+  String get habitDrinkSugar => 'Suikerhoudende dranken';
+
+  @override
+  String get habitDrinkCoffee => 'Koffie';
+
+  @override
+  String get habitGoalNone => 'Nee';
+
+  @override
+  String get habitGoalLess => 'Minder';
+
+  @override
+  String get habitGoalStop => 'Stoppen';
+
+  @override
+  String get habitAlcoholStopWarning =>
+      'Drink je elke dag veel, praat dan met een arts voordat je stopt. Plotseling stoppen kan gevaarlijk zijn.';
+
+  @override
+  String get habitCoffeeStopNote =>
+      'Doe het liefst geleidelijk: in één keer stoppen geeft vaak hoofdpijn.';
+
+  @override
+  String get onboardingHabitsTitle => 'Wil je ergens op minderen?';
+
+  @override
+  String get onboardingHabitsSubtitle =>
+      'Optioneel. Je krijgt een tip van de dag op het bijbehorende tabblad.';
+
+  @override
+  String get onboardingHabitsFooter =>
+      'Steunende tips, geen medisch advies. Altijd te wijzigen in Instellingen › Gewoontes.';
+
+  @override
+  String get onboardingSummaryHabits => 'Minderen';
+
+  @override
+  String habitSummaryItem(String drink, String goal) {
+    return '$drink: $goal';
+  }
+
+  @override
+  String get habitSummaryNone => 'Niets';
+
+  @override
+  String get tipOfTheDayTitle => 'Tip van de dag';
+
+  @override
+  String get tipHideToday => 'Verbergen voor vandaag';
+
+  @override
+  String get tipGetHelp => 'Hulp zoeken';
+
+  @override
+  String get onboardingWhatsNewTipsTitle => 'Tips om te minderen';
+
+  @override
+  String get onboardingWhatsNewTipsBody =>
+      'Optioneel: elke dag een tip voor alcohol, suikerhoudende dranken of koffie.';
+
+  @override
+  String get tipAlcoholLess1 =>
+      'Plan elke week een paar alcoholvrije dagen en zet ze in je agenda.';
+
+  @override
+  String get tipAlcoholLess2 =>
+      'Drink een glas water tussen alcoholische drankjes.';
+
+  @override
+  String get tipAlcoholLess3 =>
+      'Kies kleinere glazen of flesjes. Een fluitje in plaats van een vaasje telt op.';
+
+  @override
+  String get tipAlcoholLess4 =>
+      'Bepaal voordat je uitgaat hoeveel drankjes je neemt, en houd je eraan.';
+
+  @override
+  String get tipAlcoholLess5 =>
+      'Probeer bij het volgende rondje een alcoholvrij bier, alcoholvrije wijn of een mocktail.';
+
+  @override
+  String get tipAlcoholLess6 =>
+      'Eet voor en tijdens het drinken, en drink langzaam.';
+
+  @override
+  String get tipAlcoholLess7 =>
+      'Houd hier elk drankje bij. Het weektotaal zien helpt vaak al.';
+
+  @override
+  String get tipAlcoholLess8 =>
+      'Let op wanneer je uit gewoonte drinkt, zoals na het werk, en plan voor dat moment iets anders.';
+
+  @override
+  String get tipAlcoholLess9 =>
+      'Lichtere dranken helpen ook: kijk naar het percentage op het etiket.';
+
+  @override
+  String get tipAlcoholLess10 =>
+      'Je mag gewoon \"nee, dank je\" zeggen. Uitleggen hoeft niet.';
+
+  @override
+  String get tipAlcoholStop1 =>
+      'Voordat je begint: als je veel hebt gedronken, kan een arts je helpen om veilig te stoppen.';
+
+  @override
+  String get tipAlcoholStop2 =>
+      'Vertel iemand die je vertrouwt dat je stopt. Steun maakt het makkelijker.';
+
+  @override
+  String get tipAlcoholStop3 =>
+      'Haal de alcohol uit huis, zodat het niet de makkelijkste keuze is.';
+
+  @override
+  String get tipAlcoholStop4 =>
+      'Zorg voor een alcoholvrij lievelingsdrankje voor de momenten waarop je anders zou drinken.';
+
+  @override
+  String get tipAlcoholStop5 =>
+      'De trek gaat meestal na een tijdje over. Een wandeling of een glas water helpt je erdoorheen.';
+
+  @override
+  String get tipAlcoholStop6 =>
+      'Bedenk in welke situaties je zin krijgt om te drinken, en plan hoe je daarmee omgaat.';
+
+  @override
+  String get tipAlcoholStop7 =>
+      'Tel je alcoholvrije dagen. Elke dag is vooruitgang.';
+
+  @override
+  String get tipAlcoholStop8 =>
+      'Een misstap maakt je vooruitgang niet ongedaan. Begin de volgende dag gewoon opnieuw.';
+
+  @override
+  String get tipAlcoholStop9 =>
+      'Veel mensen merken na een paar weken dat ze beter slapen en meer energie hebben. Let erop.';
+
+  @override
+  String get tipAlcoholStop10 =>
+      'Je hoeft het niet alleen te doen: bij \"Hulp zoeken\" staan hulpdiensten.';
+
+  @override
+  String get tipSugarLess1 =>
+      'Vervang elke dag één frisdrank door water of bruiswater.';
+
+  @override
+  String get tipSugarLess2 =>
+      'Ongezoete thee, warm of koud, is een goed alternatief voor zoete dranken.';
+
+  @override
+  String get tipSugarLess3 =>
+      'Verdun vruchtensap met water, om te beginnen half om half.';
+
+  @override
+  String get tipSugarLess4 =>
+      'Doe citroen, munt of komkommer in je water: smaak zonder suiker.';
+
+  @override
+  String get tipSugarLess5 =>
+      'Lees de etiketten: veel dranken bevatten meer suiker dan je denkt.';
+
+  @override
+  String get tipSugarLess6 =>
+      'Kies de kleinere maat als je een zoet drankje koopt.';
+
+  @override
+  String get tipSugarLess7 =>
+      'Doe wat minder suiker in je koffie of thee. Je smaak went er binnen een paar weken aan.';
+
+  @override
+  String get tipSugarLess8 =>
+      'Neem een fles water mee, zodat niet alleen een zoet drankje binnen handbereik is.';
+
+  @override
+  String get tipSugarLess9 =>
+      'Smoothies en \"gezonde\" drankjes kunnen ook veel suiker bevatten. Kijk naar de grammen.';
+
+  @override
+  String get tipSugarLess10 =>
+      'Houd je zoete drankjes hier bij om te zien waar de meeste suiker vandaan komt.';
+
+  @override
+  String get tipSugarStop1 =>
+      'Kies je vervanger: bruiswater, ongezoete thee of water met fruit.';
+
+  @override
+  String get tipSugarStop2 =>
+      'Houd geen zoete dranken in huis, dan is water de makkelijke keuze.';
+
+  @override
+  String get tipSugarStop3 =>
+      'De trek in zoete dranken neemt vaak na een paar weken af.';
+
+  @override
+  String get tipSugarStop4 =>
+      'Gezoete koffiedranken tellen ook. Probeer de jouwe zonder siroop of suiker.';
+
+  @override
+  String get tipSugarStop5 =>
+      'Mis je de prik? Bruiswater met een schijfje limoen komt in de buurt.';
+
+  @override
+  String get tipSugarStop6 =>
+      'Voor sommigen zijn lightdranken een handige tussenstap.';
+
+  @override
+  String get tipSugarStop7 =>
+      'Heb je zin in iets zoets, drink dan eerst een glas water.';
+
+  @override
+  String get tipSugarStop8 =>
+      'Vertel het vrienden en familie, zodat ze je iets anders aanbieden.';
+
+  @override
+  String get tipSugarStop9 =>
+      'Bereid je voor op plekken waar overal zoete dranken zijn, zoals feestjes.';
+
+  @override
+  String get tipSugarStop10 =>
+      'Elke dag zonder zoete dranken telt. Ga zo door.';
+
+  @override
+  String get tipCoffeeLess1 =>
+      'Minder geleidelijk, ongeveer om de paar dagen een kopje minder, om hoofdpijn te voorkomen.';
+
+  @override
+  String get tipCoffeeLess2 =>
+      'Probeer half-om-half: gewone koffie gemengd met cafeïnevrije.';
+
+  @override
+  String get tipCoffeeLess3 =>
+      'Geen koffie meer na het begin van de middag helpt je beter slapen.';
+
+  @override
+  String get tipCoffeeLess4 =>
+      'Kies een klein kopje in plaats van een grote beker.';
+
+  @override
+  String get tipCoffeeLess5 =>
+      'Drink een glas water voor je koffie. Dorst kan voelen als moeheid.';
+
+  @override
+  String get tipCoffeeLess6 => 'Maak je tweede of derde kopje cafeïnevrij.';
+
+  @override
+  String get tipCoffeeLess7 => 'Vervang elke dag één koffie door kruidenthee.';
+
+  @override
+  String get tipCoffeeLess8 =>
+      'Een korte wandeling of wat frisse lucht maakt je ook wakker.';
+
+  @override
+  String get tipCoffeeLess9 =>
+      'Energiedrankjes, cola en zwarte of groene thee bevatten ook cafeïne.';
+
+  @override
+  String get tipCoffeeLess10 =>
+      'Let op welke kopjes je echt lekker vindt, en houd die.';
+
+  @override
+  String get tipCoffeeStop1 =>
+      'Stop geleidelijk in plaats van in één keer: plotseling stoppen geeft vaak een paar dagen hoofdpijn.';
+
+  @override
+  String get tipCoffeeStop2 =>
+      'Vervang één kopje tegelijk door cafeïnevrije koffie.';
+
+  @override
+  String get tipCoffeeStop3 =>
+      'Hoofdpijn en moeheid door minder cafeïne zakken meestal binnen ongeveer een week.';
+
+  @override
+  String get tipCoffeeStop4 =>
+      'Drink genoeg water terwijl je mindert. Dat kan helpen tegen hoofdpijn.';
+
+  @override
+  String get tipCoffeeStop5 =>
+      'Houd een warm drankje voor je koffiemomenten: kruidenthee, rooibos of warme melk.';
+
+  @override
+  String get tipCoffeeStop6 => 'Ga de eerste weken wat eerder naar bed.';
+
+  @override
+  String get tipCoffeeStop7 =>
+      'Let op cafeïne in thee, cola, energiedrankjes en chocolade.';
+
+  @override
+  String get tipCoffeeStop8 =>
+      'Houd je koffieritueel en verander alleen wat er in het kopje zit: cafeïnevrij smaakt bijna hetzelfde.';
+
+  @override
+  String get tipCoffeeStop9 =>
+      'Daglicht en wat beweging \'s ochtends helpen je wakker te worden zonder koffie.';
+
+  @override
+  String get tipCoffeeStop10 =>
+      'Veel mensen merken na een paar weken zonder cafeïne dat ze beter slapen.';
 }

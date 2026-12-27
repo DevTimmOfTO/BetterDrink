@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../l10n/gen/app_localizations.dart';
+import '../models/habits.dart';
 import '../providers/alcohol_history_provider.dart';
 import '../providers/alcohol_provider.dart';
 import '../providers/profile_provider.dart';
@@ -15,6 +16,7 @@ import '../widgets/alcohol_help_sheet.dart';
 import '../widgets/countdown_ring.dart';
 import '../widgets/drink_history_list.dart';
 import '../widgets/drink_preset_grid.dart';
+import '../widgets/habit_tip_card.dart';
 import '../widgets/history_chart.dart';
 
 /// Number of trailing days shown in the Trends chart.
@@ -78,6 +80,7 @@ class _AlcoholScreenState extends ConsumerState<AlcoholScreen> {
           children: [
             const _AlcoholWarningBanner(),
             const SizedBox(height: 20),
+            const HabitTipCard(drink: HabitDrink.alcohol, bottomGap: 20),
             _BacOverview(currentBac: currentBac, peakBac: peakBac),
             const SizedBox(height: 28),
             Text(loc.logADrink, style: Theme.of(context).textTheme.titleMedium),

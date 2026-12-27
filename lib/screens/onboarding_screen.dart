@@ -4,9 +4,11 @@ import 'package:intl/intl.dart';
 
 import '../l10n/gen/app_localizations.dart';
 import '../models/app_permissions.dart';
+import '../models/habits.dart';
 import '../models/reminder_schedule.dart';
 import '../models/reminder_settings.dart';
 import '../models/theme_preferences.dart';
+import '../providers/habits_provider.dart';
 import '../providers/hydration_provider.dart';
 import '../providers/permissions_provider.dart';
 import '../providers/settings_provider.dart';
@@ -15,6 +17,7 @@ import '../services/onboarding_rules.dart';
 import '../services/onboarding_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/appearance_options.dart';
+import '../widgets/habits_picker.dart';
 import '../widgets/permission_widgets.dart';
 import '../widgets/reminder_schedule_editor.dart';
 import '../widgets/schedule_format.dart';
@@ -23,6 +26,7 @@ enum _Step {
   welcome,
   look,
   goal,
+  habits,
   reminders,
   permissions,
   done,
@@ -37,6 +41,7 @@ List<_Step> _stepsFor(OnboardingFlow flow) => switch (flow) {
   OnboardingFlow.whatsNew => const [
     _Step.whatsNew,
     _Step.reminders,
+    _Step.habits,
     _Step.permissions,
     _Step.done,
   ],
@@ -49,6 +54,7 @@ List<_Step> _stepsFor(OnboardingFlow flow) => switch (flow) {
     _Step.welcome,
     _Step.look,
     _Step.goal,
+    _Step.habits,
     _Step.reminders,
     _Step.permissions,
     _Step.done,
@@ -228,6 +234,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             goalMl: _goalMl,
             onChanged: (ml) => setState(() => _goalMl = ml),
           ),
+          _Step.habits => const _HabitsPage(),
           _Step.reminders => _RemindersPage(
             schedule: _schedule,
             intervalMinutes: _intervalMinutes,
@@ -774,6 +781,22 @@ class _GoalPage extends StatelessWidget {
   }
 }
 
+/// Saved immediately by [HabitsPicker], like the look.
+class _HabitsPage extends StatelessWidget {
+  const _HabitsPage();
+
+  @override
+  Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+    return _StepPage(
+      title: loc.onboardingHabitsTitle,
+      subtitle: loc.onboardingHabitsSubtitle,
+      footer: loc.onboardingHabitsFooter,
+      children: const [HabitsPicker()],
+    );
+  }
+}
+
 class _RemindersPage extends StatelessWidget {
   const _RemindersPage({
     required this.schedule,
@@ -848,6 +871,7 @@ class _DonePage extends ConsumerWidget {
     final colors = theme.colorScheme;
     final settings = ref.watch(settingsProvider);
     final look = ref.watch(themeProvider);
+    final habits = ref.watch(habitsProvider);
     final nextReminder = ref.watch(hydrationProvider);
     final notifications = ref.watch(permissionsProvider)?.notifications;
     final locale = Localizations.localeOf(context).toString();
@@ -931,6 +955,19 @@ class _DonePage extends ConsumerWidget {
                   '${NumberFormat.decimalPattern(locale).format(settings.dailyGoalMl)} ${loc.mlUnit}',
                 ),
                 row(
+                  loc.onboardingSummaryHabits,
+                  habits.anyChosen
+                      ? [
+                          for (final drink in HabitDrink.values)
+                            if (habits.of(drink).goal != HabitGoal.none)
+                              loc.habitSummaryItem(
+                                habitDrinkName(loc, drink),
+                                habitGoalName(loc, habits.of(drink).goal),
+                              ),
+                        ].join('\n')
+                      : loc.habitSummaryNone,
+                ),
+                row(
                   loc.onboardingSummaryReminders,
                   _scheduleSummary(loc, settings.schedule),
                 ),
@@ -995,6 +1032,11 @@ class _WhatsNewPage extends StatelessWidget {
           icon: Icons.verified_user_rounded,
           title: loc.onboardingWhatsNewPermissionsTitle,
           body: loc.onboardingWhatsNewPermissionsBody,
+        ),
+        _FeatureRow(
+          icon: Icons.lightbulb_rounded,
+          title: loc.onboardingWhatsNewTipsTitle,
+          body: loc.onboardingWhatsNewTipsBody,
         ),
       ],
     );

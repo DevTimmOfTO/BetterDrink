@@ -122,6 +122,17 @@ every 1.3 user who opened the app has it, so an install with a stored reminder b
 It runs in `main()` before anything schedules reminders, since that writes the key, and then
 records the start in `app_last_opened_at`.
 
+## `HabitsService` — `lib/services/habits_service.dart`
+
+Three keys per drink, where `<drink>` is `alcohol`, `sugar` or `coffee` (`HabitDrink`). All are
+removed while the answer is "No".
+
+| Key | Type | Holds |
+|---|---|---|
+| `habit_<drink>` | `String` | `less` or `stop` (`HabitGoal`); absent means `none` |
+| `habit_<drink>_since` | `String` (`YYYY-MM-DD`) | Day the answer was chosen; the tip of the day counts from here |
+| `habit_<drink>_tip_hidden_on` | `String` (`YYYY-MM-DD`) | Day the tip card was hidden; it's back the next day |
+
 ## `PermissionService` — `lib/services/permission_service.dart`
 
 | Key | Type | Holds |

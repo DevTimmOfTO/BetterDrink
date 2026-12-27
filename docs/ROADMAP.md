@@ -317,8 +317,15 @@ DATA_PERSISTENCE.md. Tip selection (which tip on which day) is a pure function w
   user gets What's new once (both buttons), 94 days away shows Welcome back with the right
   schedule and "Change", a last start in the future shows nothing, and an introduction killed
   halfway comes back. Interval chips now use a short "min" label.
-- **5g. Habits step and tip cards** (see "Habits step" below): the onboarding step, a Settings
-  entry to change the answers later, and the tip cards on the Alcohol, Sugar and Hydration tabs.
+- **5g. Habits step and tip cards:** **done.** The step after Daily goal (also in "What's new",
+  after Reminders), Settings › Habits, the Done summary, and the tip cards on the Alcohol, Sugar and
+  Hydration tabs, with 10 tips per drink and answer in all four languages. Tips run in order
+  from the day the answer was chosen, so "Alcohol: Stop" starts with its safety tip; its card
+  always shows the safety line and a "Get help" button for the help sheet. Keys `habit_<drink>`,
+  `habit_<drink>_since`, `habit_<drink>_tip_hidden_on`. Checked on the Android 10 emulator: the
+  answers save, the Done summary lists them, the coffee and alcohol cards show the right first
+  tip, Get help opens the sheet, hiding lasts the day, and a change in Settings shows the sugar
+  card right away.
 - **5f. Release 1.4:** version `1.4.0+13`, release notes, translations, testing on Android 14+
   (permissions, Do Not Disturb, hibernation via the adb commands in the hibernation docs), build
   with `scripts/build_release.sh`, releases on Codeberg and GitHub.
@@ -343,4 +350,4 @@ DATA_PERSISTENCE.md. Tip selection (which tip on which day) is a pure function w
 | Habits step drinks | alcohol only, or more | alcohol, sugary drinks and coffee (decided) |
 | Habits answers | yes/no, or No / Drink less / Stop | No / Drink less / Stop (decided) |
 | Where tips appear | tab card, notification, inside water reminders | tab card only (decided); notifications maybe later |
-| Number of tips | how many per drink and answer | about 10 each, so a tip repeats roughly every 10 days |
+| Number of tips | how many per drink and answer | 10 each, so a tip repeats every 10 days (decided, shipped in 5g) |

@@ -1116,4 +1116,310 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingChangeSchedule => 'Change';
+
+  @override
+  String get habitsTitle => 'Habits';
+
+  @override
+  String get habitsDescription =>
+      'Pick what you\'d like to cut down on. Each choice shows a tip of the day on that drink\'s tab.';
+
+  @override
+  String get habitDrinkAlcohol => 'Alcohol';
+
+  @override
+  String get habitDrinkSugar => 'Sugary drinks';
+
+  @override
+  String get habitDrinkCoffee => 'Coffee';
+
+  @override
+  String get habitGoalNone => 'No';
+
+  @override
+  String get habitGoalLess => 'Drink less';
+
+  @override
+  String get habitGoalStop => 'Stop';
+
+  @override
+  String get habitAlcoholStopWarning =>
+      'If you drink a lot every day, talk to a doctor before stopping. Stopping suddenly can be dangerous.';
+
+  @override
+  String get habitCoffeeStopNote =>
+      'Best done gradually: stopping all at once often causes headaches.';
+
+  @override
+  String get onboardingHabitsTitle => 'Anything you\'d like to cut down on?';
+
+  @override
+  String get onboardingHabitsSubtitle =>
+      'Optional. You\'ll get a tip of the day on the matching tab.';
+
+  @override
+  String get onboardingHabitsFooter =>
+      'Supportive tips, not medical advice. Change this any time in Settings › Habits.';
+
+  @override
+  String get onboardingSummaryHabits => 'Cutting down';
+
+  @override
+  String habitSummaryItem(String drink, String goal) {
+    return '$drink: $goal';
+  }
+
+  @override
+  String get habitSummaryNone => 'Nothing';
+
+  @override
+  String get tipOfTheDayTitle => 'Tip of the day';
+
+  @override
+  String get tipHideToday => 'Hide for today';
+
+  @override
+  String get tipGetHelp => 'Get help';
+
+  @override
+  String get onboardingWhatsNewTipsTitle => 'Tips for cutting down';
+
+  @override
+  String get onboardingWhatsNewTipsBody =>
+      'Optional: a tip a day for alcohol, sugary drinks or coffee.';
+
+  @override
+  String get tipAlcoholLess1 =>
+      'Plan a few drink-free days each week and mark them in your calendar.';
+
+  @override
+  String get tipAlcoholLess2 =>
+      'Have a glass of water between alcoholic drinks.';
+
+  @override
+  String get tipAlcoholLess3 =>
+      'Choose smaller glasses or bottles. A small beer instead of a large one adds up.';
+
+  @override
+  String get tipAlcoholLess4 =>
+      'Decide before you go out how many drinks you\'ll have, and stick to it.';
+
+  @override
+  String get tipAlcoholLess5 =>
+      'Try an alcohol-free beer, wine or mocktail for your next round.';
+
+  @override
+  String get tipAlcoholLess6 =>
+      'Eat before and while you drink, and sip slowly.';
+
+  @override
+  String get tipAlcoholLess7 =>
+      'Log every drink here. Seeing the week\'s total often helps on its own.';
+
+  @override
+  String get tipAlcoholLess8 =>
+      'Notice when you drink out of habit, like after work, and plan something else for that moment.';
+
+  @override
+  String get tipAlcoholLess9 =>
+      'Lower-strength drinks help too: check the % on the label.';
+
+  @override
+  String get tipAlcoholLess10 =>
+      'It\'s fine to say \"no thanks\". You don\'t have to explain.';
+
+  @override
+  String get tipAlcoholStop1 =>
+      'Before you start: if you have been drinking heavily, a doctor can help you stop safely.';
+
+  @override
+  String get tipAlcoholStop2 =>
+      'Tell someone you trust that you\'re stopping. Support makes it easier.';
+
+  @override
+  String get tipAlcoholStop3 =>
+      'Clear alcohol out of your home, so it\'s not the easy option.';
+
+  @override
+  String get tipAlcoholStop4 =>
+      'Have a favourite alcohol-free drink ready for the moments you\'d usually drink.';
+
+  @override
+  String get tipAlcoholStop5 =>
+      'Cravings usually pass after a while. A walk or a glass of water can help you ride them out.';
+
+  @override
+  String get tipAlcoholStop6 =>
+      'Think about which situations make you want to drink, and plan how to handle them.';
+
+  @override
+  String get tipAlcoholStop7 =>
+      'Count your alcohol-free days. Every one of them is progress.';
+
+  @override
+  String get tipAlcoholStop8 =>
+      'A slip doesn\'t undo your progress. Just start again the next day.';
+
+  @override
+  String get tipAlcoholStop9 =>
+      'Many people notice better sleep and more energy after a few weeks. Watch out for it.';
+
+  @override
+  String get tipAlcoholStop10 =>
+      'You don\'t have to do it alone: \"Get help\" lists support services.';
+
+  @override
+  String get tipSugarLess1 =>
+      'Swap one soft drink a day for water or sparkling water.';
+
+  @override
+  String get tipSugarLess2 =>
+      'Unsweetened tea, hot or iced, is a good alternative to sweet drinks.';
+
+  @override
+  String get tipSugarLess3 =>
+      'Dilute fruit juice with water, half and half to start.';
+
+  @override
+  String get tipSugarLess4 =>
+      'Add lemon, mint or cucumber to your water for taste without sugar.';
+
+  @override
+  String get tipSugarLess5 =>
+      'Check labels: many drinks contain more sugar than you\'d expect.';
+
+  @override
+  String get tipSugarLess6 =>
+      'Pick the smaller size when you buy a sweet drink.';
+
+  @override
+  String get tipSugarLess7 =>
+      'Take a little less sugar in your coffee or tea. Your taste adjusts within a few weeks.';
+
+  @override
+  String get tipSugarLess8 =>
+      'Carry a bottle of water, so a sweet drink is not the only thing at hand.';
+
+  @override
+  String get tipSugarLess9 =>
+      'Smoothies and \"healthy\" drinks can be very sugary too. Check the grams.';
+
+  @override
+  String get tipSugarLess10 =>
+      'Log your sweet drinks here to see where most of your sugar comes from.';
+
+  @override
+  String get tipSugarStop1 =>
+      'Pick your replacement: sparkling water, unsweetened tea or water with fruit.';
+
+  @override
+  String get tipSugarStop2 =>
+      'Don\'t keep sweet drinks at home, so water is the easy choice.';
+
+  @override
+  String get tipSugarStop3 =>
+      'The craving for sweet drinks often fades after a couple of weeks.';
+
+  @override
+  String get tipSugarStop4 =>
+      'Sweetened coffee drinks count too. Try yours without syrup or sugar.';
+
+  @override
+  String get tipSugarStop5 =>
+      'Miss the fizz? Sparkling water with a slice of lime comes close.';
+
+  @override
+  String get tipSugarStop6 =>
+      'For some people, diet drinks are a useful step on the way.';
+
+  @override
+  String get tipSugarStop7 =>
+      'When you feel like something sweet, have a glass of water first.';
+
+  @override
+  String get tipSugarStop8 =>
+      'Tell friends and family, so they can offer you something else.';
+
+  @override
+  String get tipSugarStop9 =>
+      'Plan ahead for places where sweet drinks are everywhere, like parties.';
+
+  @override
+  String get tipSugarStop10 =>
+      'Every day without sweet drinks counts. Keep going.';
+
+  @override
+  String get tipCoffeeLess1 =>
+      'Cut down gradually, about one cup less every few days, to avoid headaches.';
+
+  @override
+  String get tipCoffeeLess2 => 'Try half-caf: mix regular and decaf.';
+
+  @override
+  String get tipCoffeeLess3 =>
+      'No coffee after early afternoon helps you sleep better.';
+
+  @override
+  String get tipCoffeeLess4 => 'Choose a small cup instead of a large one.';
+
+  @override
+  String get tipCoffeeLess5 =>
+      'Drink a glass of water before your coffee. Thirst can feel like tiredness.';
+
+  @override
+  String get tipCoffeeLess6 => 'Make your second or third cup a decaf.';
+
+  @override
+  String get tipCoffeeLess7 => 'Swap one coffee a day for a herbal tea.';
+
+  @override
+  String get tipCoffeeLess8 =>
+      'A short walk or some fresh air can wake you up too.';
+
+  @override
+  String get tipCoffeeLess9 =>
+      'Energy drinks, cola and black or green tea contain caffeine too.';
+
+  @override
+  String get tipCoffeeLess10 =>
+      'Notice which cups you really enjoy, and keep those.';
+
+  @override
+  String get tipCoffeeStop1 =>
+      'Stop gradually rather than all at once: stopping suddenly often causes headaches for a few days.';
+
+  @override
+  String get tipCoffeeStop2 => 'Replace one cup at a time with decaf.';
+
+  @override
+  String get tipCoffeeStop3 =>
+      'Headaches and tiredness from cutting out caffeine usually ease within about a week.';
+
+  @override
+  String get tipCoffeeStop4 =>
+      'Drink enough water while you cut down. It can help with headaches.';
+
+  @override
+  String get tipCoffeeStop5 =>
+      'Keep a warm drink for your coffee moments: herbal tea, rooibos or warm milk.';
+
+  @override
+  String get tipCoffeeStop6 =>
+      'Go to bed a little earlier during the first weeks.';
+
+  @override
+  String get tipCoffeeStop7 =>
+      'Watch out for caffeine in tea, cola, energy drinks and chocolate.';
+
+  @override
+  String get tipCoffeeStop8 =>
+      'Keep your coffee ritual and change what\'s in the cup: decaf tastes much the same.';
+
+  @override
+  String get tipCoffeeStop9 =>
+      'Daylight and a little movement in the morning help you wake up without coffee.';
+
+  @override
+  String get tipCoffeeStop10 =>
+      'Many people notice they sleep better after a few weeks without caffeine.';
 }

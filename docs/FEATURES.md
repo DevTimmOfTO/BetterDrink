@@ -93,8 +93,10 @@ once today's logged drinks alone cross it — not medical advice, just a nudge. 
   again if it was left halfway), **What's new** once after updating from 1.3, **Welcome back**
   after 30+ days without opening the app, or nothing. Settings › "Show introduction again" opens
   the full introduction as a full-screen route.
-- Six steps in a `PageView` that only the buttons move: Welcome, Look, Daily goal, Reminders,
-  Permissions, Done. Skip is always there and keeps whatever is already saved.
+- Seven steps in a `PageView` that only the buttons move: Welcome, Look, Daily goal, Habits,
+  Reminders, Permissions, Done. Skip is always there and keeps whatever is already saved.
+- **Habits** uses the shared `HabitsPicker` (see "Habits and tip cards" below); "What's new" offers
+  it too, after Reminders.
 - **Look** applies immediately through `themeProvider` (style previews drawn with
   `AppTheme.build`, plus the shared `AppearanceOptions` widget from Settings › Appearance), so the
   rest of the flow already uses it.
@@ -112,6 +114,25 @@ once today's logged drinks alone cross it — not medical advice, just a nudge. 
   `main()`), and the current schedule with "Change" leading to Reminders and Done.
 - In both short flows the Permissions step is skipped when nothing is missing, and there are no
   page dots.
+
+## Habits and tip cards
+
+**Files:** `lib/widgets/habits_picker.dart`, `lib/widgets/habit_tip_card.dart`,
+`lib/providers/habits_provider.dart`, `lib/services/habits_service.dart`, pure rules in
+`lib/services/habit_tips.dart`.
+
+- For alcohol, sugary drinks and coffee the user answers No / Drink less / Stop, in the
+  introduction or in Settings › Habits. Saved immediately (`habitsProvider`). "Stop" shows a
+  safety note under alcohol (talk to a doctor before stopping if you drink a lot every day) and
+  coffee (stop gradually).
+- Any answer but No shows a `HabitTipCard` on the tab where that drink is tracked: alcohol on
+  Alcohol, sugar on Sugar, coffee on Hydration. One tip a day from the list for that drink and
+  answer (10 each, localized), in order from the day the answer was chosen (`tipIndexFor`), so
+  the alcohol "Stop" list starts with its safety tip. The close button hides the card until
+  tomorrow. A new answer restarts the list.
+- The alcohol "Stop" card always carries the safety line and a "Get help" button that opens the
+  existing `showAlcoholHelpSheet`. Tips are supportive and informational only, not medical advice.
+- `BetterDrinkApp` reloads `habitsProvider` on resume, so a new day brings the next tip.
 
 ## Settings
 

@@ -13,6 +13,7 @@ import '../services/health_connect_service.dart';
 import 'onboarding_screen.dart';
 import '../widgets/appearance_options.dart';
 import '../widgets/days_off_section.dart';
+import '../widgets/habits_picker.dart';
 import '../widgets/permission_widgets.dart';
 import '../widgets/reminder_schedule_editor.dart';
 
@@ -296,6 +297,18 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               icon: Icons.palette_rounded,
               title: loc.appearanceTitle,
               children: const [AppearanceOptions()],
+            ),
+            const SizedBox(height: 16),
+            _SettingsSection(
+              icon: Icons.lightbulb_rounded,
+              title: loc.habitsTitle,
+              children: [
+                Text(
+                  loc.habitsDescription,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+                const HabitsPicker(),
+              ],
             ),
             const SizedBox(height: 16),
             _SettingsSection(

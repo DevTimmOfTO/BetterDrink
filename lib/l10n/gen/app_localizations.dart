@@ -2011,6 +2011,492 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Change'**
   String get onboardingChangeSchedule;
+
+  /// No description provided for @habitsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits'**
+  String get habitsTitle;
+
+  /// No description provided for @habitsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick what you\'d like to cut down on. Each choice shows a tip of the day on that drink\'s tab.'**
+  String get habitsDescription;
+
+  /// No description provided for @habitDrinkAlcohol.
+  ///
+  /// In en, this message translates to:
+  /// **'Alcohol'**
+  String get habitDrinkAlcohol;
+
+  /// No description provided for @habitDrinkSugar.
+  ///
+  /// In en, this message translates to:
+  /// **'Sugary drinks'**
+  String get habitDrinkSugar;
+
+  /// No description provided for @habitDrinkCoffee.
+  ///
+  /// In en, this message translates to:
+  /// **'Coffee'**
+  String get habitDrinkCoffee;
+
+  /// No description provided for @habitGoalNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get habitGoalNone;
+
+  /// No description provided for @habitGoalLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Drink less'**
+  String get habitGoalLess;
+
+  /// No description provided for @habitGoalStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get habitGoalStop;
+
+  /// No description provided for @habitAlcoholStopWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'If you drink a lot every day, talk to a doctor before stopping. Stopping suddenly can be dangerous.'**
+  String get habitAlcoholStopWarning;
+
+  /// No description provided for @habitCoffeeStopNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Best done gradually: stopping all at once often causes headaches.'**
+  String get habitCoffeeStopNote;
+
+  /// No description provided for @onboardingHabitsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything you\'d like to cut down on?'**
+  String get onboardingHabitsTitle;
+
+  /// No description provided for @onboardingHabitsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. You\'ll get a tip of the day on the matching tab.'**
+  String get onboardingHabitsSubtitle;
+
+  /// No description provided for @onboardingHabitsFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Supportive tips, not medical advice. Change this any time in Settings › Habits.'**
+  String get onboardingHabitsFooter;
+
+  /// No description provided for @onboardingSummaryHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'Cutting down'**
+  String get onboardingSummaryHabits;
+
+  /// No description provided for @habitSummaryItem.
+  ///
+  /// In en, this message translates to:
+  /// **'{drink}: {goal}'**
+  String habitSummaryItem(String drink, String goal);
+
+  /// No description provided for @habitSummaryNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing'**
+  String get habitSummaryNone;
+
+  /// No description provided for @tipOfTheDayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip of the day'**
+  String get tipOfTheDayTitle;
+
+  /// No description provided for @tipHideToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide for today'**
+  String get tipHideToday;
+
+  /// No description provided for @tipGetHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Get help'**
+  String get tipGetHelp;
+
+  /// No description provided for @onboardingWhatsNewTipsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tips for cutting down'**
+  String get onboardingWhatsNewTipsTitle;
+
+  /// No description provided for @onboardingWhatsNewTipsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: a tip a day for alcohol, sugary drinks or coffee.'**
+  String get onboardingWhatsNewTipsBody;
+
+  /// No description provided for @tipAlcoholLess1.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan a few drink-free days each week and mark them in your calendar.'**
+  String get tipAlcoholLess1;
+
+  /// No description provided for @tipAlcoholLess2.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a glass of water between alcoholic drinks.'**
+  String get tipAlcoholLess2;
+
+  /// No description provided for @tipAlcoholLess3.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose smaller glasses or bottles. A small beer instead of a large one adds up.'**
+  String get tipAlcoholLess3;
+
+  /// No description provided for @tipAlcoholLess4.
+  ///
+  /// In en, this message translates to:
+  /// **'Decide before you go out how many drinks you\'ll have, and stick to it.'**
+  String get tipAlcoholLess4;
+
+  /// No description provided for @tipAlcoholLess5.
+  ///
+  /// In en, this message translates to:
+  /// **'Try an alcohol-free beer, wine or mocktail for your next round.'**
+  String get tipAlcoholLess5;
+
+  /// No description provided for @tipAlcoholLess6.
+  ///
+  /// In en, this message translates to:
+  /// **'Eat before and while you drink, and sip slowly.'**
+  String get tipAlcoholLess6;
+
+  /// No description provided for @tipAlcoholLess7.
+  ///
+  /// In en, this message translates to:
+  /// **'Log every drink here. Seeing the week\'s total often helps on its own.'**
+  String get tipAlcoholLess7;
+
+  /// No description provided for @tipAlcoholLess8.
+  ///
+  /// In en, this message translates to:
+  /// **'Notice when you drink out of habit, like after work, and plan something else for that moment.'**
+  String get tipAlcoholLess8;
+
+  /// No description provided for @tipAlcoholLess9.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower-strength drinks help too: check the % on the label.'**
+  String get tipAlcoholLess9;
+
+  /// No description provided for @tipAlcoholLess10.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s fine to say \"no thanks\". You don\'t have to explain.'**
+  String get tipAlcoholLess10;
+
+  /// No description provided for @tipAlcoholStop1.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you start: if you have been drinking heavily, a doctor can help you stop safely.'**
+  String get tipAlcoholStop1;
+
+  /// No description provided for @tipAlcoholStop2.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell someone you trust that you\'re stopping. Support makes it easier.'**
+  String get tipAlcoholStop2;
+
+  /// No description provided for @tipAlcoholStop3.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear alcohol out of your home, so it\'s not the easy option.'**
+  String get tipAlcoholStop3;
+
+  /// No description provided for @tipAlcoholStop4.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a favourite alcohol-free drink ready for the moments you\'d usually drink.'**
+  String get tipAlcoholStop4;
+
+  /// No description provided for @tipAlcoholStop5.
+  ///
+  /// In en, this message translates to:
+  /// **'Cravings usually pass after a while. A walk or a glass of water can help you ride them out.'**
+  String get tipAlcoholStop5;
+
+  /// No description provided for @tipAlcoholStop6.
+  ///
+  /// In en, this message translates to:
+  /// **'Think about which situations make you want to drink, and plan how to handle them.'**
+  String get tipAlcoholStop6;
+
+  /// No description provided for @tipAlcoholStop7.
+  ///
+  /// In en, this message translates to:
+  /// **'Count your alcohol-free days. Every one of them is progress.'**
+  String get tipAlcoholStop7;
+
+  /// No description provided for @tipAlcoholStop8.
+  ///
+  /// In en, this message translates to:
+  /// **'A slip doesn\'t undo your progress. Just start again the next day.'**
+  String get tipAlcoholStop8;
+
+  /// No description provided for @tipAlcoholStop9.
+  ///
+  /// In en, this message translates to:
+  /// **'Many people notice better sleep and more energy after a few weeks. Watch out for it.'**
+  String get tipAlcoholStop9;
+
+  /// No description provided for @tipAlcoholStop10.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have to do it alone: \"Get help\" lists support services.'**
+  String get tipAlcoholStop10;
+
+  /// No description provided for @tipSugarLess1.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap one soft drink a day for water or sparkling water.'**
+  String get tipSugarLess1;
+
+  /// No description provided for @tipSugarLess2.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsweetened tea, hot or iced, is a good alternative to sweet drinks.'**
+  String get tipSugarLess2;
+
+  /// No description provided for @tipSugarLess3.
+  ///
+  /// In en, this message translates to:
+  /// **'Dilute fruit juice with water, half and half to start.'**
+  String get tipSugarLess3;
+
+  /// No description provided for @tipSugarLess4.
+  ///
+  /// In en, this message translates to:
+  /// **'Add lemon, mint or cucumber to your water for taste without sugar.'**
+  String get tipSugarLess4;
+
+  /// No description provided for @tipSugarLess5.
+  ///
+  /// In en, this message translates to:
+  /// **'Check labels: many drinks contain more sugar than you\'d expect.'**
+  String get tipSugarLess5;
+
+  /// No description provided for @tipSugarLess6.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the smaller size when you buy a sweet drink.'**
+  String get tipSugarLess6;
+
+  /// No description provided for @tipSugarLess7.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a little less sugar in your coffee or tea. Your taste adjusts within a few weeks.'**
+  String get tipSugarLess7;
+
+  /// No description provided for @tipSugarLess8.
+  ///
+  /// In en, this message translates to:
+  /// **'Carry a bottle of water, so a sweet drink is not the only thing at hand.'**
+  String get tipSugarLess8;
+
+  /// No description provided for @tipSugarLess9.
+  ///
+  /// In en, this message translates to:
+  /// **'Smoothies and \"healthy\" drinks can be very sugary too. Check the grams.'**
+  String get tipSugarLess9;
+
+  /// No description provided for @tipSugarLess10.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your sweet drinks here to see where most of your sugar comes from.'**
+  String get tipSugarLess10;
+
+  /// No description provided for @tipSugarStop1.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your replacement: sparkling water, unsweetened tea or water with fruit.'**
+  String get tipSugarStop1;
+
+  /// No description provided for @tipSugarStop2.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t keep sweet drinks at home, so water is the easy choice.'**
+  String get tipSugarStop2;
+
+  /// No description provided for @tipSugarStop3.
+  ///
+  /// In en, this message translates to:
+  /// **'The craving for sweet drinks often fades after a couple of weeks.'**
+  String get tipSugarStop3;
+
+  /// No description provided for @tipSugarStop4.
+  ///
+  /// In en, this message translates to:
+  /// **'Sweetened coffee drinks count too. Try yours without syrup or sugar.'**
+  String get tipSugarStop4;
+
+  /// No description provided for @tipSugarStop5.
+  ///
+  /// In en, this message translates to:
+  /// **'Miss the fizz? Sparkling water with a slice of lime comes close.'**
+  String get tipSugarStop5;
+
+  /// No description provided for @tipSugarStop6.
+  ///
+  /// In en, this message translates to:
+  /// **'For some people, diet drinks are a useful step on the way.'**
+  String get tipSugarStop6;
+
+  /// No description provided for @tipSugarStop7.
+  ///
+  /// In en, this message translates to:
+  /// **'When you feel like something sweet, have a glass of water first.'**
+  String get tipSugarStop7;
+
+  /// No description provided for @tipSugarStop8.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell friends and family, so they can offer you something else.'**
+  String get tipSugarStop8;
+
+  /// No description provided for @tipSugarStop9.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan ahead for places where sweet drinks are everywhere, like parties.'**
+  String get tipSugarStop9;
+
+  /// No description provided for @tipSugarStop10.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day without sweet drinks counts. Keep going.'**
+  String get tipSugarStop10;
+
+  /// No description provided for @tipCoffeeLess1.
+  ///
+  /// In en, this message translates to:
+  /// **'Cut down gradually, about one cup less every few days, to avoid headaches.'**
+  String get tipCoffeeLess1;
+
+  /// No description provided for @tipCoffeeLess2.
+  ///
+  /// In en, this message translates to:
+  /// **'Try half-caf: mix regular and decaf.'**
+  String get tipCoffeeLess2;
+
+  /// No description provided for @tipCoffeeLess3.
+  ///
+  /// In en, this message translates to:
+  /// **'No coffee after early afternoon helps you sleep better.'**
+  String get tipCoffeeLess3;
+
+  /// No description provided for @tipCoffeeLess4.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a small cup instead of a large one.'**
+  String get tipCoffeeLess4;
+
+  /// No description provided for @tipCoffeeLess5.
+  ///
+  /// In en, this message translates to:
+  /// **'Drink a glass of water before your coffee. Thirst can feel like tiredness.'**
+  String get tipCoffeeLess5;
+
+  /// No description provided for @tipCoffeeLess6.
+  ///
+  /// In en, this message translates to:
+  /// **'Make your second or third cup a decaf.'**
+  String get tipCoffeeLess6;
+
+  /// No description provided for @tipCoffeeLess7.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap one coffee a day for a herbal tea.'**
+  String get tipCoffeeLess7;
+
+  /// No description provided for @tipCoffeeLess8.
+  ///
+  /// In en, this message translates to:
+  /// **'A short walk or some fresh air can wake you up too.'**
+  String get tipCoffeeLess8;
+
+  /// No description provided for @tipCoffeeLess9.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy drinks, cola and black or green tea contain caffeine too.'**
+  String get tipCoffeeLess9;
+
+  /// No description provided for @tipCoffeeLess10.
+  ///
+  /// In en, this message translates to:
+  /// **'Notice which cups you really enjoy, and keep those.'**
+  String get tipCoffeeLess10;
+
+  /// No description provided for @tipCoffeeStop1.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop gradually rather than all at once: stopping suddenly often causes headaches for a few days.'**
+  String get tipCoffeeStop1;
+
+  /// No description provided for @tipCoffeeStop2.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace one cup at a time with decaf.'**
+  String get tipCoffeeStop2;
+
+  /// No description provided for @tipCoffeeStop3.
+  ///
+  /// In en, this message translates to:
+  /// **'Headaches and tiredness from cutting out caffeine usually ease within about a week.'**
+  String get tipCoffeeStop3;
+
+  /// No description provided for @tipCoffeeStop4.
+  ///
+  /// In en, this message translates to:
+  /// **'Drink enough water while you cut down. It can help with headaches.'**
+  String get tipCoffeeStop4;
+
+  /// No description provided for @tipCoffeeStop5.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep a warm drink for your coffee moments: herbal tea, rooibos or warm milk.'**
+  String get tipCoffeeStop5;
+
+  /// No description provided for @tipCoffeeStop6.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to bed a little earlier during the first weeks.'**
+  String get tipCoffeeStop6;
+
+  /// No description provided for @tipCoffeeStop7.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch out for caffeine in tea, cola, energy drinks and chocolate.'**
+  String get tipCoffeeStop7;
+
+  /// No description provided for @tipCoffeeStop8.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your coffee ritual and change what\'s in the cup: decaf tastes much the same.'**
+  String get tipCoffeeStop8;
+
+  /// No description provided for @tipCoffeeStop9.
+  ///
+  /// In en, this message translates to:
+  /// **'Daylight and a little movement in the morning help you wake up without coffee.'**
+  String get tipCoffeeStop9;
+
+  /// No description provided for @tipCoffeeStop10.
+  ///
+  /// In en, this message translates to:
+  /// **'Many people notice they sleep better after a few weeks without caffeine.'**
+  String get tipCoffeeStop10;
 }
 
 class _AppLocalizationsDelegate

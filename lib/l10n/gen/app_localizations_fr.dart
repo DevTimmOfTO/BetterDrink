@@ -1135,4 +1135,313 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get onboardingChangeSchedule => 'Modifier';
+
+  @override
+  String get habitsTitle => 'Habitudes';
+
+  @override
+  String get habitsDescription =>
+      'Choisissez ce que vous aimeriez réduire. Chaque choix affiche un conseil du jour dans l\'onglet de la boisson.';
+
+  @override
+  String get habitDrinkAlcohol => 'Alcool';
+
+  @override
+  String get habitDrinkSugar => 'Boissons sucrées';
+
+  @override
+  String get habitDrinkCoffee => 'Café';
+
+  @override
+  String get habitGoalNone => 'Non';
+
+  @override
+  String get habitGoalLess => 'Moins';
+
+  @override
+  String get habitGoalStop => 'Arrêter';
+
+  @override
+  String get habitAlcoholStopWarning =>
+      'Si vous buvez beaucoup chaque jour, parlez-en à un médecin avant d\'arrêter. Arrêter brutalement peut être dangereux.';
+
+  @override
+  String get habitCoffeeStopNote =>
+      'Mieux vaut y aller progressivement : arrêter d\'un coup provoque souvent des maux de tête.';
+
+  @override
+  String get onboardingHabitsTitle => 'Envie de réduire quelque chose ?';
+
+  @override
+  String get onboardingHabitsSubtitle =>
+      'Facultatif. Vous recevrez un conseil du jour dans l\'onglet correspondant.';
+
+  @override
+  String get onboardingHabitsFooter =>
+      'Des conseils bienveillants, pas un avis médical. Modifiable à tout moment dans Réglages › Habitudes.';
+
+  @override
+  String get onboardingSummaryHabits => 'À réduire';
+
+  @override
+  String habitSummaryItem(String drink, String goal) {
+    return '$drink : $goal';
+  }
+
+  @override
+  String get habitSummaryNone => 'Rien';
+
+  @override
+  String get tipOfTheDayTitle => 'Conseil du jour';
+
+  @override
+  String get tipHideToday => 'Masquer pour aujourd\'hui';
+
+  @override
+  String get tipGetHelp => 'Trouver de l\'aide';
+
+  @override
+  String get onboardingWhatsNewTipsTitle => 'Des conseils pour réduire';
+
+  @override
+  String get onboardingWhatsNewTipsBody =>
+      'Facultatif : un conseil par jour pour l\'alcool, les boissons sucrées ou le café.';
+
+  @override
+  String get tipAlcoholLess1 =>
+      'Prévoyez quelques jours sans alcool chaque semaine et notez-les dans votre agenda.';
+
+  @override
+  String get tipAlcoholLess2 =>
+      'Buvez un verre d\'eau entre deux boissons alcoolisées.';
+
+  @override
+  String get tipAlcoholLess3 =>
+      'Choisissez des verres ou des bouteilles plus petits. Un demi plutôt qu\'une pinte, ça compte.';
+
+  @override
+  String get tipAlcoholLess4 =>
+      'Décidez avant de sortir combien de verres vous prendrez, et tenez-vous-y.';
+
+  @override
+  String get tipAlcoholLess5 =>
+      'Essayez une bière, un vin sans alcool ou un mocktail pour la prochaine tournée.';
+
+  @override
+  String get tipAlcoholLess6 =>
+      'Mangez avant et pendant que vous buvez, et buvez lentement.';
+
+  @override
+  String get tipAlcoholLess7 =>
+      'Notez chaque verre ici. Voir le total de la semaine aide souvent à lui seul.';
+
+  @override
+  String get tipAlcoholLess8 =>
+      'Repérez quand vous buvez par habitude, par exemple après le travail, et prévoyez autre chose pour ce moment-là.';
+
+  @override
+  String get tipAlcoholLess9 =>
+      'Les boissons moins fortes aident aussi : regardez le % sur l\'étiquette.';
+
+  @override
+  String get tipAlcoholLess10 =>
+      'Vous pouvez simplement dire « non merci ». Pas besoin de vous justifier.';
+
+  @override
+  String get tipAlcoholStop1 =>
+      'Avant de commencer : si vous avez beaucoup bu, un médecin peut vous aider à arrêter en toute sécurité.';
+
+  @override
+  String get tipAlcoholStop2 =>
+      'Dites à une personne de confiance que vous arrêtez. Être soutenu rend les choses plus faciles.';
+
+  @override
+  String get tipAlcoholStop3 =>
+      'Retirez l\'alcool de chez vous, pour qu\'il ne soit pas l\'option la plus simple.';
+
+  @override
+  String get tipAlcoholStop4 =>
+      'Gardez une boisson sans alcool que vous aimez pour les moments où vous buviez d\'habitude.';
+
+  @override
+  String get tipAlcoholStop5 =>
+      'L\'envie passe généralement au bout d\'un moment. Une promenade ou un verre d\'eau aident à tenir.';
+
+  @override
+  String get tipAlcoholStop6 =>
+      'Réfléchissez aux situations qui vous donnent envie de boire, et préparez votre façon d\'y faire face.';
+
+  @override
+  String get tipAlcoholStop7 =>
+      'Comptez vos jours sans alcool. Chacun est un progrès.';
+
+  @override
+  String get tipAlcoholStop8 =>
+      'Un écart n\'efface pas vos progrès. Recommencez simplement le lendemain.';
+
+  @override
+  String get tipAlcoholStop9 =>
+      'Beaucoup de gens remarquent un meilleur sommeil et plus d\'énergie après quelques semaines. Soyez-y attentif.';
+
+  @override
+  String get tipAlcoholStop10 =>
+      'Vous n\'êtes pas obligé de le faire seul : « Trouver de l\'aide » liste des services de soutien.';
+
+  @override
+  String get tipSugarLess1 =>
+      'Remplacez une boisson gazeuse par jour par de l\'eau plate ou gazeuse.';
+
+  @override
+  String get tipSugarLess2 =>
+      'Le thé non sucré, chaud ou glacé, est une bonne alternative aux boissons sucrées.';
+
+  @override
+  String get tipSugarLess3 =>
+      'Coupez le jus de fruits avec de l\'eau, moitié-moitié pour commencer.';
+
+  @override
+  String get tipSugarLess4 =>
+      'Ajoutez du citron, de la menthe ou du concombre à votre eau : du goût sans sucre.';
+
+  @override
+  String get tipSugarLess5 =>
+      'Lisez les étiquettes : beaucoup de boissons contiennent plus de sucre qu\'on ne le pense.';
+
+  @override
+  String get tipSugarLess6 =>
+      'Prenez le petit format quand vous achetez une boisson sucrée.';
+
+  @override
+  String get tipSugarLess7 =>
+      'Mettez un peu moins de sucre dans votre café ou votre thé. Le goût s\'habitue en quelques semaines.';
+
+  @override
+  String get tipSugarLess8 =>
+      'Ayez une bouteille d\'eau sur vous, pour ne pas avoir qu\'une boisson sucrée sous la main.';
+
+  @override
+  String get tipSugarLess9 =>
+      'Les smoothies et les boissons « santé » peuvent aussi être très sucrés. Regardez les grammes.';
+
+  @override
+  String get tipSugarLess10 =>
+      'Notez vos boissons sucrées ici pour voir d\'où vient la plus grande partie du sucre.';
+
+  @override
+  String get tipSugarStop1 =>
+      'Choisissez votre remplaçant : eau gazeuse, thé non sucré ou eau aux fruits.';
+
+  @override
+  String get tipSugarStop2 =>
+      'Ne gardez pas de boissons sucrées chez vous : l\'eau devient le choix facile.';
+
+  @override
+  String get tipSugarStop3 =>
+      'L\'envie de boissons sucrées diminue souvent après quelques semaines.';
+
+  @override
+  String get tipSugarStop4 =>
+      'Les boissons au café sucrées comptent aussi. Essayez la vôtre sans sirop ni sucre.';
+
+  @override
+  String get tipSugarStop5 =>
+      'Les bulles vous manquent ? Une eau gazeuse avec une rondelle de citron vert s\'en rapproche.';
+
+  @override
+  String get tipSugarStop6 =>
+      'Pour certains, les boissons light sont une étape utile.';
+
+  @override
+  String get tipSugarStop7 =>
+      'Quand vous avez envie de sucré, buvez d\'abord un verre d\'eau.';
+
+  @override
+  String get tipSugarStop8 =>
+      'Parlez-en à vos amis et à votre famille, pour qu\'ils vous proposent autre chose.';
+
+  @override
+  String get tipSugarStop9 =>
+      'Anticipez les endroits où les boissons sucrées sont partout, comme les fêtes.';
+
+  @override
+  String get tipSugarStop10 =>
+      'Chaque jour sans boisson sucrée compte. Continuez.';
+
+  @override
+  String get tipCoffeeLess1 =>
+      'Réduisez progressivement, environ une tasse de moins tous les quelques jours, pour éviter les maux de tête.';
+
+  @override
+  String get tipCoffeeLess2 =>
+      'Essayez le moitié-moitié : café normal mélangé à du décaféiné.';
+
+  @override
+  String get tipCoffeeLess3 =>
+      'Pas de café après le début de l\'après-midi, pour mieux dormir.';
+
+  @override
+  String get tipCoffeeLess4 => 'Prenez une petite tasse plutôt qu\'une grande.';
+
+  @override
+  String get tipCoffeeLess5 =>
+      'Buvez un verre d\'eau avant votre café. La soif peut ressembler à de la fatigue.';
+
+  @override
+  String get tipCoffeeLess6 =>
+      'Faites de la deuxième ou troisième tasse un décaféiné.';
+
+  @override
+  String get tipCoffeeLess7 => 'Remplacez un café par jour par une tisane.';
+
+  @override
+  String get tipCoffeeLess8 =>
+      'Une courte marche ou un peu d\'air frais réveillent aussi.';
+
+  @override
+  String get tipCoffeeLess9 =>
+      'Les boissons énergisantes, le cola et le thé noir ou vert contiennent aussi de la caféine.';
+
+  @override
+  String get tipCoffeeLess10 =>
+      'Repérez les tasses que vous appréciez vraiment, et gardez celles-là.';
+
+  @override
+  String get tipCoffeeStop1 =>
+      'Arrêtez progressivement plutôt que d\'un coup : un arrêt brutal provoque souvent quelques jours de maux de tête.';
+
+  @override
+  String get tipCoffeeStop2 =>
+      'Remplacez une tasse à la fois par du décaféiné.';
+
+  @override
+  String get tipCoffeeStop3 =>
+      'Les maux de tête et la fatigue liés à l\'arrêt de la caféine passent généralement en une semaine environ.';
+
+  @override
+  String get tipCoffeeStop4 =>
+      'Buvez assez d\'eau pendant que vous réduisez. Cela peut aider contre les maux de tête.';
+
+  @override
+  String get tipCoffeeStop5 =>
+      'Gardez une boisson chaude pour vos moments café : tisane, rooibos ou lait chaud.';
+
+  @override
+  String get tipCoffeeStop6 =>
+      'Couchez-vous un peu plus tôt pendant les premières semaines.';
+
+  @override
+  String get tipCoffeeStop7 =>
+      'Attention à la caféine dans le thé, le cola, les boissons énergisantes et le chocolat.';
+
+  @override
+  String get tipCoffeeStop8 =>
+      'Gardez votre rituel du café et changez seulement le contenu de la tasse : le décaféiné a presque le même goût.';
+
+  @override
+  String get tipCoffeeStop9 =>
+      'La lumière du jour et un peu de mouvement le matin aident à se réveiller sans café.';
+
+  @override
+  String get tipCoffeeStop10 =>
+      'Beaucoup de gens remarquent qu\'ils dorment mieux après quelques semaines sans caféine.';
 }

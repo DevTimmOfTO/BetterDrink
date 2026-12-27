@@ -4,12 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../l10n/gen/app_localizations.dart';
+import '../models/habits.dart';
 import '../providers/sugar_history_provider.dart';
 import '../providers/sugar_provider.dart';
 import '../services/history_aggregator.dart';
 import '../services/sugar_calculator.dart';
 import '../services/date_key.dart';
 import '../theme/app_theme.dart';
+import '../widgets/habit_tip_card.dart';
 import '../widgets/history_chart.dart';
 import '../widgets/sugar_history_list.dart';
 import '../widgets/sugar_preset_grid.dart';
@@ -76,6 +78,7 @@ class _SugarScreenState extends ConsumerState<SugarScreen> {
               const _SugarLimitBanner(),
             ],
             const SizedBox(height: 28),
+            const HabitTipCard(drink: HabitDrink.sugar, bottomGap: 28),
             Text(loc.logASugarDrink, style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 12),
             SugarPresetGrid(
