@@ -326,9 +326,10 @@ DATA_PERSISTENCE.md. Tip selection (which tip on which day) is a pure function w
   answers save, the Done summary lists them, the coffee and alcohol cards show the right first
   tip, Get help opens the sheet, hiding lasts the day, and a change in Settings shows the sugar
   card right away.
-- **5f. Release 1.4:** version `1.4.0+13`, release notes, translations, testing on Android 14+
-  (permissions, Do Not Disturb, hibernation via the adb commands in the hibernation docs), build
-  with `scripts/build_release.sh`, releases on Codeberg and GitHub.
+- **5f. Release 1.4:** **released** as `1.4.0+13` (built with `scripts/build_release.sh`, releases
+  on Codeberg and GitHub). **Still open:** testing on Android 14+ (permissions, the inexact-alarm
+  fallback, Do Not Disturb, hibernation via the adb commands in the hibernation docs) was skipped
+  for this release; only the Android 10 emulator was used. Do it before 1.4.1.
 
 ## Open decisions
 
