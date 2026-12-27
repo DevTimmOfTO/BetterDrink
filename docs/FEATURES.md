@@ -7,6 +7,8 @@ files it pulls in. Read [ARCHITECTURE.md](ARCHITECTURE.md) first for the general
 
 **Entry point:** `lib/screens/home_screen.dart`
 
+- `RemindersBlockedBanner` (`lib/widgets/permission_widgets.dart`) sits on top while notifications
+  are off (`permissionsProvider`), with a Fix button that asks for them.
 - A depleting `CountdownRing` (`lib/widgets/countdown_ring.dart`) counts down to the next reminder,
   backed by `hydrationProvider` → `NotificationService.ensureScheduled()`.
 - Logging a drink (`BeverageQuickAdd` widget, presets from `lib/data/beverage_servings.dart`) goes
@@ -82,12 +84,81 @@ once today's logged drinks alone cross it — not medical advice, just a nudge. 
   a point-in-time export/import, not a live sync. `decodeStreakCode` never throws on malformed
   input (returns `null`) so a mistyped/garbled code fails softly in the UI instead of crashing.
 
+## Introduction (onboarding)
+
+**Entry point:** `lib/screens/onboarding_screen.dart`
+
+- `main()` asks `OnboardingService.start()` which flow to show in place of `RootShell` (pure rule
+  `decideOnboarding` in `onboarding_rules.dart`): the full introduction on the first start (and
+  again if it was left halfway), **What's new** once after updating from 1.3, **Welcome back**
+  after 30+ days without opening the app, or nothing. Settings › "Show introduction again" opens
+  the full introduction as a full-screen route.
+- Seven steps in a `PageView` that only the buttons move: Welcome, Look, Daily goal, Habits,
+  Reminders, Permissions, Done. Skip is always there and keeps whatever is already saved.
+- **Habits** uses the shared `HabitsPicker` (see "Habits and tip cards" below); "What's new" offers
+  it too, after Reminders.
+- **Look** applies immediately through `themeProvider` (style previews drawn with
+  `AppTheme.build`, plus the shared `AppearanceOptions` widget from Settings › Appearance), so the
+  rest of the flow already uses it.
+- **Daily goal** and **Reminders** (interval chips + the shared `ReminderScheduleEditor`) are
+  saved through `settingsProvider.update` when the user continues past their step, which also
+  reschedules, so **Done** shows the real first reminder.
+- **Permissions** reuses `PermissionsSectionBody(inOnboarding: true)`.
+- Finishing or skipping writes `onboarding_version`. Settings re-reads its form after the
+  introduction closes, otherwise its Save button would write the old values back.
+- **What's new** (`OnboardingFlow.whatsNew`): the 1.4 changes, then "Set up schedule" (Reminders,
+  Permissions, Done) or "Later" (Permissions, or straight into the app). It counts as seen as soon
+  as it's decided, so it's shown once.
+- **Welcome back** (`OnboardingFlow.welcomeBack`): days away, the permission rows if anything is
+  missing (hibernation takes permissions back), the next reminder (already re-registered by
+  `main()`), and the current schedule with "Change" leading to Reminders and Done.
+- In both short flows the Permissions step is skipped when nothing is missing, and there are no
+  page dots.
+
+## Habits and tip cards
+
+**Files:** `lib/widgets/habits_picker.dart`, `lib/widgets/habit_tip_card.dart`,
+`lib/providers/habits_provider.dart`, `lib/services/habits_service.dart`, pure rules in
+`lib/services/habit_tips.dart`.
+
+- For alcohol, sugary drinks and coffee the user answers No / Drink less / Stop, in the
+  introduction or in Settings › Habits. Saved immediately (`habitsProvider`). "Stop" shows a
+  safety note under alcohol (talk to a doctor before stopping if you drink a lot every day) and
+  coffee (stop gradually).
+- Any answer but No shows a `HabitTipCard` on the tab where that drink is tracked: alcohol on
+  Alcohol, sugar on Sugar, coffee on Hydration. One tip a day from the list for that drink and
+  answer (10 each, localized), in order from the day the answer was chosen (`tipIndexFor`), so
+  the alcohol "Stop" list starts with its safety tip. The close button hides the card until
+  tomorrow. A new answer restarts the list.
+- The alcohol "Stop" card always carries the safety line and a "Get help" button that opens the
+  existing `showAlcoholHelpSheet`. Tips are supportive and informational only, not medical advice.
+- `BetterDrinkApp` reloads `habitsProvider` on resume, so a new day brings the next tip.
+
 ## Settings
 
 **Entry point:** `lib/screens/settings_screen.dart`
 
-- **Reminders**: interval, active-hours window, custom message, lock-screen visibility, daily goal — `ReminderSettings`
+- **Permissions** (`PermissionsSectionBody` in `lib/widgets/permission_widgets.dart`): notifications,
+  exact timing, "keep reminders running" and Health Connect sync, each with its state and a button
+  to fix it. Rows that don't exist on the running Android version are hidden; the section icon
+  turns red while something is missing. Backed by `permissionsProvider` → `PermissionService`
+  (see ARCHITECTURE.md). Asking for notifications goes through `requestNotificationPermission`,
+  shared with the home banner: after a denied dialog a snack bar offers the system settings.
+- **Reminders**: interval, custom message, lock-screen visibility, daily goal — `ReminderSettings`
   model, `SettingsService` persistence, consumed by `NotificationService` (see ARCHITECTURE.md).
+- **Reminder schedule** (`lib/widgets/reminder_schedule_editor.dart`): per weekday an on/off switch
+  and a time window, presets (Every day / Workdays / Weekend), and a sheet to edit one day and copy
+  it to others. Part of the Settings form, saved with the Save button. Model: `WeeklySchedule` in
+  `lib/models/reminder_schedule.dart`.
+- **Days off** (`lib/widgets/days_off_section.dart`): "Pause reminders" (just today, until a date,
+  or a vacation range) and the list of active days off. A vacation can mean no reminders or
+  "like a Sunday" (Sunday's rule from the weekly schedule). Applies immediately, not via Save.
+  The home screen shows a pill for today's day off with an "End now" button.
+- **Public holidays** (`lib/screens/public_holidays_screen.dart`): country (Germany, France,
+  Netherlands) and region, behaviour (no reminders / like a Sunday), and a preview of the next
+  holidays. The dates come from `lib/services/public_holidays.dart`: fixed dates plus ones derived
+  from Easter, worked out on the device with no network access. Local holiday names are shown to
+  users of that country's language, English names to everyone else.
 - **Alcohol profile**: sex/age/weight, used only to personalize the BAC estimate — `UserProfile`
   model via `AlcoholService`. "Import from Health Connect" fills in the weight only
   (`HealthConnectService.requestProfileReadPermissions` + `readWeightKg`), after a confirm dialog.

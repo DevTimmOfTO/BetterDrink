@@ -878,18 +878,6 @@ abstract class AppLocalizations {
   /// **'e.g. 45'**
   String get intervalHint;
 
-  /// No description provided for @activeHoursTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Active hours'**
-  String get activeHoursTitle;
-
-  /// No description provided for @activeHoursDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Reminders only fire during this window, so you won\'t be woken up at night.'**
-  String get activeHoursDescription;
-
   /// No description provided for @fromLabel.
   ///
   /// In en, this message translates to:
@@ -1237,6 +1225,1278 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reminders to drink water'**
   String get notificationChannelDescription;
+
+  /// No description provided for @scheduleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder schedule'**
+  String get scheduleTitle;
+
+  /// No description provided for @scheduleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders only come on the days and hours you pick.'**
+  String get scheduleDescription;
+
+  /// No description provided for @schedulePresetEveryDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get schedulePresetEveryDay;
+
+  /// No description provided for @schedulePresetWorkdays.
+  ///
+  /// In en, this message translates to:
+  /// **'Workdays'**
+  String get schedulePresetWorkdays;
+
+  /// No description provided for @schedulePresetWeekend.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekend'**
+  String get schedulePresetWeekend;
+
+  /// No description provided for @scheduleRemindersPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 reminder} other{{count} reminders}}'**
+  String scheduleRemindersPerDay(int count);
+
+  /// No description provided for @scheduleNoReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'No reminders'**
+  String get scheduleNoReminders;
+
+  /// No description provided for @scheduleAlsoApplyTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Also apply to'**
+  String get scheduleAlsoApplyTo;
+
+  /// No description provided for @schedulePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 reminder a day} other{{count} reminders a day}}, every {interval} min'**
+  String schedulePreview(int count, int interval);
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @daysOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Days off'**
+  String get daysOffTitle;
+
+  /// No description provided for @pauseRemindersButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause reminders…'**
+  String get pauseRemindersButton;
+
+  /// No description provided for @pauseSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause reminders'**
+  String get pauseSheetTitle;
+
+  /// No description provided for @pauseJustToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Just today'**
+  String get pauseJustToday;
+
+  /// No description provided for @pauseJustTodaySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Back tomorrow'**
+  String get pauseJustTodaySubtitle;
+
+  /// No description provided for @pauseUntilDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Until a date'**
+  String get pauseUntilDate;
+
+  /// No description provided for @pauseUntilDateSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the day reminders come back'**
+  String get pauseUntilDateSubtitle;
+
+  /// No description provided for @pauseVacation.
+  ///
+  /// In en, this message translates to:
+  /// **'Vacation'**
+  String get pauseVacation;
+
+  /// No description provided for @pauseVacationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'From – until, ends by itself'**
+  String get pauseVacationSubtitle;
+
+  /// No description provided for @pauseBackOnLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Back on'**
+  String get pauseBackOnLabel;
+
+  /// No description provided for @onTheseDaysLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'On these days'**
+  String get onTheseDaysLabel;
+
+  /// No description provided for @behaviorNoReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'No reminders'**
+  String get behaviorNoReminders;
+
+  /// No description provided for @behaviorSundaySchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Like a Sunday'**
+  String get behaviorSundaySchedule;
+
+  /// No description provided for @pauseSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day off} other{{count} days off}} · back {date}'**
+  String pauseSummary(int count, String date);
+
+  /// No description provided for @dayOffKindVacation.
+  ///
+  /// In en, this message translates to:
+  /// **'Vacation'**
+  String get dayOffKindVacation;
+
+  /// No description provided for @dayOffKindSingle.
+  ///
+  /// In en, this message translates to:
+  /// **'Day off'**
+  String get dayOffKindSingle;
+
+  /// No description provided for @dayOffKindPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get dayOffKindPause;
+
+  /// No description provided for @removeTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get removeTooltip;
+
+  /// No description provided for @daysOffHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Days off and holidays come before the weekly schedule. Past days off are removed automatically.'**
+  String get daysOffHint;
+
+  /// No description provided for @publicHolidaysTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Public holidays'**
+  String get publicHolidaysTitle;
+
+  /// No description provided for @holidaysSkipToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Take public holidays into account'**
+  String get holidaysSkipToggle;
+
+  /// No description provided for @holidaysCountryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get holidaysCountryLabel;
+
+  /// No description provided for @holidaysRegionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Region'**
+  String get holidaysRegionLabel;
+
+  /// No description provided for @holidaysRegionNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nationwide holidays only'**
+  String get holidaysRegionNone;
+
+  /// No description provided for @countryGermany.
+  ///
+  /// In en, this message translates to:
+  /// **'Germany'**
+  String get countryGermany;
+
+  /// No description provided for @countryFrance.
+  ///
+  /// In en, this message translates to:
+  /// **'France'**
+  String get countryFrance;
+
+  /// No description provided for @countryNetherlands.
+  ///
+  /// In en, this message translates to:
+  /// **'Netherlands'**
+  String get countryNetherlands;
+
+  /// No description provided for @onHolidaysLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'On holidays'**
+  String get onHolidaysLabel;
+
+  /// No description provided for @nextHolidaysTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Next holidays'**
+  String get nextHolidaysTitle;
+
+  /// No description provided for @holidayRegionalBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Only some regions'**
+  String get holidayRegionalBadge;
+
+  /// No description provided for @holidaysOfflineNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Worked out on your phone. No internet connection, nothing is sent anywhere.'**
+  String get holidaysOfflineNote;
+
+  /// No description provided for @holidaysOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get holidaysOff;
+
+  /// No description provided for @holidaysNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {date} {name}'**
+  String holidaysNext(String date, String name);
+
+  /// No description provided for @holidaySettingsLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Holiday settings'**
+  String get holidaySettingsLink;
+
+  /// No description provided for @homeNextReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'next reminder'**
+  String get homeNextReminder;
+
+  /// No description provided for @homeNoRemindersPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'no reminders planned'**
+  String get homeNoRemindersPlanned;
+
+  /// No description provided for @homeStatusWeekdayOff.
+  ///
+  /// In en, this message translates to:
+  /// **'No reminders today'**
+  String get homeStatusWeekdayOff;
+
+  /// No description provided for @homeStatusVacation.
+  ///
+  /// In en, this message translates to:
+  /// **'On vacation until {date}'**
+  String homeStatusVacation(String date);
+
+  /// No description provided for @homeStatusPausedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders paused today'**
+  String get homeStatusPausedToday;
+
+  /// No description provided for @homeStatusPausedUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders paused until {date}'**
+  String homeStatusPausedUntil(String date);
+
+  /// No description provided for @homeStatusDayOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Day off today'**
+  String get homeStatusDayOff;
+
+  /// No description provided for @homeStatusHoliday.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · public holiday'**
+  String homeStatusHoliday(String name);
+
+  /// No description provided for @homeEndDayOffNow.
+  ///
+  /// In en, this message translates to:
+  /// **'End now'**
+  String get homeEndDayOffNow;
+
+  /// No description provided for @permissionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Permissions'**
+  String get permissionsTitle;
+
+  /// No description provided for @permissionsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'What reminders need from Android. Rechecked every time you come back to the app.'**
+  String get permissionsDescription;
+
+  /// No description provided for @permissionNotificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get permissionNotificationsTitle;
+
+  /// No description provided for @permissionNotificationsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Needed to show reminders at all.'**
+  String get permissionNotificationsDescription;
+
+  /// No description provided for @permissionExactTimingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact timing'**
+  String get permissionExactTimingTitle;
+
+  /// No description provided for @permissionExactTimingDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'So reminders come on time. Without it, Android may deliver them late.'**
+  String get permissionExactTimingDescription;
+
+  /// No description provided for @permissionKeepRunningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep reminders running'**
+  String get permissionKeepRunningTitle;
+
+  /// No description provided for @permissionKeepRunningDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Android pauses apps you don\'t open for months, and their reminders with them. Turn that off for BetterDrink.'**
+  String get permissionKeepRunningDescription;
+
+  /// No description provided for @permissionHealthConnectDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Writes logged water to Health Connect. Turn it on or off in the Health Connect section.'**
+  String get permissionHealthConnectDescription;
+
+  /// No description provided for @permissionStatusAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed'**
+  String get permissionStatusAllowed;
+
+  /// No description provided for @permissionStatusOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get permissionStatusOff;
+
+  /// No description provided for @permissionStatusOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get permissionStatusOn;
+
+  /// No description provided for @permissionStatusNeverPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Never paused'**
+  String get permissionStatusNeverPaused;
+
+  /// No description provided for @permissionStatusMayBePaused.
+  ///
+  /// In en, this message translates to:
+  /// **'May be paused'**
+  String get permissionStatusMayBePaused;
+
+  /// No description provided for @permissionAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get permissionAllow;
+
+  /// No description provided for @permissionOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get permissionOpenSettings;
+
+  /// No description provided for @permissionNotificationsStillOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are still off.'**
+  String get permissionNotificationsStillOff;
+
+  /// No description provided for @homeRemindersBlockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders can\'t reach you'**
+  String get homeRemindersBlockedTitle;
+
+  /// No description provided for @homeRemindersBlockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are turned off.'**
+  String get homeRemindersBlockedBody;
+
+  /// No description provided for @homeRemindersBlockedFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix'**
+  String get homeRemindersBlockedFix;
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingSkip;
+
+  /// No description provided for @onboardingBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get onboardingBack;
+
+  /// No description provided for @onboardingContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get onboardingContinue;
+
+  /// No description provided for @onboardingGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get onboardingGetStarted;
+
+  /// No description provided for @onboardingStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get onboardingStart;
+
+  /// No description provided for @onboardingWelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to BetterDrink'**
+  String get onboardingWelcomeTitle;
+
+  /// No description provided for @onboardingWelcomeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Drink enough water, and keep an eye on sugar and alcohol.'**
+  String get onboardingWelcomeSubtitle;
+
+  /// No description provided for @onboardingFeatureRemindersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle reminders'**
+  String get onboardingFeatureRemindersTitle;
+
+  /// No description provided for @onboardingFeatureRemindersBody.
+  ///
+  /// In en, this message translates to:
+  /// **'On the days and hours you choose'**
+  String get onboardingFeatureRemindersBody;
+
+  /// No description provided for @onboardingFeatureTrackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Track water, sugar and alcohol'**
+  String get onboardingFeatureTrackTitle;
+
+  /// No description provided for @onboardingFeatureTrackBody.
+  ///
+  /// In en, this message translates to:
+  /// **'With daily totals and trends'**
+  String get onboardingFeatureTrackBody;
+
+  /// No description provided for @onboardingFeaturePrivateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything stays on your phone'**
+  String get onboardingFeaturePrivateTitle;
+
+  /// No description provided for @onboardingFeaturePrivateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No account, no ads, no internet'**
+  String get onboardingFeaturePrivateBody;
+
+  /// No description provided for @onboardingTakesAMinute.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes about a minute'**
+  String get onboardingTakesAMinute;
+
+  /// No description provided for @onboardingLookTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it yours'**
+  String get onboardingLookTitle;
+
+  /// No description provided for @onboardingLookSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a look. You\'ll see it right away.'**
+  String get onboardingLookSubtitle;
+
+  /// No description provided for @onboardingLookFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'More options later in Settings › Appearance.'**
+  String get onboardingLookFooter;
+
+  /// No description provided for @onboardingGoalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your daily goal'**
+  String get onboardingGoalTitle;
+
+  /// No description provided for @onboardingGoalSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How much do you want to drink a day?'**
+  String get onboardingGoalSubtitle;
+
+  /// No description provided for @onboardingGoalGlasses.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{About 1 glass of 250 ml} other{About {count} glasses of 250 ml}}'**
+  String onboardingGoalGlasses(int count);
+
+  /// No description provided for @onboardingGoalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'About 2 litres a day is a common guideline. You\'ll need more when it\'s hot or you exercise. Informational only, not medical advice.'**
+  String get onboardingGoalNote;
+
+  /// No description provided for @onboardingRemindersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'When should we remind you?'**
+  String get onboardingRemindersTitle;
+
+  /// No description provided for @onboardingIntervalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me every'**
+  String get onboardingIntervalTitle;
+
+  /// No description provided for @onboardingRemindersFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Vacations, days off and public holidays can be set later in Settings.'**
+  String get onboardingRemindersFooter;
+
+  /// No description provided for @onboardingPermissionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Let reminders reach you'**
+  String get onboardingPermissionsTitle;
+
+  /// No description provided for @onboardingPermissionsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Android asks you for these. We only ask for what reminders need.'**
+  String get onboardingPermissionsSubtitle;
+
+  /// No description provided for @onboardingPermissionsFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change all of this later in Settings › Permissions.'**
+  String get onboardingPermissionsFooter;
+
+  /// No description provided for @onboardingDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re all set'**
+  String get onboardingDoneTitle;
+
+  /// No description provided for @onboardingFirstReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'First reminder: {time}'**
+  String onboardingFirstReminder(String time);
+
+  /// No description provided for @onboardingSummaryLook.
+  ///
+  /// In en, this message translates to:
+  /// **'Look'**
+  String get onboardingSummaryLook;
+
+  /// No description provided for @onboardingSummaryReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get onboardingSummaryReminders;
+
+  /// No description provided for @onboardingSummaryInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Every'**
+  String get onboardingSummaryInterval;
+
+  /// No description provided for @onboardingScheduleCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom schedule'**
+  String get onboardingScheduleCustom;
+
+  /// No description provided for @onboardingMoreLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Want more? Any time later in Settings: public holidays, Health Connect sync and the alcohol estimate profile.'**
+  String get onboardingMoreLater;
+
+  /// No description provided for @settingsShowIntroAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Show introduction again'**
+  String get settingsShowIntroAgain;
+
+  /// No description provided for @minutesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String minutesShort(int minutes);
+
+  /// No description provided for @onboardingLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get onboardingLater;
+
+  /// No description provided for @onboardingSetUpSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up schedule'**
+  String get onboardingSetUpSchedule;
+
+  /// No description provided for @onboardingWhatsNewVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version 1.4'**
+  String get onboardingWhatsNewVersion;
+
+  /// No description provided for @onboardingWhatsNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s new'**
+  String get onboardingWhatsNewTitle;
+
+  /// No description provided for @onboardingWhatsNewSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders that fit your week.'**
+  String get onboardingWhatsNewSubtitle;
+
+  /// No description provided for @onboardingWhatsNewScheduleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly schedule'**
+  String get onboardingWhatsNewScheduleTitle;
+
+  /// No description provided for @onboardingWhatsNewScheduleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Different hours per day, or workdays only.'**
+  String get onboardingWhatsNewScheduleBody;
+
+  /// No description provided for @onboardingWhatsNewDaysOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vacations and days off'**
+  String get onboardingWhatsNewDaysOffTitle;
+
+  /// No description provided for @onboardingWhatsNewDaysOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause reminders for a day or a whole trip.'**
+  String get onboardingWhatsNewDaysOffBody;
+
+  /// No description provided for @onboardingWhatsNewHolidaysTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Public holidays'**
+  String get onboardingWhatsNewHolidaysTitle;
+
+  /// No description provided for @onboardingWhatsNewHolidaysBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Germany, France and the Netherlands, worked out on your phone.'**
+  String get onboardingWhatsNewHolidaysBody;
+
+  /// No description provided for @onboardingWhatsNewPermissionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer permission pop-ups'**
+  String get onboardingWhatsNewPermissionsTitle;
+
+  /// No description provided for @onboardingWhatsNewPermissionsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked once, with a reason. Status in Settings.'**
+  String get onboardingWhatsNewPermissionsBody;
+
+  /// No description provided for @onboardingWhatsNewFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Your current settings stay as they are.'**
+  String get onboardingWhatsNewFooter;
+
+  /// No description provided for @onboardingWelcomeBackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back!'**
+  String get onboardingWelcomeBackTitle;
+
+  /// No description provided for @onboardingWelcomeBackAway.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{You were away for 1 day.} other{You were away for {days} days.}}'**
+  String onboardingWelcomeBackAway(int days);
+
+  /// No description provided for @onboardingWelcomeBackPermissions.
+  ///
+  /// In en, this message translates to:
+  /// **'While you were away, Android may have paused BetterDrink or turned off a permission.'**
+  String get onboardingWelcomeBackPermissions;
+
+  /// No description provided for @onboardingWelcomeBackRescheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders are set again'**
+  String get onboardingWelcomeBackRescheduled;
+
+  /// No description provided for @onboardingNextReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Next reminder: {time}'**
+  String onboardingNextReminder(String time);
+
+  /// No description provided for @onboardingStillYourSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Still your schedule?'**
+  String get onboardingStillYourSchedule;
+
+  /// No description provided for @onboardingEveryMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'every {minutes} min'**
+  String onboardingEveryMinutes(int minutes);
+
+  /// No description provided for @onboardingChangeSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get onboardingChangeSchedule;
+
+  /// No description provided for @habitsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits'**
+  String get habitsTitle;
+
+  /// No description provided for @habitsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick what you\'d like to cut down on. Each choice shows a tip of the day on that drink\'s tab.'**
+  String get habitsDescription;
+
+  /// No description provided for @habitDrinkAlcohol.
+  ///
+  /// In en, this message translates to:
+  /// **'Alcohol'**
+  String get habitDrinkAlcohol;
+
+  /// No description provided for @habitDrinkSugar.
+  ///
+  /// In en, this message translates to:
+  /// **'Sugary drinks'**
+  String get habitDrinkSugar;
+
+  /// No description provided for @habitDrinkCoffee.
+  ///
+  /// In en, this message translates to:
+  /// **'Coffee'**
+  String get habitDrinkCoffee;
+
+  /// No description provided for @habitGoalNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get habitGoalNone;
+
+  /// No description provided for @habitGoalLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Drink less'**
+  String get habitGoalLess;
+
+  /// No description provided for @habitGoalStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get habitGoalStop;
+
+  /// No description provided for @habitAlcoholStopWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'If you drink a lot every day, talk to a doctor before stopping. Stopping suddenly can be dangerous.'**
+  String get habitAlcoholStopWarning;
+
+  /// No description provided for @habitCoffeeStopNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Best done gradually: stopping all at once often causes headaches.'**
+  String get habitCoffeeStopNote;
+
+  /// No description provided for @onboardingHabitsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything you\'d like to cut down on?'**
+  String get onboardingHabitsTitle;
+
+  /// No description provided for @onboardingHabitsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. You\'ll get a tip of the day on the matching tab.'**
+  String get onboardingHabitsSubtitle;
+
+  /// No description provided for @onboardingHabitsFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Supportive tips, not medical advice. Change this any time in Settings › Habits.'**
+  String get onboardingHabitsFooter;
+
+  /// No description provided for @onboardingSummaryHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'Cutting down'**
+  String get onboardingSummaryHabits;
+
+  /// No description provided for @habitSummaryItem.
+  ///
+  /// In en, this message translates to:
+  /// **'{drink}: {goal}'**
+  String habitSummaryItem(String drink, String goal);
+
+  /// No description provided for @habitSummaryNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing'**
+  String get habitSummaryNone;
+
+  /// No description provided for @tipOfTheDayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip of the day'**
+  String get tipOfTheDayTitle;
+
+  /// No description provided for @tipHideToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide for today'**
+  String get tipHideToday;
+
+  /// No description provided for @tipGetHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Get help'**
+  String get tipGetHelp;
+
+  /// No description provided for @onboardingWhatsNewTipsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tips for cutting down'**
+  String get onboardingWhatsNewTipsTitle;
+
+  /// No description provided for @onboardingWhatsNewTipsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: a tip a day for alcohol, sugary drinks or coffee.'**
+  String get onboardingWhatsNewTipsBody;
+
+  /// No description provided for @tipAlcoholLess1.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan a few drink-free days each week and mark them in your calendar.'**
+  String get tipAlcoholLess1;
+
+  /// No description provided for @tipAlcoholLess2.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a glass of water between alcoholic drinks.'**
+  String get tipAlcoholLess2;
+
+  /// No description provided for @tipAlcoholLess3.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose smaller glasses or bottles. A small beer instead of a large one adds up.'**
+  String get tipAlcoholLess3;
+
+  /// No description provided for @tipAlcoholLess4.
+  ///
+  /// In en, this message translates to:
+  /// **'Decide before you go out how many drinks you\'ll have, and stick to it.'**
+  String get tipAlcoholLess4;
+
+  /// No description provided for @tipAlcoholLess5.
+  ///
+  /// In en, this message translates to:
+  /// **'Try an alcohol-free beer, wine or mocktail for your next round.'**
+  String get tipAlcoholLess5;
+
+  /// No description provided for @tipAlcoholLess6.
+  ///
+  /// In en, this message translates to:
+  /// **'Eat before and while you drink, and sip slowly.'**
+  String get tipAlcoholLess6;
+
+  /// No description provided for @tipAlcoholLess7.
+  ///
+  /// In en, this message translates to:
+  /// **'Log every drink here. Seeing the week\'s total often helps on its own.'**
+  String get tipAlcoholLess7;
+
+  /// No description provided for @tipAlcoholLess8.
+  ///
+  /// In en, this message translates to:
+  /// **'Notice when you drink out of habit, like after work, and plan something else for that moment.'**
+  String get tipAlcoholLess8;
+
+  /// No description provided for @tipAlcoholLess9.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower-strength drinks help too: check the % on the label.'**
+  String get tipAlcoholLess9;
+
+  /// No description provided for @tipAlcoholLess10.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s fine to say \"no thanks\". You don\'t have to explain.'**
+  String get tipAlcoholLess10;
+
+  /// No description provided for @tipAlcoholStop1.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you start: if you have been drinking heavily, a doctor can help you stop safely.'**
+  String get tipAlcoholStop1;
+
+  /// No description provided for @tipAlcoholStop2.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell someone you trust that you\'re stopping. Support makes it easier.'**
+  String get tipAlcoholStop2;
+
+  /// No description provided for @tipAlcoholStop3.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear alcohol out of your home, so it\'s not the easy option.'**
+  String get tipAlcoholStop3;
+
+  /// No description provided for @tipAlcoholStop4.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a favourite alcohol-free drink ready for the moments you\'d usually drink.'**
+  String get tipAlcoholStop4;
+
+  /// No description provided for @tipAlcoholStop5.
+  ///
+  /// In en, this message translates to:
+  /// **'Cravings usually pass after a while. A walk or a glass of water can help you ride them out.'**
+  String get tipAlcoholStop5;
+
+  /// No description provided for @tipAlcoholStop6.
+  ///
+  /// In en, this message translates to:
+  /// **'Think about which situations make you want to drink, and plan how to handle them.'**
+  String get tipAlcoholStop6;
+
+  /// No description provided for @tipAlcoholStop7.
+  ///
+  /// In en, this message translates to:
+  /// **'Count your alcohol-free days. Every one of them is progress.'**
+  String get tipAlcoholStop7;
+
+  /// No description provided for @tipAlcoholStop8.
+  ///
+  /// In en, this message translates to:
+  /// **'A slip doesn\'t undo your progress. Just start again the next day.'**
+  String get tipAlcoholStop8;
+
+  /// No description provided for @tipAlcoholStop9.
+  ///
+  /// In en, this message translates to:
+  /// **'Many people notice better sleep and more energy after a few weeks. Watch out for it.'**
+  String get tipAlcoholStop9;
+
+  /// No description provided for @tipAlcoholStop10.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have to do it alone: \"Get help\" lists support services.'**
+  String get tipAlcoholStop10;
+
+  /// No description provided for @tipSugarLess1.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap one soft drink a day for water or sparkling water.'**
+  String get tipSugarLess1;
+
+  /// No description provided for @tipSugarLess2.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsweetened tea, hot or iced, is a good alternative to sweet drinks.'**
+  String get tipSugarLess2;
+
+  /// No description provided for @tipSugarLess3.
+  ///
+  /// In en, this message translates to:
+  /// **'Dilute fruit juice with water, half and half to start.'**
+  String get tipSugarLess3;
+
+  /// No description provided for @tipSugarLess4.
+  ///
+  /// In en, this message translates to:
+  /// **'Add lemon, mint or cucumber to your water for taste without sugar.'**
+  String get tipSugarLess4;
+
+  /// No description provided for @tipSugarLess5.
+  ///
+  /// In en, this message translates to:
+  /// **'Check labels: many drinks contain more sugar than you\'d expect.'**
+  String get tipSugarLess5;
+
+  /// No description provided for @tipSugarLess6.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the smaller size when you buy a sweet drink.'**
+  String get tipSugarLess6;
+
+  /// No description provided for @tipSugarLess7.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a little less sugar in your coffee or tea. Your taste adjusts within a few weeks.'**
+  String get tipSugarLess7;
+
+  /// No description provided for @tipSugarLess8.
+  ///
+  /// In en, this message translates to:
+  /// **'Carry a bottle of water, so a sweet drink is not the only thing at hand.'**
+  String get tipSugarLess8;
+
+  /// No description provided for @tipSugarLess9.
+  ///
+  /// In en, this message translates to:
+  /// **'Smoothies and \"healthy\" drinks can be very sugary too. Check the grams.'**
+  String get tipSugarLess9;
+
+  /// No description provided for @tipSugarLess10.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your sweet drinks here to see where most of your sugar comes from.'**
+  String get tipSugarLess10;
+
+  /// No description provided for @tipSugarStop1.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your replacement: sparkling water, unsweetened tea or water with fruit.'**
+  String get tipSugarStop1;
+
+  /// No description provided for @tipSugarStop2.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t keep sweet drinks at home, so water is the easy choice.'**
+  String get tipSugarStop2;
+
+  /// No description provided for @tipSugarStop3.
+  ///
+  /// In en, this message translates to:
+  /// **'The craving for sweet drinks often fades after a couple of weeks.'**
+  String get tipSugarStop3;
+
+  /// No description provided for @tipSugarStop4.
+  ///
+  /// In en, this message translates to:
+  /// **'Sweetened coffee drinks count too. Try yours without syrup or sugar.'**
+  String get tipSugarStop4;
+
+  /// No description provided for @tipSugarStop5.
+  ///
+  /// In en, this message translates to:
+  /// **'Miss the fizz? Sparkling water with a slice of lime comes close.'**
+  String get tipSugarStop5;
+
+  /// No description provided for @tipSugarStop6.
+  ///
+  /// In en, this message translates to:
+  /// **'For some people, diet drinks are a useful step on the way.'**
+  String get tipSugarStop6;
+
+  /// No description provided for @tipSugarStop7.
+  ///
+  /// In en, this message translates to:
+  /// **'When you feel like something sweet, have a glass of water first.'**
+  String get tipSugarStop7;
+
+  /// No description provided for @tipSugarStop8.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell friends and family, so they can offer you something else.'**
+  String get tipSugarStop8;
+
+  /// No description provided for @tipSugarStop9.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan ahead for places where sweet drinks are everywhere, like parties.'**
+  String get tipSugarStop9;
+
+  /// No description provided for @tipSugarStop10.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day without sweet drinks counts. Keep going.'**
+  String get tipSugarStop10;
+
+  /// No description provided for @tipCoffeeLess1.
+  ///
+  /// In en, this message translates to:
+  /// **'Cut down gradually, about one cup less every few days, to avoid headaches.'**
+  String get tipCoffeeLess1;
+
+  /// No description provided for @tipCoffeeLess2.
+  ///
+  /// In en, this message translates to:
+  /// **'Try half-caf: mix regular and decaf.'**
+  String get tipCoffeeLess2;
+
+  /// No description provided for @tipCoffeeLess3.
+  ///
+  /// In en, this message translates to:
+  /// **'No coffee after early afternoon helps you sleep better.'**
+  String get tipCoffeeLess3;
+
+  /// No description provided for @tipCoffeeLess4.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a small cup instead of a large one.'**
+  String get tipCoffeeLess4;
+
+  /// No description provided for @tipCoffeeLess5.
+  ///
+  /// In en, this message translates to:
+  /// **'Drink a glass of water before your coffee. Thirst can feel like tiredness.'**
+  String get tipCoffeeLess5;
+
+  /// No description provided for @tipCoffeeLess6.
+  ///
+  /// In en, this message translates to:
+  /// **'Make your second or third cup a decaf.'**
+  String get tipCoffeeLess6;
+
+  /// No description provided for @tipCoffeeLess7.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap one coffee a day for a herbal tea.'**
+  String get tipCoffeeLess7;
+
+  /// No description provided for @tipCoffeeLess8.
+  ///
+  /// In en, this message translates to:
+  /// **'A short walk or some fresh air can wake you up too.'**
+  String get tipCoffeeLess8;
+
+  /// No description provided for @tipCoffeeLess9.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy drinks, cola and black or green tea contain caffeine too.'**
+  String get tipCoffeeLess9;
+
+  /// No description provided for @tipCoffeeLess10.
+  ///
+  /// In en, this message translates to:
+  /// **'Notice which cups you really enjoy, and keep those.'**
+  String get tipCoffeeLess10;
+
+  /// No description provided for @tipCoffeeStop1.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop gradually rather than all at once: stopping suddenly often causes headaches for a few days.'**
+  String get tipCoffeeStop1;
+
+  /// No description provided for @tipCoffeeStop2.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace one cup at a time with decaf.'**
+  String get tipCoffeeStop2;
+
+  /// No description provided for @tipCoffeeStop3.
+  ///
+  /// In en, this message translates to:
+  /// **'Headaches and tiredness from cutting out caffeine usually ease within about a week.'**
+  String get tipCoffeeStop3;
+
+  /// No description provided for @tipCoffeeStop4.
+  ///
+  /// In en, this message translates to:
+  /// **'Drink enough water while you cut down. It can help with headaches.'**
+  String get tipCoffeeStop4;
+
+  /// No description provided for @tipCoffeeStop5.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep a warm drink for your coffee moments: herbal tea, rooibos or warm milk.'**
+  String get tipCoffeeStop5;
+
+  /// No description provided for @tipCoffeeStop6.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to bed a little earlier during the first weeks.'**
+  String get tipCoffeeStop6;
+
+  /// No description provided for @tipCoffeeStop7.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch out for caffeine in tea, cola, energy drinks and chocolate.'**
+  String get tipCoffeeStop7;
+
+  /// No description provided for @tipCoffeeStop8.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your coffee ritual and change what\'s in the cup: decaf tastes much the same.'**
+  String get tipCoffeeStop8;
+
+  /// No description provided for @tipCoffeeStop9.
+  ///
+  /// In en, this message translates to:
+  /// **'Daylight and a little movement in the morning help you wake up without coffee.'**
+  String get tipCoffeeStop9;
+
+  /// No description provided for @tipCoffeeStop10.
+  ///
+  /// In en, this message translates to:
+  /// **'Many people notice they sleep better after a few weeks without caffeine.'**
+  String get tipCoffeeStop10;
 }
 
 class _AppLocalizationsDelegate

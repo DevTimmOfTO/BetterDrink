@@ -83,4 +83,9 @@ flutter {
 
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+    // PackageManagerCompat / IntentCompat for the "keep reminders running"
+    // (unused app restrictions) check in MainActivity; needs 1.7+.
+    implementation("androidx.core:core-ktx:1.13.1")
+    // ListenableFuture, returned by PackageManagerCompat.getUnusedAppRestrictionsStatus.
+    implementation("com.google.guava:listenablefuture:1.0")
 }

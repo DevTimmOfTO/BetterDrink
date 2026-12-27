@@ -457,13 +457,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get intervalHint => 'bijv. 45';
 
   @override
-  String get activeHoursTitle => 'Actieve uren';
-
-  @override
-  String get activeHoursDescription =>
-      'Herinneringen komen alleen binnen dit tijdvenster, zodat je \'s nachts niet wakker wordt gemaakt.';
-
-  @override
   String get fromLabel => 'Van';
 
   @override
@@ -658,4 +651,786 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get notificationChannelDescription =>
       'Herinneringen om water te drinken';
+
+  @override
+  String get scheduleTitle => 'Herinneringsschema';
+
+  @override
+  String get scheduleDescription =>
+      'Herinneringen komen alleen op de dagen en tijden die je kiest.';
+
+  @override
+  String get schedulePresetEveryDay => 'Elke dag';
+
+  @override
+  String get schedulePresetWorkdays => 'Werkdagen';
+
+  @override
+  String get schedulePresetWeekend => 'Weekend';
+
+  @override
+  String scheduleRemindersPerDay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count herinneringen',
+      one: '1 herinnering',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scheduleNoReminders => 'Geen herinneringen';
+
+  @override
+  String get scheduleAlsoApplyTo => 'Ook toepassen op';
+
+  @override
+  String schedulePreview(int count, int interval) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count herinneringen per dag',
+      one: '1 herinnering per dag',
+    );
+    return '$_temp0, elke $interval min';
+  }
+
+  @override
+  String get done => 'Klaar';
+
+  @override
+  String get daysOffTitle => 'Vrije dagen';
+
+  @override
+  String get pauseRemindersButton => 'Herinneringen pauzeren…';
+
+  @override
+  String get pauseSheetTitle => 'Herinneringen pauzeren';
+
+  @override
+  String get pauseJustToday => 'Alleen vandaag';
+
+  @override
+  String get pauseJustTodaySubtitle => 'Morgen weer';
+
+  @override
+  String get pauseUntilDate => 'Tot een datum';
+
+  @override
+  String get pauseUntilDateSubtitle => 'Kies de dag waarop ze terugkomen';
+
+  @override
+  String get pauseVacation => 'Vakantie';
+
+  @override
+  String get pauseVacationSubtitle => 'Van – tot, stopt vanzelf';
+
+  @override
+  String get pauseBackOnLabel => 'Weer vanaf';
+
+  @override
+  String get onTheseDaysLabel => 'Op deze dagen';
+
+  @override
+  String get behaviorNoReminders => 'Geen herinneringen';
+
+  @override
+  String get behaviorSundaySchedule => 'Als op zondag';
+
+  @override
+  String pauseSummary(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count vrije dagen',
+      one: '1 vrije dag',
+    );
+    return '$_temp0 · weer vanaf $date';
+  }
+
+  @override
+  String get dayOffKindVacation => 'Vakantie';
+
+  @override
+  String get dayOffKindSingle => 'Vrije dag';
+
+  @override
+  String get dayOffKindPause => 'Gepauzeerd';
+
+  @override
+  String get removeTooltip => 'Verwijderen';
+
+  @override
+  String get daysOffHint =>
+      'Vrije dagen en feestdagen gaan voor het weekschema. Voorbije vrije dagen worden automatisch verwijderd.';
+
+  @override
+  String get publicHolidaysTitle => 'Feestdagen';
+
+  @override
+  String get holidaysSkipToggle => 'Rekening houden met feestdagen';
+
+  @override
+  String get holidaysCountryLabel => 'Land';
+
+  @override
+  String get holidaysRegionLabel => 'Regio';
+
+  @override
+  String get holidaysRegionNone => 'Alleen landelijke feestdagen';
+
+  @override
+  String get countryGermany => 'Duitsland';
+
+  @override
+  String get countryFrance => 'Frankrijk';
+
+  @override
+  String get countryNetherlands => 'Nederland';
+
+  @override
+  String get onHolidaysLabel => 'Op feestdagen';
+
+  @override
+  String get nextHolidaysTitle => 'Volgende feestdagen';
+
+  @override
+  String get holidayRegionalBadge => 'Alleen sommige regio\'s';
+
+  @override
+  String get holidaysOfflineNote =>
+      'Berekend op je telefoon. Geen internetverbinding, er wordt niets verstuurd.';
+
+  @override
+  String get holidaysOff => 'Uit';
+
+  @override
+  String holidaysNext(String date, String name) {
+    return 'Volgende: $date $name';
+  }
+
+  @override
+  String get holidaySettingsLink => 'Feestdagen instellen';
+
+  @override
+  String get homeNextReminder => 'volgende herinnering';
+
+  @override
+  String get homeNoRemindersPlanned => 'geen herinneringen gepland';
+
+  @override
+  String get homeStatusWeekdayOff => 'Vandaag geen herinneringen';
+
+  @override
+  String homeStatusVacation(String date) {
+    return 'Op vakantie tot $date';
+  }
+
+  @override
+  String get homeStatusPausedToday => 'Herinneringen vandaag gepauzeerd';
+
+  @override
+  String homeStatusPausedUntil(String date) {
+    return 'Herinneringen gepauzeerd tot $date';
+  }
+
+  @override
+  String get homeStatusDayOff => 'Vandaag vrij';
+
+  @override
+  String homeStatusHoliday(String name) {
+    return '$name · feestdag';
+  }
+
+  @override
+  String get homeEndDayOffNow => 'Nu beëindigen';
+
+  @override
+  String get permissionsTitle => 'Machtigingen';
+
+  @override
+  String get permissionsDescription =>
+      'Wat herinneringen van Android nodig hebben. Wordt elke keer gecontroleerd als je terugkomt in de app.';
+
+  @override
+  String get permissionNotificationsTitle => 'Meldingen';
+
+  @override
+  String get permissionNotificationsDescription =>
+      'Nodig om herinneringen te kunnen tonen.';
+
+  @override
+  String get permissionExactTimingTitle => 'Precieze tijd';
+
+  @override
+  String get permissionExactTimingDescription =>
+      'Zodat herinneringen op tijd komen. Zonder deze machtiging kan Android ze te laat bezorgen.';
+
+  @override
+  String get permissionKeepRunningTitle => 'Herinneringen actief houden';
+
+  @override
+  String get permissionKeepRunningDescription =>
+      'Android pauzeert apps die je maandenlang niet opent, en daarmee ook hun herinneringen. Zet dat uit voor BetterDrink.';
+
+  @override
+  String get permissionHealthConnectDescription =>
+      'Schrijft gelogd water naar Health Connect. Zet het aan of uit in het onderdeel Health Connect.';
+
+  @override
+  String get permissionStatusAllowed => 'Toegestaan';
+
+  @override
+  String get permissionStatusOff => 'Uit';
+
+  @override
+  String get permissionStatusOn => 'Aan';
+
+  @override
+  String get permissionStatusNeverPaused => 'Wordt nooit gepauzeerd';
+
+  @override
+  String get permissionStatusMayBePaused => 'Kan worden gepauzeerd';
+
+  @override
+  String get permissionAllow => 'Toestaan';
+
+  @override
+  String get permissionOpenSettings => 'Instellingen openen';
+
+  @override
+  String get permissionNotificationsStillOff => 'Meldingen staan nog uit.';
+
+  @override
+  String get homeRemindersBlockedTitle => 'Herinneringen komen niet aan';
+
+  @override
+  String get homeRemindersBlockedBody => 'Meldingen staan uit.';
+
+  @override
+  String get homeRemindersBlockedFix => 'Oplossen';
+
+  @override
+  String get onboardingSkip => 'Overslaan';
+
+  @override
+  String get onboardingBack => 'Terug';
+
+  @override
+  String get onboardingContinue => 'Doorgaan';
+
+  @override
+  String get onboardingGetStarted => 'Aan de slag';
+
+  @override
+  String get onboardingStart => 'Starten';
+
+  @override
+  String get onboardingWelcomeTitle => 'Welkom bij BetterDrink';
+
+  @override
+  String get onboardingWelcomeSubtitle =>
+      'Drink genoeg water en houd suiker en alcohol in de gaten.';
+
+  @override
+  String get onboardingFeatureRemindersTitle => 'Vriendelijke herinneringen';
+
+  @override
+  String get onboardingFeatureRemindersBody =>
+      'Op de dagen en uren die jij kiest';
+
+  @override
+  String get onboardingFeatureTrackTitle => 'Houd water, suiker en alcohol bij';
+
+  @override
+  String get onboardingFeatureTrackBody => 'Met dagtotalen en trends';
+
+  @override
+  String get onboardingFeaturePrivateTitle => 'Alles blijft op je telefoon';
+
+  @override
+  String get onboardingFeaturePrivateBody =>
+      'Geen account, geen advertenties, geen internet';
+
+  @override
+  String get onboardingTakesAMinute => 'Duurt ongeveer een minuut';
+
+  @override
+  String get onboardingLookTitle => 'Maak het van jou';
+
+  @override
+  String get onboardingLookSubtitle => 'Kies een stijl. Je ziet hem meteen.';
+
+  @override
+  String get onboardingLookFooter =>
+      'Meer opties later in Instellingen › Weergave.';
+
+  @override
+  String get onboardingGoalTitle => 'Je dagdoel';
+
+  @override
+  String get onboardingGoalSubtitle => 'Hoeveel wil je per dag drinken?';
+
+  @override
+  String onboardingGoalGlasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ongeveer $count glazen van 250 ml',
+      one: 'Ongeveer 1 glas van 250 ml',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onboardingGoalNote =>
+      'Ongeveer 2 liter per dag is een gangbare richtlijn. Als het warm is of je sport, heb je meer nodig. Alleen ter informatie, geen medisch advies.';
+
+  @override
+  String get onboardingRemindersTitle => 'Wanneer moeten we je herinneren?';
+
+  @override
+  String get onboardingIntervalTitle => 'Herinner me elke';
+
+  @override
+  String get onboardingRemindersFooter =>
+      'Vakanties, vrije dagen en feestdagen stel je later in bij Instellingen.';
+
+  @override
+  String get onboardingPermissionsTitle => 'Zodat herinneringen aankomen';
+
+  @override
+  String get onboardingPermissionsSubtitle =>
+      'Android vraagt je hierom. We vragen alleen wat herinneringen nodig hebben.';
+
+  @override
+  String get onboardingPermissionsFooter =>
+      'Je kunt dit allemaal later wijzigen in Instellingen › Machtigingen.';
+
+  @override
+  String get onboardingDoneTitle => 'Je bent er klaar voor';
+
+  @override
+  String onboardingFirstReminder(String time) {
+    return 'Eerste herinnering: $time';
+  }
+
+  @override
+  String get onboardingSummaryLook => 'Stijl';
+
+  @override
+  String get onboardingSummaryReminders => 'Herinneringen';
+
+  @override
+  String get onboardingSummaryInterval => 'Elke';
+
+  @override
+  String get onboardingScheduleCustom => 'Eigen schema';
+
+  @override
+  String get onboardingMoreLater =>
+      'Meer nodig? Altijd later in Instellingen: feestdagen, Health Connect-synchronisatie en het profiel voor de alcoholschatting.';
+
+  @override
+  String get settingsShowIntroAgain => 'Introductie opnieuw tonen';
+
+  @override
+  String minutesShort(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get onboardingLater => 'Later';
+
+  @override
+  String get onboardingSetUpSchedule => 'Schema instellen';
+
+  @override
+  String get onboardingWhatsNewVersion => 'Versie 1.4';
+
+  @override
+  String get onboardingWhatsNewTitle => 'Wat is er nieuw';
+
+  @override
+  String get onboardingWhatsNewSubtitle =>
+      'Herinneringen die bij je week passen.';
+
+  @override
+  String get onboardingWhatsNewScheduleTitle => 'Weekschema';
+
+  @override
+  String get onboardingWhatsNewScheduleBody =>
+      'Andere tijden per dag, of alleen op werkdagen.';
+
+  @override
+  String get onboardingWhatsNewDaysOffTitle => 'Vakanties en vrije dagen';
+
+  @override
+  String get onboardingWhatsNewDaysOffBody =>
+      'Pauzeer herinneringen voor een dag of een hele reis.';
+
+  @override
+  String get onboardingWhatsNewHolidaysTitle => 'Feestdagen';
+
+  @override
+  String get onboardingWhatsNewHolidaysBody =>
+      'Duitsland, Frankrijk en Nederland, berekend op je telefoon.';
+
+  @override
+  String get onboardingWhatsNewPermissionsTitle => 'Minder toestemmingsvragen';
+
+  @override
+  String get onboardingWhatsNewPermissionsBody =>
+      'Eén keer gevraagd, met uitleg. Status in Instellingen.';
+
+  @override
+  String get onboardingWhatsNewFooter =>
+      'Je huidige instellingen blijven zoals ze zijn.';
+
+  @override
+  String get onboardingWelcomeBackTitle => 'Welkom terug!';
+
+  @override
+  String onboardingWelcomeBackAway(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Je was $days dagen weg.',
+      one: 'Je was 1 dag weg.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onboardingWelcomeBackPermissions =>
+      'Terwijl je weg was, heeft Android BetterDrink misschien gepauzeerd of een toestemming ingetrokken.';
+
+  @override
+  String get onboardingWelcomeBackRescheduled =>
+      'Herinneringen staan weer ingepland';
+
+  @override
+  String onboardingNextReminder(String time) {
+    return 'Volgende herinnering: $time';
+  }
+
+  @override
+  String get onboardingStillYourSchedule => 'Klopt je schema nog?';
+
+  @override
+  String onboardingEveryMinutes(int minutes) {
+    return 'elke $minutes min';
+  }
+
+  @override
+  String get onboardingChangeSchedule => 'Wijzigen';
+
+  @override
+  String get habitsTitle => 'Gewoontes';
+
+  @override
+  String get habitsDescription =>
+      'Kies waar je wilt minderen. Bij elke keuze krijg je een tip van de dag op het tabblad van dat drankje.';
+
+  @override
+  String get habitDrinkAlcohol => 'Alcohol';
+
+  @override
+  String get habitDrinkSugar => 'Suikerhoudende dranken';
+
+  @override
+  String get habitDrinkCoffee => 'Koffie';
+
+  @override
+  String get habitGoalNone => 'Nee';
+
+  @override
+  String get habitGoalLess => 'Minder';
+
+  @override
+  String get habitGoalStop => 'Stoppen';
+
+  @override
+  String get habitAlcoholStopWarning =>
+      'Drink je elke dag veel, praat dan met een arts voordat je stopt. Plotseling stoppen kan gevaarlijk zijn.';
+
+  @override
+  String get habitCoffeeStopNote =>
+      'Doe het liefst geleidelijk: in één keer stoppen geeft vaak hoofdpijn.';
+
+  @override
+  String get onboardingHabitsTitle => 'Wil je ergens op minderen?';
+
+  @override
+  String get onboardingHabitsSubtitle =>
+      'Optioneel. Je krijgt een tip van de dag op het bijbehorende tabblad.';
+
+  @override
+  String get onboardingHabitsFooter =>
+      'Steunende tips, geen medisch advies. Altijd te wijzigen in Instellingen › Gewoontes.';
+
+  @override
+  String get onboardingSummaryHabits => 'Minderen';
+
+  @override
+  String habitSummaryItem(String drink, String goal) {
+    return '$drink: $goal';
+  }
+
+  @override
+  String get habitSummaryNone => 'Niets';
+
+  @override
+  String get tipOfTheDayTitle => 'Tip van de dag';
+
+  @override
+  String get tipHideToday => 'Verbergen voor vandaag';
+
+  @override
+  String get tipGetHelp => 'Hulp zoeken';
+
+  @override
+  String get onboardingWhatsNewTipsTitle => 'Tips om te minderen';
+
+  @override
+  String get onboardingWhatsNewTipsBody =>
+      'Optioneel: elke dag een tip voor alcohol, suikerhoudende dranken of koffie.';
+
+  @override
+  String get tipAlcoholLess1 =>
+      'Plan elke week een paar alcoholvrije dagen en zet ze in je agenda.';
+
+  @override
+  String get tipAlcoholLess2 =>
+      'Drink een glas water tussen alcoholische drankjes.';
+
+  @override
+  String get tipAlcoholLess3 =>
+      'Kies kleinere glazen of flesjes. Een fluitje in plaats van een vaasje telt op.';
+
+  @override
+  String get tipAlcoholLess4 =>
+      'Bepaal voordat je uitgaat hoeveel drankjes je neemt, en houd je eraan.';
+
+  @override
+  String get tipAlcoholLess5 =>
+      'Probeer bij het volgende rondje een alcoholvrij bier, alcoholvrije wijn of een mocktail.';
+
+  @override
+  String get tipAlcoholLess6 =>
+      'Eet voor en tijdens het drinken, en drink langzaam.';
+
+  @override
+  String get tipAlcoholLess7 =>
+      'Houd hier elk drankje bij. Het weektotaal zien helpt vaak al.';
+
+  @override
+  String get tipAlcoholLess8 =>
+      'Let op wanneer je uit gewoonte drinkt, zoals na het werk, en plan voor dat moment iets anders.';
+
+  @override
+  String get tipAlcoholLess9 =>
+      'Lichtere dranken helpen ook: kijk naar het percentage op het etiket.';
+
+  @override
+  String get tipAlcoholLess10 =>
+      'Je mag gewoon \"nee, dank je\" zeggen. Uitleggen hoeft niet.';
+
+  @override
+  String get tipAlcoholStop1 =>
+      'Voordat je begint: als je veel hebt gedronken, kan een arts je helpen om veilig te stoppen.';
+
+  @override
+  String get tipAlcoholStop2 =>
+      'Vertel iemand die je vertrouwt dat je stopt. Steun maakt het makkelijker.';
+
+  @override
+  String get tipAlcoholStop3 =>
+      'Haal de alcohol uit huis, zodat het niet de makkelijkste keuze is.';
+
+  @override
+  String get tipAlcoholStop4 =>
+      'Zorg voor een alcoholvrij lievelingsdrankje voor de momenten waarop je anders zou drinken.';
+
+  @override
+  String get tipAlcoholStop5 =>
+      'De trek gaat meestal na een tijdje over. Een wandeling of een glas water helpt je erdoorheen.';
+
+  @override
+  String get tipAlcoholStop6 =>
+      'Bedenk in welke situaties je zin krijgt om te drinken, en plan hoe je daarmee omgaat.';
+
+  @override
+  String get tipAlcoholStop7 =>
+      'Tel je alcoholvrije dagen. Elke dag is vooruitgang.';
+
+  @override
+  String get tipAlcoholStop8 =>
+      'Een misstap maakt je vooruitgang niet ongedaan. Begin de volgende dag gewoon opnieuw.';
+
+  @override
+  String get tipAlcoholStop9 =>
+      'Veel mensen merken na een paar weken dat ze beter slapen en meer energie hebben. Let erop.';
+
+  @override
+  String get tipAlcoholStop10 =>
+      'Je hoeft het niet alleen te doen: bij \"Hulp zoeken\" staan hulpdiensten.';
+
+  @override
+  String get tipSugarLess1 =>
+      'Vervang elke dag één frisdrank door water of bruiswater.';
+
+  @override
+  String get tipSugarLess2 =>
+      'Ongezoete thee, warm of koud, is een goed alternatief voor zoete dranken.';
+
+  @override
+  String get tipSugarLess3 =>
+      'Verdun vruchtensap met water, om te beginnen half om half.';
+
+  @override
+  String get tipSugarLess4 =>
+      'Doe citroen, munt of komkommer in je water: smaak zonder suiker.';
+
+  @override
+  String get tipSugarLess5 =>
+      'Lees de etiketten: veel dranken bevatten meer suiker dan je denkt.';
+
+  @override
+  String get tipSugarLess6 =>
+      'Kies de kleinere maat als je een zoet drankje koopt.';
+
+  @override
+  String get tipSugarLess7 =>
+      'Doe wat minder suiker in je koffie of thee. Je smaak went er binnen een paar weken aan.';
+
+  @override
+  String get tipSugarLess8 =>
+      'Neem een fles water mee, zodat niet alleen een zoet drankje binnen handbereik is.';
+
+  @override
+  String get tipSugarLess9 =>
+      'Smoothies en \"gezonde\" drankjes kunnen ook veel suiker bevatten. Kijk naar de grammen.';
+
+  @override
+  String get tipSugarLess10 =>
+      'Houd je zoete drankjes hier bij om te zien waar de meeste suiker vandaan komt.';
+
+  @override
+  String get tipSugarStop1 =>
+      'Kies je vervanger: bruiswater, ongezoete thee of water met fruit.';
+
+  @override
+  String get tipSugarStop2 =>
+      'Houd geen zoete dranken in huis, dan is water de makkelijke keuze.';
+
+  @override
+  String get tipSugarStop3 =>
+      'De trek in zoete dranken neemt vaak na een paar weken af.';
+
+  @override
+  String get tipSugarStop4 =>
+      'Gezoete koffiedranken tellen ook. Probeer de jouwe zonder siroop of suiker.';
+
+  @override
+  String get tipSugarStop5 =>
+      'Mis je de prik? Bruiswater met een schijfje limoen komt in de buurt.';
+
+  @override
+  String get tipSugarStop6 =>
+      'Voor sommigen zijn lightdranken een handige tussenstap.';
+
+  @override
+  String get tipSugarStop7 =>
+      'Heb je zin in iets zoets, drink dan eerst een glas water.';
+
+  @override
+  String get tipSugarStop8 =>
+      'Vertel het vrienden en familie, zodat ze je iets anders aanbieden.';
+
+  @override
+  String get tipSugarStop9 =>
+      'Bereid je voor op plekken waar overal zoete dranken zijn, zoals feestjes.';
+
+  @override
+  String get tipSugarStop10 =>
+      'Elke dag zonder zoete dranken telt. Ga zo door.';
+
+  @override
+  String get tipCoffeeLess1 =>
+      'Minder geleidelijk, ongeveer om de paar dagen een kopje minder, om hoofdpijn te voorkomen.';
+
+  @override
+  String get tipCoffeeLess2 =>
+      'Probeer half-om-half: gewone koffie gemengd met cafeïnevrije.';
+
+  @override
+  String get tipCoffeeLess3 =>
+      'Geen koffie meer na het begin van de middag helpt je beter slapen.';
+
+  @override
+  String get tipCoffeeLess4 =>
+      'Kies een klein kopje in plaats van een grote beker.';
+
+  @override
+  String get tipCoffeeLess5 =>
+      'Drink een glas water voor je koffie. Dorst kan voelen als moeheid.';
+
+  @override
+  String get tipCoffeeLess6 => 'Maak je tweede of derde kopje cafeïnevrij.';
+
+  @override
+  String get tipCoffeeLess7 => 'Vervang elke dag één koffie door kruidenthee.';
+
+  @override
+  String get tipCoffeeLess8 =>
+      'Een korte wandeling of wat frisse lucht maakt je ook wakker.';
+
+  @override
+  String get tipCoffeeLess9 =>
+      'Energiedrankjes, cola en zwarte of groene thee bevatten ook cafeïne.';
+
+  @override
+  String get tipCoffeeLess10 =>
+      'Let op welke kopjes je echt lekker vindt, en houd die.';
+
+  @override
+  String get tipCoffeeStop1 =>
+      'Stop geleidelijk in plaats van in één keer: plotseling stoppen geeft vaak een paar dagen hoofdpijn.';
+
+  @override
+  String get tipCoffeeStop2 =>
+      'Vervang één kopje tegelijk door cafeïnevrije koffie.';
+
+  @override
+  String get tipCoffeeStop3 =>
+      'Hoofdpijn en moeheid door minder cafeïne zakken meestal binnen ongeveer een week.';
+
+  @override
+  String get tipCoffeeStop4 =>
+      'Drink genoeg water terwijl je mindert. Dat kan helpen tegen hoofdpijn.';
+
+  @override
+  String get tipCoffeeStop5 =>
+      'Houd een warm drankje voor je koffiemomenten: kruidenthee, rooibos of warme melk.';
+
+  @override
+  String get tipCoffeeStop6 => 'Ga de eerste weken wat eerder naar bed.';
+
+  @override
+  String get tipCoffeeStop7 =>
+      'Let op cafeïne in thee, cola, energiedrankjes en chocolade.';
+
+  @override
+  String get tipCoffeeStop8 =>
+      'Houd je koffieritueel en verander alleen wat er in het kopje zit: cafeïnevrij smaakt bijna hetzelfde.';
+
+  @override
+  String get tipCoffeeStop9 =>
+      'Daglicht en wat beweging \'s ochtends helpen je wakker te worden zonder koffie.';
+
+  @override
+  String get tipCoffeeStop10 =>
+      'Veel mensen merken na een paar weken zonder cafeïne dat ze beter slapen.';
 }

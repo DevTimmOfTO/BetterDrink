@@ -72,8 +72,11 @@ existing ones.
 | Key | Type | Holds |
 |---|---|---|
 | `settings_interval_minutes` | `int` | Reminder interval |
-| `settings_active_start_minutes` | `int` | Active-hours window start (minutes since midnight) |
-| `settings_active_end_minutes` | `int` | Active-hours window end (minutes since midnight) |
+| `reminder_schedule` | `String` (JSON list of 7 `DaySchedule`, Monday first) | Per weekday: `enabled`, `start`, `end` (minutes since midnight, `start < end`). Missing or corrupt: built from the legacy window below, every day on |
+| `reminder_days_off` | `List<String>` (one JSON `DayOff` per entry) | Vacations, pauses and single days off: `id`, `start`/`end` (`YYYY-MM-DD`, inclusive), `kind` (`pause`/`vacation`), `behavior` (`noReminders`/`sundaySchedule`). Decoded entry by entry; ones that ended before today are dropped on load |
+| `reminder_holidays` | `String` (JSON `HolidaySettings`) | `enabled`, `country` (`germany`/`france`/`netherlands`), `region` (e.g. `BY`, or `null`), `behavior`. Missing or corrupt: off |
+| `settings_active_start_minutes` | `int` | **Legacy** (before the weekly schedule): the single active-hours window start. Only read to build `reminder_schedule` when that's missing; never written, left in place for downgrades |
+| `settings_active_end_minutes` | `int` | **Legacy**: the matching window end |
 | `settings_message` | `String?` | Custom reminder notification body; absent means use the localized default |
 | `settings_daily_goal_ml` | `int` | Daily hydration goal |
 | `settings_show_on_lock_screen` | `bool` | Whether reminders show on a secure lock screen (default `true`); `false` schedules them with `secret` visibility |
@@ -105,6 +108,39 @@ records once written; this app never reads them back.
 
 Snapshots and streak-share codes never touch a network — see `lib/services/streak_code.dart` for
 the base64/JSON encoding used to pack a streak into a copy-pasteable string.
+
+## `OnboardingService` — `lib/services/onboarding_service.dart`
+
+| Key | Type | Holds |
+|---|---|---|
+| `onboarding_version` | `int` | Version of the introduction last finished or skipped, or of "What's new" once shown (`currentOnboardingVersion`); absent until then |
+| `app_last_opened_at` | `int` (epoch ms) | When the app was last started or brought to the foreground; drives "Welcome back". Absent before 1.4 |
+
+`OnboardingService.start()` reads both, plus `hydration_next_reminder_at` (see `HydrationService`):
+every 1.3 user who opened the app has it, so an install with a stored reminder but no
+`app_last_opened_at` is an update from 1.3 and gets "What's new" instead of the full introduction.
+It runs in `main()` before anything schedules reminders, since that writes the key, and then
+records the start in `app_last_opened_at`.
+
+## `HabitsService` — `lib/services/habits_service.dart`
+
+Three keys per drink, where `<drink>` is `alcohol`, `sugar` or `coffee` (`HabitDrink`). All are
+removed while the answer is "No".
+
+| Key | Type | Holds |
+|---|---|---|
+| `habit_<drink>` | `String` | `less` or `stop` (`HabitGoal`); absent means `none` |
+| `habit_<drink>_since` | `String` (`YYYY-MM-DD`) | Day the answer was chosen; the tip of the day counts from here |
+| `habit_<drink>_tip_hidden_on` | `String` (`YYYY-MM-DD`) | Day the tip card was hidden; it's back the next day |
+
+## `PermissionService` — `lib/services/permission_service.dart`
+
+| Key | Type | Holds |
+|---|---|---|
+| `permission_notification_denials` | `int` | How often in a row the notification permission dialog was denied; reset to 0 once granted. From 2 on, asking opens the system settings page instead, since Android stops showing the dialog |
+
+The permissions themselves aren't stored: Android is the source of truth, and they're rechecked
+on every resume.
 
 ## Backups
 

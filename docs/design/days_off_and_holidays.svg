@@ -1,0 +1,241 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="990" viewBox="0 0 1640 990" font-family="'Noto Sans', Roboto, sans-serif">
+<rect width="1640" height="990" fill="#E9E4DC"/>
+<text x="40" y="52" font-size="26" fill="#2B2622" font-weight="700" text-anchor="start" >Days off, vacations and public holidays (design sketch)</text>
+<text x="40" y="80" font-size="14" fill="#6E6862" font-weight="400" text-anchor="start" >Exceptions that come before the weekly reminder schedule. Example: Bavaria, vacation 21.12. – 03.01.</text>
+<g transform="translate(40,110)">
+<rect width="360" height="800" rx="36" fill="#F3EFE9" stroke="#CFC8BE" stroke-width="2"/>
+<text x="28" y="34" font-size="13" fill="#2B2622" font-weight="500" text-anchor="start" >12:40</text>
+<rect x="306" y="23" width="24" height="12" rx="3" fill="none" stroke="#2B2622" stroke-width="1.5"/>
+<rect x="308" y="25" width="15" height="8" rx="1.5" fill="#2B2622"/>
+<text x="180" y="82" font-size="26" fill="#2B2622" font-weight="700" text-anchor="middle" >Settings</text>
+<rect x="16" y="106" width="328" height="608" rx="22" fill="#000" opacity="0.06"/>
+<rect x="16" y="104" width="328" height="608" rx="22" fill="#FFFDF8"/>
+<rect x="33" y="122" width="18" height="16" rx="3" fill="none" stroke="#2B2622" stroke-width="2"/>
+<path d="M33 127 H51 M38 119 V124 M46 119 V124" stroke="#2B2622" stroke-width="2"/>
+<text x="62" y="136" font-size="15" fill="#2B2622" font-weight="600" text-anchor="start" >Reminder schedule</text>
+<path d="M314 135 l6 -6 l6 6" stroke="#6E6862" stroke-width="2" fill="none"/>
+<circle cx="46" cy="172" r="13" fill="#D3EBE7" stroke="#2E9E96" stroke-width="1.2"/>
+<text x="46" y="177" font-size="12" fill="#1F5F5A" font-weight="700" text-anchor="middle" >M</text>
+<circle cx="80" cy="172" r="13" fill="#D3EBE7" stroke="#2E9E96" stroke-width="1.2"/>
+<text x="80" y="177" font-size="12" fill="#1F5F5A" font-weight="700" text-anchor="middle" >T</text>
+<circle cx="114" cy="172" r="13" fill="#D3EBE7" stroke="#2E9E96" stroke-width="1.2"/>
+<text x="114" y="177" font-size="12" fill="#1F5F5A" font-weight="700" text-anchor="middle" >W</text>
+<circle cx="148" cy="172" r="13" fill="#D3EBE7" stroke="#2E9E96" stroke-width="1.2"/>
+<text x="148" y="177" font-size="12" fill="#1F5F5A" font-weight="700" text-anchor="middle" >T</text>
+<circle cx="182" cy="172" r="13" fill="#D3EBE7" stroke="#2E9E96" stroke-width="1.2"/>
+<text x="182" y="177" font-size="12" fill="#1F5F5A" font-weight="700" text-anchor="middle" >F</text>
+<circle cx="216" cy="172" r="13" fill="none" stroke="#DDD6CC" stroke-width="1.2"/>
+<text x="216" y="177" font-size="12" fill="#6E6862" font-weight="400" text-anchor="middle" >S</text>
+<circle cx="250" cy="172" r="13" fill="none" stroke="#DDD6CC" stroke-width="1.2"/>
+<text x="250" y="177" font-size="12" fill="#6E6862" font-weight="400" text-anchor="middle" >S</text>
+<text x="32" y="208" font-size="12.5" fill="#6E6862" font-weight="400" text-anchor="start" >Mon – Fri 09:00 – 17:00 · weekend off</text>
+<text x="32" y="226" font-size="12.5" fill="#2E9E96" font-weight="600" text-anchor="start" >Edit weekly schedule</text>
+<line x1="32" y1="244" x2="328" y2="244" stroke="#DDD6CC"/>
+<text x="32" y="272" font-size="15" fill="#2B2622" font-weight="700" text-anchor="start" >Days off</text>
+<rect x="32" y="284" width="296" height="44" rx="22" fill="none" stroke="#2E9E96" stroke-width="1.5"/>
+<circle cx="113" cy="306" r="9" fill="none" stroke="#2E9E96" stroke-width="2"/>
+<path d="M110.5 302 v8 M115.5 302 v8" stroke="#2E9E96" stroke-width="2"/>
+<text x="130" y="311" font-size="14" fill="#2E9E96" font-weight="600" text-anchor="start" >Pause reminders…</text>
+<rect x="32" y="340" width="296" height="62" rx="16" fill="#F4E9C6"/>
+<g transform="translate(46,355) scale(1.0)"><rect x="0" y="5" width="20" height="14" rx="3" fill="none" stroke="#7A5E00" stroke-width="2"/><path d="M7 5 V2 h6 v3 M0 11 h20" stroke="#7A5E00" stroke-width="2" fill="none"/></g>
+<text x="78" y="364" font-size="14" fill="#2B2622" font-weight="700" text-anchor="start" >Vacation</text>
+<text x="78" y="384" font-size="11.5" fill="#6E6862" font-weight="400" text-anchor="start" >Mon 21.12. – Sun 03.01. · no reminders</text>
+<path d="M307 366 l10 10 M317 366 l-10 10" stroke="#6E6862" stroke-width="2"/>
+<rect x="32" y="410" width="296" height="62" rx="16" fill="#F3EFE9"/>
+<rect x="47" y="427" width="18" height="16" rx="3" fill="none" stroke="#2B2622" stroke-width="2"/>
+<path d="M47 432 H65" stroke="#2B2622" stroke-width="2"/>
+<circle cx="56" cy="438" r="2" fill="#2B2622"/>
+<text x="78" y="434" font-size="14" fill="#2B2622" font-weight="700" text-anchor="start" >Day off</text>
+<text x="78" y="454" font-size="11.5" fill="#6E6862" font-weight="400" text-anchor="start" >Fri 08.01. · weekend schedule</text>
+<path d="M307 436 l10 10 M317 436 l-10 10" stroke="#6E6862" stroke-width="2"/>
+<line x1="32" y1="490" x2="328" y2="490" stroke="#DDD6CC"/>
+<text x="32" y="518" font-size="15" fill="#2B2622" font-weight="700" text-anchor="start" >Public holidays</text>
+<path d="M42 554 V534 M42 535 h12 l-3 4 l3 4 h-12" stroke="#2B2622" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<text x="66" y="548" font-size="14" fill="#2B2622" font-weight="600" text-anchor="start" >Germany · Bavaria</text>
+<text x="66" y="568" font-size="11.5" fill="#6E6862" font-weight="400" text-anchor="start" >Next: Fri 25.12. Christmas Day</text>
+<rect x="288" y="540" width="40" height="24" rx="12" fill="#2E9E96"/>
+<circle cx="316" cy="552" r="9" fill="#fff"/>
+<text x="66" y="594" font-size="12.5" fill="#2E9E96" font-weight="600" text-anchor="start" >Holiday settings</text>
+<path d="M176 584 l6 6 l-6 6" stroke="#2E9E96" stroke-width="2" fill="none"/>
+<rect x="32" y="618" width="296" height="74" rx="14" fill="#F3EFE9"/>
+<circle cx="50" cy="640" r="8" fill="none" stroke="#6E6862" stroke-width="1.6"/>
+<path d="M50 636 v1 M50 640 v4" stroke="#6E6862" stroke-width="1.8" stroke-linecap="round"/>
+<text x="66" y="644" font-size="11.5" fill="#6E6862" font-weight="400" text-anchor="start" >Days off and holidays come before the</text>
+<text x="66" y="661" font-size="11.5" fill="#6E6862" font-weight="400" text-anchor="start" >weekly schedule. Past days off are</text>
+<text x="66" y="678" font-size="11.5" fill="#6E6862" font-weight="400" text-anchor="start" >removed automatically.</text>
+<path d="M0 724 H360 V764 a36 36 0 0 1 -36 36 H36 a36 36 0 0 1 -36 -36 Z" fill="#FFFDF8"/>
+<circle cx="36" cy="750" r="7" fill="none" stroke="#6E6862" stroke-width="2"/>
+<text x="36" y="782" font-size="10" fill="#6E6862" font-weight="400" text-anchor="middle" >Hydration</text>
+<circle cx="108" cy="750" r="7" fill="none" stroke="#6E6862" stroke-width="2"/>
+<text x="108" y="782" font-size="10" fill="#6E6862" font-weight="400" text-anchor="middle" >Sugar</text>
+<circle cx="180" cy="750" r="7" fill="none" stroke="#6E6862" stroke-width="2"/>
+<text x="180" y="782" font-size="10" fill="#6E6862" font-weight="400" text-anchor="middle" >Alcohol</text>
+<circle cx="252" cy="750" r="7" fill="none" stroke="#6E6862" stroke-width="2"/>
+<text x="252" y="782" font-size="10" fill="#6E6862" font-weight="400" text-anchor="middle" >Leaders</text>
+<rect x="298" y="736" width="52" height="28" rx="14" fill="#D3EBE7"/>
+<circle cx="324" cy="750" r="7" fill="none" stroke="#2B2622" stroke-width="2"/>
+<text x="324" y="782" font-size="10" fill="#2B2622" font-weight="600" text-anchor="middle" >Settings</text>
+</g>
+<text x="40" y="942" font-size="16" fill="#2B2622" font-weight="700" text-anchor="start" >1  Days off in Settings</text>
+<text x="40" y="964" font-size="12.5" fill="#6E6862" font-weight="400" text-anchor="start" >Pause button, active exceptions, holiday row.</text>
+<g transform="translate(440,110)">
+<rect width="360" height="800" rx="36" fill="#F3EFE9" stroke="#CFC8BE" stroke-width="2"/>
+<text x="28" y="34" font-size="13" fill="#2B2622" font-weight="500" text-anchor="start" >12:40</text>
+<rect x="306" y="23" width="24" height="12" rx="3" fill="none" stroke="#2B2622" stroke-width="1.5"/>
+<rect x="308" y="25" width="15" height="8" rx="1.5" fill="#2B2622"/>
+<text x="180" y="82" font-size="26" fill="#2B2622" font-weight="700" text-anchor="middle" >Settings</text>
+<rect x="16" y="106" width="328" height="300" rx="22" fill="#000" opacity="0.06"/>
+<rect x="16" y="104" width="328" height="300" rx="22" fill="#FFFDF8"/>
+<text x="32" y="140" font-size="15" fill="#2B2622" font-weight="600" text-anchor="start" >Reminder schedule</text>
+<text x="32" y="180" font-size="15" fill="#2B2622" font-weight="700" text-anchor="start" >Days off</text>
+<rect x="32" y="196" width="296" height="44" rx="22" fill="none" stroke="#2E9E96" stroke-width="1.5"/>
+<rect width="360" height="800" rx="36" fill="#1E1A17" opacity="0.42"/>
+<path d="M0 242 a28 28 0 0 1 28 -28 H332 a28 28 0 0 1 28 28 V764 a36 36 0 0 1 -36 36 H36 a36 36 0 0 1 -36 -36 Z" fill="#FFFDF8"/>
+<rect x="162" y="226" width="36" height="4" rx="2" fill="#C9C2B8"/>
+<text x="24" y="268" font-size="21" fill="#2B2622" font-weight="700" text-anchor="start" >Pause reminders</text>
+<circle cx="40" cy="313" r="9" fill="none" stroke="#9C958C" stroke-width="2"/>
+<text x="62" y="310" font-size="14" fill="#2B2622" font-weight="600" text-anchor="start" >Just today</text>
+<text x="62" y="328" font-size="11.5" fill="#6E6862" font-weight="400" text-anchor="start" >Back tomorrow, Mon 09:00</text>
+<circle cx="40" cy="371" r="9" fill="none" stroke="#9C958C" stroke-width="2"/>
+<text x="62" y="368" font-size="14" fill="#2B2622" font-weight="600" text-anchor="start" >Until a date</text>
+<text x="62" y="386" font-size="11.5" fill="#6E6862" font-weight="400" text-anchor="start" >Pick the day reminders come back</text>
+<rect x="16" y="402" width="328" height="54" rx="14" fill="#D3EBE7"/>
+<circle cx="40" cy="429" r="9" fill="none" stroke="#2E9E96" stroke-width="2"/>
+<circle cx="40" cy="429" r="4.5" fill="#2E9E96"/>
+<text x="62" y="426" font-size="14" fill="#1F5F5A" font-weight="600" text-anchor="start" >Vacation</text>
+<text x="62" y="444" font-size="11.5" fill="#6E6862" font-weight="400" text-anchor="start" >From – until, ends by itself</text>
+<rect x="24" y="470" width="148" height="56" rx="14" fill="#F3EFE9" stroke="#DDD6CC" stroke-width="1.5"/>
+<rect x="38" y="462" width="40" height="14" fill="#FFFDF8"/>
+<text x="42" y="473" font-size="11.5" fill="#6E6862" font-weight="400" text-anchor="start" >From</text>
+<text x="40" y="506" font-size="16" fill="#2B2622" font-weight="600" text-anchor="start" >Mon 21.12.</text>
+<rect x="142" y="490" width="16" height="15" rx="3" fill="none" stroke="#6E6862" stroke-width="1.6"/>
+<path d="M142 495 h16" stroke="#6E6862" stroke-width="1.6"/>
+<rect x="188" y="470" width="148" height="56" rx="14" fill="#F3EFE9" stroke="#DDD6CC" stroke-width="1.5"/>
+<rect x="202" y="462" width="48" height="14" fill="#FFFDF8"/>
+<text x="206" y="473" font-size="11.5" fill="#6E6862" font-weight="400" text-anchor="start" >Until</text>
+<text x="204" y="506" font-size="16" fill="#2B2622" font-weight="600" text-anchor="start" >Sun 03.01.</text>
+<rect x="306" y="490" width="16" height="15" rx="3" fill="none" stroke="#6E6862" stroke-width="1.6"/>
+<path d="M306 495 h16" stroke="#6E6862" stroke-width="1.6"/>
+<text x="24" y="552" font-size="13" fill="#2B2622" font-weight="600" text-anchor="start" >On these days</text>
+<rect x="24" y="564" width="312" height="36" rx="18" fill="none" stroke="#DDD6CC" stroke-width="1.5"/>
+<rect x="26.0" y="566" width="152.0" height="32" rx="16" fill="#D3EBE7"/>
+<path d="M38.0 582 l4 4 l7 -7" stroke="#2E9E96" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="110.0" y="587" font-size="12" fill="#1F5F5A" font-weight="600" text-anchor="middle" >No reminders</text>
+<text x="258.0" y="587" font-size="12" fill="#2B2622" font-weight="400" text-anchor="middle" >Weekend schedule</text>
+<line x1="180.0" y1="570" x2="180.0" y2="594" stroke="#DDD6CC"/>
+<rect x="24" y="626" width="312" height="40" rx="12" fill="#F4E9C6"/>
+<g transform="translate(36,636) scale(0.9)"><rect x="0" y="5" width="20" height="14" rx="3" fill="none" stroke="#7A5E00" stroke-width="2"/><path d="M7 5 V2 h6 v3 M0 11 h20" stroke="#7A5E00" stroke-width="2" fill="none"/></g>
+<text x="64" y="651" font-size="12" fill="#5C4700" font-weight="600" text-anchor="start" >14 days off · back Mon 04.01. at 09:00</text>
+<text x="110" y="715" font-size="14" fill="#2E9E96" font-weight="600" text-anchor="middle" >Cancel</text>
+<rect x="190" y="688" width="146" height="44" rx="22" fill="#2E9E96"/>
+<text x="263" y="715" font-size="15" fill="#fff" font-weight="600" text-anchor="middle" >Save</text>
+</g>
+<text x="440" y="942" font-size="16" fill="#2B2622" font-weight="700" text-anchor="start" >2  Pause reminders</text>
+<text x="440" y="964" font-size="12.5" fill="#6E6862" font-weight="400" text-anchor="start" >Today, until a date, or a vacation range.</text>
+<g transform="translate(840,110)">
+<rect width="360" height="800" rx="36" fill="#F3EFE9" stroke="#CFC8BE" stroke-width="2"/>
+<text x="28" y="34" font-size="13" fill="#2B2622" font-weight="500" text-anchor="start" >12:40</text>
+<rect x="306" y="23" width="24" height="12" rx="3" fill="none" stroke="#2B2622" stroke-width="1.5"/>
+<rect x="308" y="25" width="15" height="8" rx="1.5" fill="#2B2622"/>
+<path d="M34 76 l-8 -8 l8 -8 M26 68 h18" stroke="#2B2622" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<text x="180" y="76" font-size="21" fill="#2B2622" font-weight="700" text-anchor="middle" >Public holidays</text>
+<rect x="16" y="102" width="328" height="64" rx="22" fill="#000" opacity="0.06"/>
+<rect x="16" y="100" width="328" height="64" rx="22" fill="#FFFDF8"/>
+<text x="32" y="128" font-size="14" fill="#2B2622" font-weight="600" text-anchor="start" >Skip reminders on</text>
+<text x="32" y="146" font-size="14" fill="#2B2622" font-weight="600" text-anchor="start" >public holidays</text>
+<rect x="288" y="120" width="40" height="24" rx="12" fill="#2E9E96"/>
+<circle cx="316" cy="132" r="9" fill="#fff"/>
+<rect x="16" y="178" width="328" height="222" rx="22" fill="#000" opacity="0.06"/>
+<rect x="16" y="176" width="328" height="222" rx="22" fill="#FFFDF8"/>
+<rect x="32" y="196" width="296" height="54" rx="14" fill="#F3EFE9" stroke="#DDD6CC" stroke-width="1.5"/>
+<rect x="46" y="188" width="64" height="14" fill="#FFFDF8"/>
+<text x="50" y="199" font-size="11.5" fill="#6E6862" font-weight="400" text-anchor="start" >Country</text>
+<text x="50" y="230" font-size="16" fill="#2B2622" font-weight="600" text-anchor="start" >Germany</text>
+<path d="M300 220 l6 6 l6 -6" stroke="#6E6862" stroke-width="2" fill="none"/>
+<rect x="32" y="268" width="296" height="54" rx="14" fill="#F3EFE9" stroke="#DDD6CC" stroke-width="1.5"/>
+<rect x="46" y="260" width="48" height="14" fill="#FFFDF8"/>
+<text x="50" y="271" font-size="11.5" fill="#6E6862" font-weight="400" text-anchor="start" >State</text>
+<text x="50" y="302" font-size="16" fill="#2B2622" font-weight="600" text-anchor="start" >Bavaria (Bayern)</text>
+<path d="M300 292 l6 6 l6 -6" stroke="#6E6862" stroke-width="2" fill="none"/>
+<text x="32" y="352" font-size="13" fill="#2B2622" font-weight="600" text-anchor="start" >On holidays</text>
+<rect x="32" y="360" width="296" height="36" rx="18" fill="none" stroke="#DDD6CC" stroke-width="1.5"/>
+<rect x="34.0" y="362" width="144.0" height="32" rx="16" fill="#D3EBE7"/>
+<path d="M46.0 378 l4 4 l7 -7" stroke="#2E9E96" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="114.0" y="383" font-size="12" fill="#1F5F5A" font-weight="600" text-anchor="middle" >No reminders</text>
+<text x="254.0" y="383" font-size="12" fill="#2B2622" font-weight="400" text-anchor="middle" >Weekend schedule</text>
+<line x1="180.0" y1="366" x2="180.0" y2="390" stroke="#DDD6CC"/>
+<rect x="16" y="412" width="328" height="250" rx="22" fill="#000" opacity="0.06"/>
+<rect x="16" y="410" width="328" height="250" rx="22" fill="#FFFDF8"/>
+<text x="32" y="440" font-size="15" fill="#2B2622" font-weight="700" text-anchor="start" >Next holidays</text>
+<rect x="32" y="458" width="44" height="44" rx="12" fill="#D3EBE7"/>
+<text x="54" y="476" font-size="10.5" fill="#1F5F5A" font-weight="600" text-anchor="middle" >Fri</text>
+<text x="54" y="493" font-size="15" fill="#1F5F5A" font-weight="700" text-anchor="middle" >25</text>
+<text x="88" y="478" font-size="13.5" fill="#2B2622" font-weight="600" text-anchor="start" >Christmas Day</text>
+<text x="88" y="495" font-size="11.5" fill="#6E6862" font-weight="400" text-anchor="start" >Fri 25.12.</text>
+<rect x="32" y="508" width="44" height="44" rx="12" fill="#D3EBE7"/>
+<text x="54" y="526" font-size="10.5" fill="#1F5F5A" font-weight="600" text-anchor="middle" >Sat</text>
+<text x="54" y="543" font-size="15" fill="#1F5F5A" font-weight="700" text-anchor="middle" >26</text>
+<text x="88" y="528" font-size="13.5" fill="#2B2622" font-weight="600" text-anchor="start" >Second day of Christmas</text>
+<text x="88" y="545" font-size="11.5" fill="#6E6862" font-weight="400" text-anchor="start" >Sat 26.12.</text>
+<rect x="32" y="558" width="44" height="44" rx="12" fill="#D3EBE7"/>
+<text x="54" y="576" font-size="10.5" fill="#1F5F5A" font-weight="600" text-anchor="middle" >Fri</text>
+<text x="54" y="593" font-size="15" fill="#1F5F5A" font-weight="700" text-anchor="middle" >01</text>
+<text x="88" y="578" font-size="13.5" fill="#2B2622" font-weight="600" text-anchor="start" >New Year's Day</text>
+<text x="88" y="595" font-size="11.5" fill="#6E6862" font-weight="400" text-anchor="start" >Fri 01.01.</text>
+<rect x="32" y="608" width="44" height="44" rx="12" fill="#D3EBE7"/>
+<text x="54" y="626" font-size="10.5" fill="#1F5F5A" font-weight="600" text-anchor="middle" >Wed</text>
+<text x="54" y="643" font-size="15" fill="#1F5F5A" font-weight="700" text-anchor="middle" >06</text>
+<text x="88" y="628" font-size="13.5" fill="#2B2622" font-weight="600" text-anchor="start" >Epiphany</text>
+<text x="88" y="645" font-size="11.5" fill="#6E6862" font-weight="400" text-anchor="start" >Wed 06.01.</text>
+<rect x="196" y="634" width="112" height="18" rx="9" fill="#F4E9C6"/>
+<text x="252" y="647" font-size="10.5" fill="#5C4700" font-weight="600" text-anchor="middle" >Only some states</text>
+<path d="M32 690 a7 7 0 0 1 14 0 v6 h-14 z M35 690 v-3 a4 4 0 0 1 8 0 v3" fill="none" stroke="#6E6862" stroke-width="1.6"/>
+<rect x="32" y="689" width="14" height="10" rx="2" fill="none" stroke="#6E6862" stroke-width="1.6"/>
+<text x="54" y="690" font-size="11.5" fill="#6E6862" font-weight="400" text-anchor="start" >Worked out on your phone. No internet</text>
+<text x="54" y="706" font-size="11.5" fill="#6E6862" font-weight="400" text-anchor="start" >connection, nothing is sent anywhere.</text>
+</g>
+<text x="840" y="942" font-size="16" fill="#2B2622" font-weight="700" text-anchor="start" >3  Public holidays</text>
+<text x="840" y="964" font-size="12.5" fill="#6E6862" font-weight="400" text-anchor="start" >Country + state, behaviour, next holidays preview.</text>
+<g transform="translate(1240,110)">
+<rect width="360" height="800" rx="36" fill="#F3EFE9" stroke="#CFC8BE" stroke-width="2"/>
+<text x="28" y="34" font-size="13" fill="#2B2622" font-weight="500" text-anchor="start" >Tue 22.12.</text>
+<rect x="306" y="23" width="24" height="12" rx="3" fill="none" stroke="#2B2622" stroke-width="1.5"/>
+<rect x="308" y="25" width="15" height="8" rx="1.5" fill="#2B2622"/>
+<text x="180" y="82" font-size="26" fill="#2B2622" font-weight="700" text-anchor="middle" >BetterDrink</text>
+<circle cx="180" cy="250" r="118" fill="none" stroke="#F4E9C6" stroke-width="16"/>
+<path d="M180 132 A118 118 0 0 1 272.3 176.4" fill="none" stroke="#C9A227" stroke-width="16" stroke-linecap="round"/>
+<g transform="translate(166,172) scale(1.4)"><rect x="0" y="5" width="20" height="14" rx="3" fill="none" stroke="#7A5E00" stroke-width="2"/><path d="M7 5 V2 h6 v3 M0 11 h20" stroke="#7A5E00" stroke-width="2" fill="none"/></g>
+<text x="180" y="250" font-size="32" fill="#2B2622" font-weight="700" text-anchor="middle" >Mon 04.01.</text>
+<text x="180" y="276" font-size="14" fill="#6E6862" font-weight="400" text-anchor="middle" >09:00 · next reminder</text>
+<text x="180" y="300" font-size="12" fill="#7A5E00" font-weight="400" text-anchor="middle" >day 2 of 14</text>
+<rect x="62" y="388" width="236" height="34" rx="17" fill="#F4E9C6"/>
+<text x="180" y="410" font-size="13" fill="#5C4700" font-weight="600" text-anchor="middle" >On vacation until Sun 03.01.</text>
+<text x="180" y="444" font-size="12.5" fill="#2E9E96" font-weight="600" text-anchor="middle" text-decoration="underline">End vacation now</text>
+<rect x="24" y="466" width="312" height="64" rx="22" fill="#000" opacity="0.06"/>
+<rect x="24" y="464" width="312" height="64" rx="22" fill="#FFFDF8"/>
+<path d="M134 486 q8 10 8 16 a8 8 0 0 1 -16 0 q0 -6 8 -16 z" fill="#2E9E96"/>
+<text x="152" y="503" font-size="17" fill="#2B2622" font-weight="600" text-anchor="start" >500 ml today</text>
+<rect x="24" y="544" width="98" height="40" rx="20" fill="none" stroke="#DDD6CC" stroke-width="1.5"/>
+<text x="73" y="569" font-size="14" fill="#2E9E96" font-weight="600" text-anchor="middle" >Coffee</text>
+<rect x="130" y="544" width="98" height="40" rx="20" fill="none" stroke="#DDD6CC" stroke-width="1.5"/>
+<text x="179" y="569" font-size="14" fill="#2E9E96" font-weight="600" text-anchor="middle" >Tea</text>
+<rect x="236" y="544" width="98" height="40" rx="20" fill="none" stroke="#DDD6CC" stroke-width="1.5"/>
+<text x="285" y="569" font-size="14" fill="#2E9E96" font-weight="600" text-anchor="middle" >Water</text>
+<text x="24" y="624" font-size="12" fill="#6E6862" font-weight="400" text-anchor="start" >Logging and your streak keep working on</text>
+<text x="24" y="640" font-size="12" fill="#6E6862" font-weight="400" text-anchor="start" >vacation. Only the reminders pause.</text>
+<path d="M0 724 H360 V764 a36 36 0 0 1 -36 36 H36 a36 36 0 0 1 -36 -36 Z" fill="#FFFDF8"/>
+<rect x="10" y="736" width="52" height="28" rx="14" fill="#D3EBE7"/>
+<circle cx="36" cy="750" r="7" fill="none" stroke="#2B2622" stroke-width="2"/>
+<text x="36" y="782" font-size="10" fill="#2B2622" font-weight="600" text-anchor="middle" >Hydration</text>
+<circle cx="108" cy="750" r="7" fill="none" stroke="#6E6862" stroke-width="2"/>
+<text x="108" y="782" font-size="10" fill="#6E6862" font-weight="400" text-anchor="middle" >Sugar</text>
+<circle cx="180" cy="750" r="7" fill="none" stroke="#6E6862" stroke-width="2"/>
+<text x="180" y="782" font-size="10" fill="#6E6862" font-weight="400" text-anchor="middle" >Alcohol</text>
+<circle cx="252" cy="750" r="7" fill="none" stroke="#6E6862" stroke-width="2"/>
+<text x="252" y="782" font-size="10" fill="#6E6862" font-weight="400" text-anchor="middle" >Leaders</text>
+<circle cx="324" cy="750" r="7" fill="none" stroke="#6E6862" stroke-width="2"/>
+<text x="324" y="782" font-size="10" fill="#6E6862" font-weight="400" text-anchor="middle" >Settings</text>
+</g>
+<text x="1240" y="942" font-size="16" fill="#2B2622" font-weight="700" text-anchor="start" >4  Home during vacation</text>
+<text x="1240" y="964" font-size="12.5" fill="#6E6862" font-weight="400" text-anchor="start" >Ring counts vacation days; next reminder after it.</text>
+</svg>
